@@ -1,140 +1,87 @@
-# 前端对接说明（对接文档 v0.1）
+# 二十四节气知识库与 DeepSeek 服务
 
-> 作者：前端工程师
-> 依据：《二十四节气智能体小组项目计划书》模块对接约定
-> 状态：字段契约待数据工程师、知识工程师、AI 工程师确认；确认后冻结
+## 启动与演示
 
-## 一、前端读哪些文件
+在 Windows 双击根目录的 `一键启动网站.cmd`，或在项目目录运行 `python -B -X utf8 -m ai.server --open`。网站默认使用 `http://127.0.0.1:8000/web/`。服务只依赖 Python 标准库，本次使用 Python 3.13。`配置DeepSeek密钥.cmd` 在本机隐藏输入密钥，并使用当前 Windows 账户的 DPAPI 加密保存。服务也支持读取环境变量 `DEEPSEEK_API_KEY`。
 
-前端**不写死任何节气内容**，只读取以下三个真实数据文件：
+进入“创作台”可以查看知识覆盖、四份 Prompt 模板、生成库与逐次评估。点击节气可切换介绍、口播和三组问答，并展开引文。“生成全部未入库节气”会跳过当前版本已有的稿件。“为此节气生成新版”会实际调用模型，合格后替换该节气的已发布稿。
 
-| 文件路径（相对仓库根） | 产出人 | 内容 | 前端对应功能 |
-|---|---|---|---|
-| `data/solar_terms.json` | 数据工程师 | 24 节气表 | 功能一：总览 / 功能二：详情 |
-| `kg/relations.json` | 知识工程师 | 关系数据 | 功能三：关系浏览 |
-| `ai/results.json` | AI 工程师 | 生成结果 | 功能二：介绍卡 / 功能四：问答 |
+在“问答”先输入“冬至有哪些食俗？”，再输入“那它的第三候是什么？”。第二问应定位到冬至记录 `ST22.phenology`。再问“2099 年冬至当天下午三点，上海气温是多少摄氏度？”，页面应显示“资料未覆盖”。模型请求出现鉴权、余额、限流或网络错误时，页面显示对应错误，并允许重试。
 
-页面通过本地静态服务器运行（如 `python -m http.server`），浏览器直接双击打开 `file://` 会被 CORS 拦截，无法 fetch。
+## 首页的交节时刻
 
-## 二、字段契约
+“今日节气”按北京时间（UTC+8）在天文台公布的交节分钟切换。打开的页面会同步更新卡片和四季总览的“今日”标记。随站年表位于 `web/data/solar-term-times.json`，覆盖 2020 至 2028 年，并收录 2019 年冬至供 2020 年元旦至小寒前查询。年表缺失时，卡片显示“资料未覆盖”。[香港天文台逐年节气表](https://www.hko.gov.hk/en/gts/astronomy/Solar_Term.htm)
 
-字段名统一英文，中文只出现在字段值里（计划书统一约定）。
+维护年表时，在项目目录运行 `python scripts/update_solar_term_times.py 年份`，也可传入起止两个年份。`node --test tests/solar-term-times.test.cjs` 检查全部交节边界。浏览器回归脚本 `tests/solar-term-browser.js` 使用模拟时钟，在上海和洛杉矶两个时区验证首页跨过交节时刻的行为。
 
-### 2.1 data/solar_terms.json —— 数组，24 个对象，顺序按节气先后
+## 知识库及边界
 
-```json
-[
-  {
-    "id": "lichun",
-    "name": "立春",
-    "season": "spring",
-    "date_rule": "每年公历2月3日至5日交节",
-    "climate": "……",
-    "phenology": ["东风解冻", "蛰虫始振", "鱼陟负冰"],
-    "customs": ["咬春", "打春牛"],
-    "foods": ["春饼", "春卷"],
-    "poems": [
-      { "title": "《京中正月七日立春》", "author": "罗隐", "content": "一二三四五六七，万木生芽是今日。" }
-    ],
-    "regions": ["全国"],
-    "provinces": [
-      { "province": "北京", "phenology": "……", "farming": "……", "custom": "……" }
-    ],
-    "sources": ["《月令七十二候集解》"]
-  }
-]
-```
+程序从 `二十四节气智能体_数据与知识交付/02_知识工程师最终交付/` 读取正式节气表及图谱。每次启动会比对 CSV 和 JSON，核对图谱来源指纹，检查节气次序、季节、太阳黄经、公历日期范围、逐候次序、关系端点与来源字段。
 
-| 字段 | 类型 | 必填 | 说明 |
-|---|---|---|---|
-| `id` | string | 是 | 节气唯一标识，全小写拼音（如 `lichun`、`yushui`），**全组以此为唯一键**，关系数据和 AI 结果都靠它关联 |
-| `name` | string | 是 | 节气中文名 |
-| `season` | string | 是 | 四季归属：`spring` / `summer` / `autumn` / `winter`。**前端总览按四季分组进入，必须有此字段**；若数据表未列，请数据工程师按传统四季划分补上 |
-| `date_rule` | string | 是 | 交节规则（公历日期范围） |
-| `climate` | string | 是 | 气候描述 |
-| `phenology` | string[] | 是 | 物候（三候），至少 1 条 |
-| `customs` | string[] | 是 | 习俗，不能为空（计划书完成标准） |
-| `foods` | string[] | 否 | 食俗，可为空数组 |
-| `poems` | object[] | 否 | 诗词，可为空数组；每条含 `title` / `author` / `content` |
-| `regions` | string[] | 是 | 关联地域 |
-| `provinces` | object[] | 否 | 分省数据，可为空数组；每条含 `province` / `phenology` / `farming` / `custom`，用于详情页「各地物候」区块 |
-| `sources` | string[] | 是 | 资料来源，**不能为空**（计划书完成标准） |
+| 核验项 | 结果 |
+| --- | --- |
+| 核心内容 | 24 个节气，每个含交节规则、气候、三候、习俗、食俗、诗词、地域 7 类资料，共 168 条字段记录 |
+| 原始图谱 | 293 个节点、277 条关系，其中有 72 条物候关系 |
+| 诗词补录 | 原表 7 项已有完整诗词。为 16 项空缺补录诗词，并为霜降核对篇名和“千林／千树”的版本差异 |
+| 合并图谱 | 310 个节点、294 条关系，含 72 条物候、103 条习俗、95 条食俗、24 条诗词关系 |
 
-### 2.2 kg/relations.json —— 对象，含 nodes 和 edges
+诗词补录存放在 `ai/poems.json`。每条补录对应作品、作者或署名提示、节选与可回查来源。唐人组诗的署名有异，展示时保留该说明。知识库的“地域”为资料记载的地方实例，交节日期为常年范围。逐年交节分秒、地方实况天气及各省完整风俗清单不在本库范围内。根目录早期分省示例未参与检索。[中国非遗网节气专题](https://www.ihchina.cn/solar_terms.html) · [二十四节气诗词选粹](https://www.ihchina.cn/details/7002.html) · [咏廿四气诗录文](https://www.shicile.com/list/yuanzhen-yong24) · [敦煌写本 P.2624](https://cave17.e-dunhuang.com/item/FRA.BNF.Pel@2624@WX.Chs.html) · [霜降所引苏轼作品](https://zh.wikisource.org/zh-hans/和陳述古拒霜花)
 
-```json
-{
-  "nodes": [
-    { "id": "term-lichun", "type": "term", "label": "立春" },
-    { "id": "ph-dongfeng-jiedong", "type": "phenology", "label": "东风解冻" },
-    { "id": "cu-yaochun", "type": "custom", "label": "咬春" },
-    { "id": "food-chunbing", "type": "food", "label": "春饼" },
-    { "id": "poem-jingzhong", "type": "poetry", "label": "《京中正月七日立春》" }
-  ],
-  "edges": [
-    { "from": "term-lichun", "rel": "phenology", "to": "ph-dongfeng-jiedong", "source": "《月令七十二候集解》" }
-  ]
-}
-```
+生成稿的引文编号形如 `ST22.food`。展开后看到的是本地正式资料表或补录条目中的连续原文。来源栏给出资料书目或网页，三候和交节规则另附关联节气页。点击字段编号可在本机打开整条证据。另行核对了 24 篇非遗网节气文章，对 8 个旧入口补充了同篇官方文章的直达地址。导出文件的 `source_pages` 保留访问地址映射。
 
-| 项 | 约定 | 说明 |
-|---|---|---|
-| `nodes[].type` | `term` / `phenology` / `custom` / `food` / `poetry` | 五种实体（计划书知识工程师一节） |
-| `nodes[].id` | `type前缀-拼音`，如 `term-lichun` | 全局唯一；节气节点 id 必须是 `term-` + 节气表里的 `id` |
-| `edges[].rel` | `phenology` / `custom` / `food` / `poetry` | 关系类型，四种 |
-| `edges[].source` | string | 来源，没有来源的关系不写（计划书底线） |
+## 决策、执行与复核
 
-前端依赖：功能三按 `edges` 里 `from` 为某节气节点筛选，展开它连的所有 `phenology` / `custom` / `food` / `poetry` 节点。
+默认模型为 `deepseek-flash`，使用服务端的 `POST https://api.deepseek.com/chat/completions`。请求携带 Bearer 鉴权，使用 JSON 响应格式。可用 `DEEPSEEK_MODEL` 指定账户可用的其他 DeepSeek 模型。知识、模板与模型一起确定内容版本。[DeepSeek 官方接口](https://api-docs.deepseek.com/api/create-chat-completion/)
 
-### 2.3 ai/results.json —— 数组，24 个对象，与节气表一一对应
+| 模板 | 输入与产物 |
+| --- | --- |
+| 意图与指代识别 | 结合问题、近期对话、较早话题、当前节气和偏好，改写问句并选择节气及字段 |
+| 依据资料回答 | 用服务端检索的记录回答，返回正文与引用编号、原文。缺少必要证据时返回“资料未覆盖” |
+| 介绍、口播与问答生成 | 每个节气生成一篇介绍、一篇口播和三个不同问题的回答 |
+| 独立质量复核 | 另发一次模型请求，按事实依据、切题程度、表达质量评分，并记录理由 |
 
-```json
-[
-  {
-    "term_id": "lichun",
-    "intro": "立春是二十四节气之首……",
-    "broadcast": "大家好，今天我们来说立春……",
-    "qa": [
-      {
-        "question": "立春有什么习俗？",
-        "answer": "立春有咬春、打春牛的习俗……",
-        "evidence": [
-          { "ref": "solar_terms.json#lichun.customs[0]", "source": "《月令七十二候集解》" }
-        ]
-      }
-    ]
-  }
-]
-```
+`ai/prompts.py` 保存四份可复用模板。服务先验证结构、长度、三组问题及引文编号和逐字匹配，再由 DeepSeek 独立复核。三项满分各 5，入库阈值分别为 4、4、3。通过逐字核查只证明引文存在，模型语义评分仍属于自动评估。结构、引用或评分未通过时，允许带反馈重写一次。每个入库版本保存请求标识、实际模型、Token 用量、生成时间、评估分数和依据。旧版在新版通过前保持可读。
 
-| 字段 | 必填 | 说明 |
-|---|---|---|
-| `term_id` | 是 | 对应节气表 `id`，前端靠它把介绍挂到对应节气 |
-| `intro` | 是 | 介绍正文（介绍卡片用） |
-| `broadcast` | 是 | 口播稿（第 8 周卡片/口播双视图用） |
-| `qa[].question` / `answer` | 是 | 问答对 |
-| `qa[].evidence` | 是 | 依据列表，指回节气表或关系里的具体记录；**资料未覆盖的条目，`answer` 直接写「资料未覆盖」，`evidence` 为空数组**（计划书硬约束，前端如实展示，不做美化） |
+## 上下文与记忆
 
-## 三、前端依赖谁、什么时候要
+每个浏览器使用随机的 HttpOnly 标识。SQLite 按浏览器和对话分别保存问答、当前节气、来源与请求标识。模型收到最近 5 轮、较早主题的压缩记录和按文本关联召回的历史问答。历史用于理解指代，公共知识依据仍从本次检索取得。
 
-| 前端功能 | 依赖文件 | 计划书节点 | 最晚需要时间 |
-|---|---|---|---|
-| 功能一 总览 | `data/solar_terms.json` | 第 6 周总览读真数据 | 第 6 周前 |
-| 功能二 详情 | 同上 + `ai/results.json` | 第 6 周 | 第 6 周前 |
-| 功能三 关系浏览 | `kg/relations.json` | 第 7 周 | 第 7 周前 |
-| 功能四 问答 | `ai/results.json` | 第 7 周 | 第 7 周前 |
+“个人记忆”可保存、编辑、清除表达偏好，或在对话中输入“记住：我喜欢短句”。偏好跨该浏览器的新对话生效。新对话从空历史开始，旧对话可重开或删除。个人记录和密钥保存在 `%LOCALAPPDATA%/SolarTermsAI`。从其他浏览器打开会有独立的会话空间。
 
-## 四、前端怎么跑
+## 接口与可复验交付
+
+| 接口 | 用途 |
+| --- | --- |
+| `GET /api/status`、`GET /api/knowledge/audit` | 模型配置状态、核验计数、24 项逐节气覆盖及范围 |
+| `GET /api/knowledge/terms`、`GET /api/knowledge/graph` | 详情、图谱和问答共用的资料 |
+| `GET /api/knowledge/evidence/{ref}` | 原始字段全文、书目、来源与访问地址 |
+| `GET /api/prompts`、`GET /api/workbench` | 模板、入库清单、评估与当前任务 |
+| `POST /api/batch` | 空对象生成缺项，可传 `terms` 和 `regenerate` 生成指定节气新版 |
+| `GET /api/library`、`GET /api/library/ST22` | 导出带调用与评估记录的内容库，或读取单个节气 |
+| `GET /api/sessions`、`POST /api/sessions`、`GET /api/sessions/{id}` | 列举、新建与恢复对话 |
+| `POST /api/chat` | 提交 `session`、唯一 `request`、`question` 和可选 `term`，重复请求编号可重放已保存结果 |
+| `POST /api/memory`、`POST /api/sessions/delete` | 更新个人偏好或删除当前浏览器的一段对话 |
+
+项目中可携带的生成内容库存放在 `ai/generated/library.json`，含 24 篇介绍、24 篇口播、72 组问答和对应评估。新环境首次启动时会校验并导入与当前版本相符的内容库。实时问答及重新生成使用本机配置的密钥。
 
 ```powershell
-cd d:\融媒体技术及实践
-python -m http.server 8000
-# 浏览器打开 http://localhost:8000/web/
+python -B -X utf8 -m ai.catalog audit
+python -B -X utf8 -m ai.catalog verify
+python -B -X utf8 -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-## 五、待确认清单
+`python -B -X utf8 -m ai.catalog export` 将本机最新的、已核验的 24 组内容写回交付库。浏览器验收脚本 `tests/live-demo.js` 会访问 24 个真实详情页、核对 72 组问答、实际调用模型并测试连续对话与记忆。用 Playwright CLI 在独立浏览器会话打开网站，然后运行 `run-code --filename=tests/live-demo.js`。该测试会使用当前账户的 DeepSeek 调用额度。
 
-- [ ] 数据工程师：`season` 字段是否在节气表里？不在请补（总览必需）
-- [ ] 数据工程师：节气表最终用 JSON 还是 CSV？（前端按 JSON 写，CSV 需前端加转换）
-- [ ] 知识工程师：节点 id 命名规则（`type前缀-拼音`）是否接受？
-- [ ] AI 工程师：`results.json` 的 `evidence.ref` 指回格式是否可按上面示例产出？
+
+## 2026 年 11 月 24 日本机验收
+
+| 检查 | 实际结果 |
+| --- | --- |
+| 已发布内容 | 24 篇介绍、24 篇口播、72 组问答。对 120 段正文的 364 处引文逐条核对了编号、连续原文和来源 |
+| 模型复核 | 当前 24 组稿件均已通过。事实依据得 5 分的有 23 组，另 1 组为 4 分。切题得 5 分的有 22 组，另 2 组为 4 分。表达均为 5 分。各组保留评语及独立生成、复核的请求标识 |
+| 浏览器演示 | 总览显示 24 个节气，霜降图谱可打开。逐一打开 24 个详情，检查两种文稿、72 个问题及答案与引文。浏览器无脚本报错 |
+| 实时问答 | 询问冬至食俗后追问第三候，返回“水泉动”，引用 `ST22.phenology`。询问 2099 年冬至上海某时的气温，返回“资料未覆盖” |
+| 对话与记忆 | 刷新后恢复历史。保存“回答请以‘节气笔记’开头”后，新对话中的立春回答按该格式输出。清除偏好后可重新打开先前的冬至对话 |
+| 重新生成 | 从创作台重新生成小寒，生成请求标识变化，新稿保留诗词署名有异的说明，通过复核后入库 |
+| 移动端及外部来源 | 在 375 像素宽度下检查了创作台、问答和详情，页面无横向溢出。本机浏览器直连非遗网冬至文章曾超时，网页内引文、资料编号和本地记录均可读取 |
+| 回归测试 | 8 项通过，涵盖引文串用、退稿保留旧版、个人记忆隔离、较早对话召回、接口报错、整库迁移、批量续跑及并发任务互斥 |

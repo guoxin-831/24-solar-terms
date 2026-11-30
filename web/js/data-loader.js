@@ -6,9 +6,9 @@
    ============================================ */
 
 const DATA_PATHS = {
-  terms:     '../二十四节气智能体_数据与知识交付/02_知识工程师最终交付/data/solar_terms.json',
-  relations: '../二十四节气智能体_数据与知识交付/02_知识工程师最终交付/kg/relations.json',
-  aiResults: '../ai/results.json'
+  terms: '/api/knowledge/terms',
+  relations: '/api/knowledge/graph',
+  termTimes: 'data/solar-term-times.json'
 };
 
 /* 交付数据用中文季节，前端内部用英文键驱动配色 */
@@ -64,10 +64,43 @@ function parseRule(rule) {
   };
 }
 
+function parseAlmanacTime(value, datePrefix) {
+  return typeof value === 'string' && value.startsWith(datePrefix) && value.endsWith('+08:00')
+    ? Date.parse(value) : NaN;
+}
+
+/** 香港天文台的年表使用 UTC+08:00。区间左闭右开，元旦至小寒之间沿用上年冬至。 */
+function solarTermPeriod(calendar, instant = Date.now()) {
+  const now = Number(instant);
+  const offset = 8 * 60 * 60 * 1000;
+  const year = new Date(now + offset).getUTCFullYear();
+  const nextYearStart = Date.UTC(year + 1, 0, 1) - offset;
+  const years = calendar?.years;
+  const starts = Object.entries(years?.[year] || {});
+  if (starts.length !== 24) {
+    return { current: null, nextAt: years?.[year + 1] ? nextYearStart : null };
+  }
+
+  const winter = years[year - 1]?.['冬至'] || calendar.precedingWinterSolstice;
+  const winterAt = parseAlmanacTime(winter, `${year - 1}-12-`);
+  let current = Number.isFinite(winterAt) ? { name: '冬至', start: winter, at: winterAt } : null;
+  let nextAt = nextYearStart;
+  for (const [name, start] of starts) {
+    const at = parseAlmanacTime(start, year + '-');
+    if (!Number.isFinite(at)) return { current: null, nextAt: null };
+    if (at > now) {
+      nextAt = Math.min(nextAt, at);
+    } else if (!current || at > current.at) {
+      current = { name, start, at };
+    }
+  }
+  return { current, nextAt };
+}
+
 /** "张栻《立春偶成》：律回岁晚冰霜少……" → 题名 + 正文 */
 function parsePoem(raw) {
   const s = String(raw || '').trim();
-  if (!s || s.includes('未收录')) return null;
+  if (!s || ['未收录', '未见记载', '资料未覆盖'].includes(s)) return null;
   const i = s.search(/[：:]/);
   if (i < 0) return { title: s, content: '' };
   return { title: s.slice(0, i).trim(), content: s.slice(i + 1).trim() };
@@ -153,6 +186,7 @@ function normalizeTerm(raw, index, kg) {
     customs: splitSemi(raw.custom),
     foods: splitSemi(raw.food),
     poem: parsePoem(raw.poem),
+    poemNote: raw.poem_note || '',
     regions: splitSemi(raw.region),
     sources: parseSources(raw.sources),
     relations: (kg && kg.groups.get(node && node.id)) || EMPTY_GROUP()
@@ -170,39 +204,17 @@ function validateTerms(terms, rawList) {
   return problems;
 }
 
-/* ---------- 对外接口 ---------- */
-
 async function loadAllData() {
-  const [termsRes, relRes, aiRes] = await Promise.all([
-    fetchJson('terms'), fetchJson('relations'), fetchJson('aiResults')
+  const [termsRes, relRes, timesRes] = await Promise.all([
+    fetchJson('terms'), fetchJson('relations'), fetchJson('termTimes')
   ]);
-
-  const problems = [];
-  if (termsRes.error) problems.push(termsRes.error);
-  if (relRes.error)   problems.push(relRes.error);
-  /* ai/results.json 属于 AI 工程师交付，尚未接入时只做状态提示，不视为错误 */
-  const aiMissing = !!aiRes.error;
-
-  const kg = relRes.data ? buildKg(relRes.data) : null;
-  if (relRes.data && !kg) problems.push('关系数据结构不符（缺少 nodes / relations 数组）');
-
+  const problems = [termsRes.error, relRes.error, timesRes.error].filter(Boolean);
+  const kg = buildKg(relRes.data);
   const terms = Array.isArray(termsRes.data)
-    ? termsRes.data.map((t, i) => normalizeTerm(t, i, kg))
-    : null;
+    ? termsRes.data.map((row, i) => normalizeTerm(row, i, kg)) : null;
   if (terms) problems.push(...validateTerms(terms, termsRes.data));
-
-  return {
-    terms,
-    kg,
-    aiResults: aiRes.data,
-    aiMissing,
-    problems,
-    counts: {
-      terms: terms ? terms.length : 0,
-      relations: kg ? kg.stats.relations : 0,
-      nodes: kg ? kg.stats.nodes : 0
-    }
-  };
+  return { terms, kg, termTimes: timesRes.data, problems, counts: { terms: terms?.length || 0,
+    nodes: kg?.stats.nodes || 0, relations: kg?.stats.relations || 0 } };
 }
 
 /** 页脚状态行：数据接入情况一目了然 */
@@ -211,8 +223,7 @@ function renderDataStatus(store) {
   if (!el) return;
   const parts = [
     `节气 ${cnNum(store.counts.terms)}`,
-    `知识关系 ${store.counts.relations ? cnNum(store.counts.relations) : '未就绪'}`,
-    `生成结果 ${store.aiResults ? '已接入' : '未接入'}`
+    `知识关系 ${store.counts.relations ? cnNum(store.counts.relations) : '未就绪'}`
   ];
   el.textContent = parts.join(' ｜ ');
 }

@@ -226,8 +226,10 @@ body.is-subpage #scroll-container { scroll-snap-type: none; }
 }
 .today-card {
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 16px;
+  gap: 6px 16px;
   margin-top: 46px;
   padding: 13px 24px;
   border: 1px solid var(--line-strong);
@@ -235,7 +237,7 @@ body.is-subpage #scroll-container { scroll-snap-type: none; }
   text-decoration: none;
   transition: background .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
 }
-.today-card:hover {
+a.today-card:hover {
   background: #fffdf8;
   transform: translateY(-2px);
   box-shadow: 0 16px 40px rgba(31, 29, 25, .08);
@@ -954,6 +956,29 @@ body.is-subpage #scroll-container { scroll-snap-type: none; }
 .d-card p { font-size: 15px; line-height: 1.95; }
 .muted { font-size: 14px; color: var(--ink-3); }
 
+.reading-panel {
+  margin-bottom: 26px;
+  padding: clamp(20px, 3vw, 38px);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--season-c);
+  background: rgba(255, 255, 255, .62);
+}
+.reading-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.reading-switch { display: inline-flex; border-bottom: 1px solid var(--line); gap: 18px; }
+.reading-switch button {
+  border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 7px 1px;
+  color: var(--ink-2); cursor: pointer; font-family: var(--font-serif); font-size: 16px;
+}
+.reading-switch button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--season-c); font-weight: 600; }
+.reading-copy { margin: 20px 0; max-width: 46em; font-family: var(--font-serif); font-size: clamp(18px, 2vw, 22px); line-height: 1.9; }
+.passage-evidence { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line-strong); color: var(--ink-2); font-size: 13px; line-height: 1.8; overflow-wrap: anywhere; }
+.source-line strong { color: var(--ink); margin-right: 5px; }
+.passage-evidence a { text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.passage-evidence summary, .more-questions summary { width: fit-content; padding: 5px 0; cursor: pointer; }
+.passage-evidence dl { padding: 2px 0 0 13px; border-left: 2px solid var(--line-strong); }
+.passage-evidence dt { margin-top: 8px; font-weight: 600; color: var(--ink); }
+.passage-evidence dd { margin-top: 2px; }
+
 .hou-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1268,6 +1293,14 @@ a.tag:hover { border-color: var(--seal); color: var(--seal); }
 .qa-submit:hover { background: var(--seal); }
 
 .qa-examples { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 34px; }
+.qa-context { display: flex; align-items: center; gap: 12px; margin: 24px 0 14px; color: var(--ink-2); font-size: 14px; }
+.qa-context select { font: inherit; color: var(--ink); border: 1px solid var(--line-strong); background: var(--paper); padding: 5px 12px; }
+.qa-shell > .qa-examples { margin-bottom: 6px; }
+.more-questions { margin-bottom: 20px; color: var(--ink-2); font-size: 13px; }
+.more-questions .qa-examples { margin: 9px 0 0; }
+.qa-result + .qa-result { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.qa-missing { padding: 26px 0; font-family: var(--font-serif); color: var(--ink); font-size: 22px; }
+.answer-term { display: inline-block; margin-top: 16px; }
 .qa-example {
   padding: 7px 13px;
   border: 1px solid var(--line);
@@ -1282,18 +1315,11 @@ a.tag:hover { border-color: var(--seal); color: var(--seal); }
 
 .qa-answer {
   min-height: 170px;
+  scroll-margin-top: 84px;
   padding: 32px 34px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, .6);
 }
-.qa-answer-head {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 10px;
-}
-.qa-answer-tag { font-size: 11px; letter-spacing: .24em; color: var(--seal); }
 .qa-answer-title {
   font-family: var(--font-serif);
   font-size: clamp(24px, 2.6vw, 30px);
@@ -1301,26 +1327,7 @@ a.tag:hover { border-color: var(--seal); color: var(--seal); }
   letter-spacing: .08em;
 }
 .qa-answer-body p { margin-top: 12px; font-size: 15px; line-height: 1.95; }
-.qa-block { margin-top: 22px; }
-.qa-block-label {
-  margin-bottom: 10px;
-  font-size: 11px;
-  letter-spacing: .24em;
-  color: var(--ink-3);
-}
-.qa-answer .poem-line { font-size: clamp(18px, 2vw, 24px); }
-.qa-evidence {
-  margin-top: 26px;
-  padding-top: 18px;
-  border-top: 1px dashed var(--line-strong);
-  font-size: 12px;
-  line-height: 1.9;
-  color: var(--ink-3);
-}
-.qa-evidence a { color: var(--ink-2); }
-.qa-note { margin-top: 16px; font-size: 12px; line-height: 1.8; color: var(--ink-3); }
 .qa-answer > .muted { padding: 40px 0; text-align: center; }
-.qa-note .text-link { font-size: 12px; }
 
 /* ---------- 空状态 ---------- */
 

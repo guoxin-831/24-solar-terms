@@ -5,7 +5,7 @@
    ============================================ */
 
 let store = {
-  terms: null, kg: null, aiResults: null, aiMissing: false,
+  terms: null, kg: null, termTimes: null,
   problems: [], counts: { terms: 0, relations: 0, nodes: 0 }
 };
 
@@ -96,13 +96,13 @@ const MAP_SEASONS = {
   spring: {
     cn: '春', en: 'SPRING', range: '三月—五月', fx: 'petal',
     light: { main: { color: '#fff3df', intensity: 1.0 }, ambient: { intensity: .68 } },
-    climate: '太阳直射点北返，全国自南向北回暖。华南二月已入春，江南三月草长莺飞，华北四月风沙渐止，东北要等到五月才真正解冻。南方春雨连绵，北方降水仍少、易发春旱。',
+    climate: '春意自南向北展开。江南春雨润茶芽，华北柳色渐新，东北江河开始解冻。',
     phenology: '桃始华、仓庚鸣、玄鸟至。江南茶芽初展，华北柳色新黄，东北残雪未消。',
     bands: [
-      { label: '华南春早 · 繁花', color: '#7fa05c', height: 4.2, provinces: ['海南', '广东', '广西', '台湾', '香港', '澳门', '福建', '云南'] },
-      { label: '江南春雨 · 新绿', color: '#9db67c', height: 3.6, provinces: ['浙江', '江西', '湖南', '湖北', '安徽', '江苏', '上海', '贵州', '重庆', '四川'] },
-      { label: '华北回暖 · 柳黄', color: '#c6b886', height: 2.6, provinces: ['北京', '天津', '河北', '山东', '河南', '山西', '陕西', '宁夏', '甘肃'] },
-      { label: '东北西北 · 残雪', color: '#9db2c2', height: 1.7, provinces: ['黑龙江', '吉林', '辽宁', '内蒙古', '新疆', '青海', '西藏'] }
+      { label: '华南春早 · 繁花', color: '#8da98f', height: 4.2, provinces: ['海南', '广东', '广西', '台湾', '香港', '澳门', '福建', '云南'] },
+      { label: '江南春雨 · 新绿', color: '#b8c7a5', height: 3.6, provinces: ['浙江', '江西', '湖南', '湖北', '安徽', '江苏', '上海', '贵州', '重庆', '四川'] },
+      { label: '华北回暖 · 柳黄', color: '#d3c7a5', height: 2.6, provinces: ['北京', '天津', '河北', '山东', '河南', '山西', '陕西', '宁夏', '甘肃'] },
+      { label: '东北西北 · 残雪', color: '#c6d5d2', height: 1.7, provinces: ['黑龙江', '吉林', '辽宁', '内蒙古', '新疆', '青海', '西藏'] }
     ],
     lines: [
       { label: '华南前汛期雨带', color: '#3e7c99', coords: [[110.3, 25.3], [113.6, 24.8], [114.9, 25.8], [117.0, 25.1], [118.1, 24.5]] }
@@ -119,47 +119,47 @@ const MAP_SEASONS = {
   summer: {
     cn: '夏', en: 'SUMMER', range: '六月—八月', fx: 'rain',
     light: { main: { color: '#fff0cf', intensity: 1.22 }, ambient: { intensity: .55 } },
-    climate: '除青藏高原外全国普遍高温，南北温差小。副热带高压北推，雨带自华南经江淮移至华北、东北，雨热同季。长江中下游出梅后进入伏旱，东南沿海台风频繁。',
+    climate: '雨带向北移动，江淮梅熟，华北麦收。湿热平原与清凉高原，呈现不同的盛夏景象。',
     phenology: '蝉鸣蛙噪，荷开稻长。江南梅熟，华北麦收，岭南荔枝红透。',
     bands: [
-      { label: '火炉湿热 · 浓荫', color: '#b85a3c', height: 4.4, provinces: ['重庆', '湖北', '湖南', '江西', '安徽', '江苏', '浙江', '上海', '福建', '广东', '广西', '海南', '台湾', '香港', '澳门', '四川'] },
-      { label: '雨季北国 · 麦浪', color: '#cc8449', height: 3.4, provinces: ['北京', '天津', '河北', '山东', '河南', '山西', '陕西', '辽宁', '吉林', '黑龙江', '内蒙古'] },
-      { label: '西北干热 · 戈壁', color: '#d6ad68', height: 2.2, provinces: ['新疆', '甘肃', '宁夏'] },
-      { label: '高原清凉 · 草甸', color: '#74a2b3', height: 2.4, provinces: ['西藏', '青海', '云南', '贵州'] }
+      { label: '火炉湿热 · 浓荫', color: '#6c9991', height: 4.4, provinces: ['重庆', '湖北', '湖南', '江西', '安徽', '江苏', '浙江', '上海', '福建', '广东', '广西', '海南', '台湾', '香港', '澳门', '四川'] },
+      { label: '雨季北国 · 麦浪', color: '#a5b8a0', height: 3.4, provinces: ['北京', '天津', '河北', '山东', '河南', '山西', '陕西', '辽宁', '吉林', '黑龙江', '内蒙古'] },
+      { label: '西北干热 · 戈壁', color: '#d3c59f', height: 2.2, provinces: ['新疆', '甘肃', '宁夏'] },
+      { label: '高原清凉 · 草甸', color: '#b2cdd0', height: 2.4, provinces: ['西藏', '青海', '云南', '贵州'] }
     ],
     lines: [
       { label: '江淮梅雨带', color: '#3e7c99', coords: [[106.5, 29.6], [111.3, 30.7], [114.3, 30.6], [116.0, 29.7], [118.8, 32.1], [121.5, 31.2]] }
     ],
     marks: [
       { name: '江淮梅雨', place: '江苏南京', lng: 118.80, lat: 32.06, scene: 'rain', desc: '六月中下旬入梅，阴雨近一月，湿度大、衣物易霉，出梅后转为伏旱。' },
-      { name: '火洲吐鲁番', place: '新疆吐鲁番', lng: 89.19, lat: 42.95, scene: 'heat', desc: '七月均温三十三度，极端最高四十九度，盆地聚热，是中国最热的地方。' },
-      { name: '高原清凉', place: '西藏拉萨', lng: 91.11, lat: 29.65, scene: 'cool', desc: '海拔高、空气稀薄，七月均温仅十余度，昼暖夜凉，无盛夏之感。' },
-      { name: '台风登陆', place: '福建福州', lng: 119.30, lat: 26.08, scene: 'storm', desc: '七月至九月台风频繁登陆东南沿海，带来狂风暴雨，也解伏旱之渴。' },
-      { name: '华北雨季', place: '北京', lng: 116.43, lat: 39.92, scene: 'rain', desc: '七月下旬至八月上旬进入主汛期，全年降水近半集中在这一个月。' },
-      { name: '呼伦贝尔草原', place: '内蒙古呼伦贝尔', lng: 119.77, lat: 49.22, scene: 'cool', desc: '盛夏草原碧绿铺展，均温不足二十度，是北国最凉爽的天然牧场。' }
+      { name: '火洲吐鲁番', place: '新疆吐鲁番', lng: 89.19, lat: 42.95, scene: 'heat', desc: '夏日盆地干燥炎热，戈壁与绿洲相邻，阳光在大地上留下鲜明的明暗。' },
+      { name: '高原清凉', place: '西藏拉萨', lng: 91.11, lat: 29.65, scene: 'cool', desc: '高原夏日昼暖夜凉，河谷草木生长，远山仍可见积雪。' },
+      { name: '台风登陆', place: '福建福州', lng: 119.30, lat: 26.08, scene: 'storm', desc: '夏秋之际，台风可能影响东南沿海，带来明显的风雨变化。' },
+      { name: '华北雨季', place: '北京', lng: 116.43, lat: 39.92, scene: 'rain', desc: '盛夏进入主汛期，午后雷雨渐多，雨水滋润华北平原的田野。' },
+      { name: '呼伦贝尔草原', place: '内蒙古呼伦贝尔', lng: 119.77, lat: 49.22, scene: 'cool', desc: '盛夏草原碧绿铺展，风吹草浪，北国牧场迎来一年中的繁茂时节。' }
     ]
   },
   autumn: {
     cn: '秋', en: 'AUTUMN', range: '九月—十一月', fx: 'leaf',
     light: { main: { color: '#ffd9a4', intensity: 1.05 }, ambient: { intensity: .62 } },
-    climate: '冷空气自北向南推进，雨带南撤。华北秋高气爽、昼夜温差大；四川盆地与关中一带阴雨绵绵，称华西秋雨；江南秋老虎余热未消，华南仍热。初霜冻自北向南出现。',
+    climate: '冷空气渐次南下，北方层林转色，华西秋雨绵绵，江南桂香与岭南余暑相遇。',
     phenology: '鸿雁南飞，草木黄落。华北柿红梨熟，江南桂子飘香，东北层林尽染。',
     bands: [
-      { label: '秋高气爽 · 红叶', color: '#c4913f', height: 4.0, provinces: ['北京', '天津', '河北', '山东', '山西', '陕西', '河南', '辽宁', '吉林', '黑龙江', '内蒙古', '宁夏', '甘肃', '新疆'] },
-      { label: '华西秋雨 · 烟岚', color: '#948a63', height: 3.0, provinces: ['四川', '重庆', '贵州', '云南'] },
-      { label: '江南迟秋 · 桂香', color: '#b6843c', height: 3.2, provinces: ['江苏', '浙江', '安徽', '江西', '湖南', '湖北', '上海'] },
-      { label: '华南余暑 · 常绿', color: '#bd6740', height: 2.8, provinces: ['广东', '广西', '海南', '台湾', '香港', '澳门', '福建'] }
+      { label: '秋高气爽 · 红叶', color: '#caa679', height: 4.0, provinces: ['北京', '天津', '河北', '山东', '山西', '陕西', '河南', '辽宁', '吉林', '黑龙江', '内蒙古', '宁夏', '甘肃', '新疆'] },
+      { label: '华西秋雨 · 烟岚', color: '#aeb6a2', height: 3.0, provinces: ['四川', '重庆', '贵州', '云南'] },
+      { label: '江南迟秋 · 桂香', color: '#d9bc89', height: 3.2, provinces: ['江苏', '浙江', '安徽', '江西', '湖南', '湖北', '上海'] },
+      { label: '华南余暑 · 常绿', color: '#b7b392', height: 2.8, provinces: ['广东', '广西', '海南', '台湾', '香港', '澳门', '福建'] }
     ],
     lines: [
       { label: '华西秋雨带', color: '#3e7c99', coords: [[104.1, 30.7], [105.8, 32.4], [107.0, 33.1], [108.9, 34.3]] },
       { label: '初霜冻线', color: '#5b6b7f', coords: [[123.4, 41.8], [116.4, 39.9], [114.5, 38.0], [112.5, 37.9], [106.3, 38.5], [98.5, 39.7]] }
     ],
     marks: [
-      { name: '喀纳斯秋色', place: '新疆喀纳斯', lng: 87.02, lat: 48.70, scene: 'gold', desc: '九月白桦与泰加林层林尽染，湖水碧蓝，是中国最早的秋天。' },
+      { name: '喀纳斯秋色', place: '新疆喀纳斯', lng: 87.02, lat: 48.70, scene: 'gold', desc: '入秋之后，白桦与山林渐次转色，金黄树叶映衬湖水与远山。' },
       { name: '九寨沟彩林', place: '四川九寨沟', lng: 103.92, lat: 33.26, scene: 'gold', desc: '十月霜后山林转为红金黄绿，叠瀑彩林相映，华西秋色极致。' },
       { name: '华西秋雨', place: '四川成都', lng: 104.07, lat: 30.67, scene: 'rain', desc: '九十月阴雨绵绵，雨日多而强度小，连日不开，是西南秋季的常态。' },
-      { name: '秋高气爽', place: '北京', lng: 116.43, lat: 39.92, scene: 'gold', desc: '九月天高云淡，香山红叶渐次转红，能见度全年最好。' },
-      { name: '初霜', place: '新疆乌鲁木齐', lng: 87.62, lat: 43.82, scene: 'frost', desc: '九月下旬即见初霜，比华北早约一个月，北疆牧场转入越冬。' },
+      { name: '秋高气爽', place: '北京', lng: 116.43, lat: 39.92, scene: 'gold', desc: '秋日天高云淡，山林红叶渐次转色，草木开始积蓄越冬的力量。' },
+      { name: '初霜', place: '新疆乌鲁木齐', lng: 87.62, lat: 43.82, scene: 'frost', desc: '秋日降温，草叶清晨可见白霜，北疆牧场逐渐转入越冬时节。' },
       { name: '寒露风', place: '湖南长沙', lng: 112.94, lat: 28.23, scene: 'rain', desc: '秋季冷空气南下，晚稻抽穗扬花遇低温，造成空壳减产，称寒露风。' },
       { name: '秋老虎', place: '广东广州', lng: 113.26, lat: 23.13, scene: 'heat', desc: '九月副热带高压南撤前再度北抬，华南晴热如夏，俗称秋老虎。' }
     ]
@@ -167,27 +167,27 @@ const MAP_SEASONS = {
   winter: {
     cn: '冬', en: 'WINTER', range: '十二月—二月', fx: 'snow',
     light: { main: { color: '#dce8f6', intensity: .88 }, ambient: { intensity: .74 } },
-    climate: '冬季风自西伯利亚、蒙古南下，南北温差全年最大。一月零度等温线大致沿秦岭—淮河并西延至青藏高原东南边缘，线北河流封冻、线南不冻。漠河一月均温约零下三十度，海南仍有二十度上下。',
+    climate: '北方水冰地冻，江南寒梅初绽。沿着山河向南，冰雪渐远，岭南仍有常绿花开。',
     phenology: '水始冰，地始冻。北方朔风积雪，江南寒梅初绽，岭南花市如春。',
     bands: [
-      { label: '严寒 · 雪原林海', color: '#56677c', height: 1.8, provinces: ['黑龙江', '吉林', '内蒙古', '新疆'] },
-      { label: '寒冷 · 冻土麦田', color: '#78889c', height: 2.4, provinces: ['辽宁', '北京', '天津', '河北', '山西', '山东', '河南', '陕西', '宁夏', '甘肃', '青海', '西藏'] },
-      { label: '温冷 · 寒梅烟雨', color: '#9fadb9', height: 2.9, provinces: ['江苏', '安徽', '湖北', '四川', '重庆', '贵州', '湖南', '江西', '浙江', '上海'] },
-      { label: '温暖 · 常绿花开', color: '#c8b48c', height: 3.6, provinces: ['广东', '广西', '海南', '福建', '台湾', '香港', '澳门', '云南'] }
+      { label: '严寒 · 雪原林海', color: '#9aafc2', height: 1.8, provinces: ['黑龙江', '吉林', '内蒙古', '新疆'] },
+      { label: '寒冷 · 冻土麦田', color: '#b9c8d2', height: 2.4, provinces: ['辽宁', '北京', '天津', '河北', '山西', '山东', '河南', '陕西', '宁夏', '甘肃', '青海', '西藏'] },
+      { label: '温冷 · 寒梅烟雨', color: '#d2d9d5', height: 2.9, provinces: ['江苏', '安徽', '湖北', '四川', '重庆', '贵州', '湖南', '江西', '浙江', '上海'] },
+      { label: '温暖 · 常绿花开', color: '#c3c9ad', height: 3.6, provinces: ['广东', '广西', '海南', '福建', '台湾', '香港', '澳门', '云南'] }
     ],
     lines: [
       { label: '秦岭—淮河零度线', color: '#a9432f', coords: [[94.5, 29.6], [101.0, 28.0], [104.5, 30.5], [108.9, 33.6], [113.6, 33.0], [117.2, 32.7], [120.0, 33.3]] },
       { label: '寒潮南下路径', color: '#5b6b7f', coords: [[110.0, 49.0], [111.7, 42.0], [114.5, 38.0], [116.4, 35.0], [113.3, 30.6], [113.3, 23.1]] }
     ],
     marks: [
-      { name: '漠河极寒', place: '黑龙江漠河', lng: 122.50, lat: 53.40, scene: 'snow', desc: '一月均温零下三十度，极端最低零下五十二度，是我国最冷的地方。' },
-      { name: '哈尔滨冰雪', place: '黑龙江哈尔滨', lng: 126.53, lat: 45.80, scene: 'snow', desc: '松花江封冻，冰雕雪塑昼夜通明，是冬日北国最盛大的景观。' },
+      { name: '漠河极寒', place: '黑龙江漠河', lng: 122.50, lat: 53.40, scene: 'snow', desc: '严冬降临北方，河流封冻，林间深雪覆盖大地，呈现漫长冬季的静谧。' },
+      { name: '哈尔滨冰雪', place: '黑龙江哈尔滨', lng: 126.53, lat: 45.80, scene: 'snow', desc: '冬季松花江封冻，冰雪景观与城市生活相伴，雪野、林木和江面连成一片。' },
       { name: '坝上雪原', place: '河北张家口', lng: 114.88, lat: 40.82, scene: 'snow', desc: '坝上高原积雪没草，白桦挂霜，一派塞北林海雪原风光。' },
-      { name: '零度分界', place: '安徽蚌埠', lng: 117.36, lat: 32.92, scene: 'freeze', desc: '秦岭—淮河一线一月均温零度，线北河流结冰、线南基本不冻，也是南稻北麦的分界。' },
+      { name: '零度分界', place: '安徽蚌埠', lng: 117.36, lat: 32.92, scene: 'freeze', desc: '秦岭—淮河一带是认识南北冬季气候差异的重要参照，山河两侧各有冬日景象。' },
       { name: '西湖探梅', place: '浙江杭州', lng: 120.15, lat: 30.27, scene: 'bloom', desc: '腊月孤山寒梅初绽，烟雨朦胧，是江南冬天最清雅的颜色。' },
-      { name: '昆明暖冬', place: '云南昆明', lng: 102.71, lat: 25.04, scene: 'mild', desc: '冬季晴暖如春，一月均温八度上下，四季如春，终年花开。' },
-      { name: '海南避寒', place: '海南三亚', lng: 109.51, lat: 18.25, scene: 'mild', desc: '一月均温二十度上下，椰风海韵，是我国冬季最暖的地方。' },
-      { name: '寒潮南下', place: '湖北武汉', lng: 114.30, lat: 30.60, scene: 'coldwave', desc: '强冷空气一夜可降温十余度，长江流域出现雨雪冰冻，江湖封冻。' }
+      { name: '昆明暖冬', place: '云南昆明', lng: 102.71, lat: 25.04, scene: 'mild', desc: '高原城市冬季多见晴日，常绿草木与花色点缀街巷，昼夜仍有温差。' },
+      { name: '海南避寒', place: '海南三亚', lng: 109.51, lat: 18.25, scene: 'mild', desc: '南海岸边椰林常绿，冬日阳光与海风相伴，呈现温暖的滨海景象。' },
+      { name: '寒潮南下', place: '湖北武汉', lng: 114.30, lat: 30.60, scene: 'coldwave', desc: '强冷空气南下时，长江流域可能经历明显降温，雨雪天气带来另一种冬日面貌。' }
     ]
   }
 };
@@ -300,39 +300,45 @@ function setSeason(season) {
 
 /* ---------- 当前节气 ---------- */
 
-/** 以各节气交节起始日为界，今天落在 [起始日, 下一节气起始日) 即属前一节气 */
-function getCurrentTerm(terms) {
-  if (!Array.isArray(terms) || terms.length === 0) return null;
-  const now = new Date();
-  const today = (now.getMonth() + 1) * 100 + now.getDate();
+function getCurrentTerm(terms, period = solarTermPeriod(store.termTimes)) {
+  if (!period.current || !Array.isArray(terms)) return null;
+  return terms.find(term => term.name === period.current.name) || null;
+}
 
-  const marks = terms
-    .filter(t => t.month && t.day)
-    .map(t => ({ term: t, md: t.month * 100 + t.day }))
-    .sort((a, b) => a.md - b.md);
-  if (marks.length === 0) return null;
+let todayTimer;
 
-  let cur = marks[marks.length - 1];
-  for (const m of marks) {
-    if (m.md <= today) cur = m; else break;
+function refreshToday() {
+  window.clearTimeout(todayTimer);
+  const slot = document.getElementById('today-term');
+  if (!slot) return;
+
+  const period = solarTermPeriod(store.termTimes);
+  const term = getCurrentTerm(store.terms, period);
+  const start = term ? period.current.start : '';
+  if (slot.dataset.start !== start) {
+    slot.dataset.start = start;
+    slot.innerHTML = term ? `
+      <a class="today-card" href="#/term/${esc(term.id)}">
+        <span class="today-k">今日节气</span><span class="today-v">${esc(term.name)}</span>
+        <time class="today-d" datetime="${esc(start)}">北京时间 ${esc(start.slice(0, 16).replace('T', ' '))} 交节</time>
+        <span class="today-arrow">→</span>
+      </a>` : '<span class="today-card"><span class="today-k">今日节气</span><span class="today-d">资料未覆盖</span></span>';
+    document.querySelectorAll('.term-card').forEach(card => {
+      const active = card.dataset.termId === term?.id;
+      card.classList.toggle('current', active);
+      card.querySelector('.tc-now').hidden = !active;
+    });
   }
-  return cur.term;
+  if (period.nextAt !== null) {
+    // 浏览器的单次定时器最长约 24.8 天，唤醒后总是重读当前时钟。
+    todayTimer = window.setTimeout(refreshToday, Math.min(period.nextAt - Date.now(), 2147483647));
+  }
 }
 
 /* ---------- 封面 ---------- */
 
 function sectionCover() {
-  const cur = getCurrentTerm(store.terms);
   const terms = store.terms || [];
-
-  const today = cur ? `
-    <a class="today-card anim-item" style="--i:3" href="#/term/${esc(cur.id)}">
-      <span class="today-k">今日节气</span>
-      <span class="today-v">${esc(cur.name)}</span>
-      <span class="today-d">${esc(cnDate(cur))}</span>
-      <span class="today-arrow">→</span>
-    </a>` : '';
-
   const strip = terms.map(t => `<span>${esc(t.name)}</span>`).join('');
 
   return `
@@ -341,7 +347,7 @@ function sectionCover() {
         <p class="eyebrow anim-item" style="--i:0">中国人的时间智慧</p>
         <h2 class="cover-title anim-item" style="--i:1">二十四节气</h2>
         <p class="cover-desc anim-item" style="--i:2">以太阳黄经为序，串联气候、物候、习俗与诗文<br>循着交付资料，走近一年的二十四个节点</p>
-        ${today}
+        <div id="today-term" class="anim-item" style="--i:3" aria-live="polite"></div>
       </div>
       <div class="term-strip" aria-hidden="true"><div class="term-strip-track">${strip}${strip}</div></div>
       <p class="scroll-hint">向下滚动</p>
@@ -354,14 +360,12 @@ function sectionSeason(season) {
   const terms = (store.terms || []).filter(t => t.season === season.key);
   if (terms.length === 0) return '';
 
-  const cur = getCurrentTerm(store.terms);
   const first = terms[0];
   const last = terms[terms.length - 1];
 
   const cards = terms.map((t, i) => {
-    const isCur = cur && t.id === cur.id;
     return `
-      <a class="term-card season-${season.key}${isCur ? ' current' : ''}" href="#/term/${esc(t.id)}"
+      <a class="term-card season-${season.key}" data-term-id="${esc(t.id)}" href="#/term/${esc(t.id)}"
          style="--i:${i + 1};
                 --wx:${18 + (i * 17) % 42}%; --wy:${34 + (i * 9) % 18}%;
                 --wx2:${58 + (i * 13) % 28}%; --wy2:${20 + (i * 7) % 26}%">
@@ -373,7 +377,7 @@ function sectionSeason(season) {
           ${t.phenology[0] ? `<span class="tc-hou">${esc(t.phenology[0])}</span>` : ''}
           <span class="tc-meta">
             <span class="tc-date">${esc(cnDate(t))}</span>
-            ${isCur ? '<span class="tc-now">今日</span>' : ''}
+            <span class="tc-now" hidden>今日</span>
           </span>
         </span>
       </a>`;
@@ -416,7 +420,7 @@ function sectionFeatures() {
             <span class="feature-no">二</span>
             <span class="feature-main">
               <span class="feature-name">节气问答</span>
-              <span class="feature-desc">基于交付资料检索作答，无依据时如实说明</span>
+              <span class="feature-desc">按节气查物候、食俗与地方习俗，阅读原文出处</span>
             </span>
             <span class="feature-count">${termCount ? `${cnNum(termCount)} 条记录` : '数据未就绪'}</span>
             <span class="feature-arrow">→</span>
@@ -447,7 +451,7 @@ function sectionData() {
           <div class="data-stat"><strong>${kg ? cnNum(kg.stats.relations) : '—'}</strong><span>关系条目</span></div>
           <div class="data-stat"><strong>${cnNum(covered)}<em>／${cnNum(terms.length)}</em></strong><span>关系覆盖</span></div>
         </div>
-        <p class="data-note anim-item" style="--i:3">基础资料包含交节规则、气候、三候、习俗、食俗、诗词、地域与出处；知识关系统一记录来源字段与资料页，可逐条回溯。资料未覆盖的内容在页面中如实标注，不做补写。</p>
+        <p class="data-note anim-item" style="--i:3">基础资料包含交节规则、气候、三候、习俗、食俗、诗词、地域与出处；知识关系统一记录来源字段与资料页，可逐条回溯。资料未覆盖的内容在页面中如实标注，不做补写。今日节气的交节时刻据<a href="https://www.hko.gov.hk/en/gts/astronomy/Solar_Term.htm" target="_blank" rel="noopener">香港天文台逐年节气表</a>。</p>
       </div>
     </section>`;
 }
@@ -469,35 +473,18 @@ function placeCandidates(term) {
   ];
 }
 
-function resolveTermPlace(term) {
-  return placeCandidates(term)[0] || { key: '', label: '中原', lng: 113.6, lat: 34.0, i: -1 };
-}
-
-/** 同一地点被多个节气引用时，用很小的半径在原地错开并抬高，避免光点叠成一颗 */
-function buildMapPoints() {
-  const used = [];
-  return (store.terms || []).map(term => {
-    const cands = placeCandidates(term);
-
-    const free = cands.find(c => !used.some(u =>
-      Math.abs(u.lng - c.lng) < .3 && Math.abs(u.lat - c.lat) < .25));
-    if (free) {
-      used.push(free);
-      return { term, place: free, z: 3.4 };
-    }
-
-    const base = cands[0] || { key: '', label: '中原', lng: 113.6, lat: 34.0 };
-    const n = used.filter(u => u.label === base.label).length;
-    const r = .34 + n * .14;
-    const a = n * 2.4 - Math.PI / 3;
-    const place = {
-      ...base,
-      lng: base.lng + Math.cos(a) * r,
-      lat: base.lat + Math.sin(a) * r
-    };
-    used.push(place);
-    return { term, place, z: 3.4 + (n + 1) * 1.1 };
-  });
+/** 从正式资料地域中取点，重合时优先选同条资料中的其他地点。 */
+function buildMapPoints(key) {
+  const used = new Set();
+  const points = [];
+  for (const term of (store.terms || []).filter(t => t.season === key)) {
+    const candidates = placeCandidates(term);
+    const place = candidates.find(c => !used.has(c.label)) || candidates[0];
+    if (!place) continue;
+    used.add(place.label);
+    points.push({ term, place });
+  }
+  return points;
 }
 
 function shortProvince(name) {
@@ -505,26 +492,43 @@ function shortProvince(name) {
 }
 
 function mapLegendHtml(key) {
-  const s = MAP_SEASONS[key] || MAP_SEASONS.spring;
-  const sceneKeys = [...new Set(s.marks.map(m => m.scene).filter(k => MAP_SCENE_STYLE[k]))];
-  return [
-    ...s.bands.map(b => `<span><i style="background:${b.color}"></i>${esc(b.label)}</span>`),
-    ...s.lines.map(l => `<span><i class="is-line" style="background:${l.color}"></i>${esc(l.label)}</span>`),
-    ...sceneKeys.map(k => {
-      const st = MAP_SCENE_STYLE[k];
-      return `<span><i class="is-scene sym-${esc(st.symbol)}" style="background:${st.color}"></i>${esc(st.label)}</span>`;
-    }),
-    '<span><i class="is-dot"></i>节气现场</span>'
-  ].join('');
+  const s = MAP_SEASONS[key];
+  return `<span class="map-legend-label">季候分布示意</span>${s.bands.map(b =>
+    `<span><i style="background:${b.color}"></i>${esc(b.label)}</span>`).join('')}
+    <span><i class="is-dot"></i>物候地点</span>
+    <span><i class="is-term"></i>节气资料</span>`;
 }
 
-/** 左侧季候说明：随季节切换，交代整体气候与物候背景 */
 function mapSeasonNote(key) {
-  const s = MAP_SEASONS[key] || MAP_SEASONS.spring;
-  return `
-    <p class="msn-head">${s.cn} · ${esc(s.range)}</p>
-    <p class="msn-text">${esc(s.climate)}</p>
-    <p class="msn-hou">${esc(s.phenology)}</p>`;
+  const s = MAP_SEASONS[key];
+  const terms = (store.terms || []).filter(t => t.season === key);
+  return `<p class="msn-head">${s.cn}<span>${esc(terms[0]?.name)} — ${esc(terms.at(-1)?.name)}</span></p>
+    <p class="msn-text">${esc(s.climate)}</p>`;
+}
+
+function mapScenePicker(key, selected) {
+  return MAP_SEASONS[key].marks.map((scene, index) =>
+    `<button class="scene-pick${index === selected ? ' active' : ''}" type="button"
+      data-scene-index="${index}" aria-pressed="${index === selected}">${esc(scene.name)}</button>`).join('');
+}
+
+function mapSceneDetail(key, index) {
+  const scene = MAP_SEASONS[key].marks[index];
+  return `<figure class="map-scene-figure">
+      <img class="map-scene-image" src="img/scenes/${scene.scene}.jpg" alt="${esc(MAP_SCENE_STYLE[scene.scene].label)}水彩意象"
+        width="640" height="400" loading="lazy">
+      <figcaption>季节意象</figcaption>
+    </figure>
+    <div class="map-scene-copy"><p class="map-scene-place">${esc(scene.place)}</p>
+      <h3 class="map-scene-name">${esc(scene.name)}</h3>
+      <p class="map-scene-desc">${esc(scene.desc)}</p>
+    </div>`;
+}
+
+function mapTermLinks(key) {
+  return (store.terms || []).filter(t => t.season === key).map(term =>
+    `<a class="map-term" href="#/term/${esc(term.id)}"><span>${esc(term.name)}</span>
+      <small>${esc(term.phenology[0] ? stripHou(term.phenology[0]) : term.calendar)}</small></a>`).join('');
 }
 
 function defaultMapSeason() {
@@ -535,35 +539,57 @@ function defaultMapSeason() {
 function sectionMap() {
   if (!(store.terms || []).length) return '';
   const key = defaultMapSeason();
-
-  return `
-    <section class="panel panel-map" data-season="" data-title="版图">
-      <div class="map-aside">
-        <p class="eyebrow anim-item" style="--i:0">TERROIR OF TIME</p>
-        <h2 class="map-title anim-item" style="--i:1">节气版图</h2>
-        <p class="map-desc anim-item" style="--i:2">二十四节气起于黄河流域，气候却因山川纬度的不同而南北殊异。切换四季，看同一片土地上的寒暑与物候推移。</p>
-        <div class="map-tabs anim-item" style="--i:3" role="tablist" aria-label="季节图层">
-          ${SEASONS.map(s => `<button type="button" class="map-tab${s.key === key ? ' active' : ''}" data-season-key="${s.key}" role="tab" aria-selected="${s.key === key}">${s.cn}</button>`).join('')}
+  return `<section class="panel panel-map atlas-panel" data-season="" data-map-season="${key}" data-title="物候地图">
+      <header class="atlas-heading">
+        <div><p class="eyebrow">二十四节气 · 立体物候地图</p><h2 class="map-title">山河有时</h2></div>
+        <p class="map-desc">从北国冰雪，到江南花信。<br>沿着山河，读懂四季的不同步。</p>
+      </header>
+      <div class="atlas-layout">
+        <div class="map-stage">
+          <div class="map-toolbar">
+            <div class="map-tabs" role="tablist" aria-label="季节图层">
+              ${SEASONS.map(s => `<button class="map-tab${s.key === key ? ' active' : ''}" type="button"
+                id="map-tab-${s.key}" data-season-key="${s.key}" role="tab" aria-controls="map-season-content"
+                aria-selected="${s.key === key}" tabindex="${s.key === key ? '0' : '-1'}">${s.cn}<span>${s.en}</span></button>`).join('')}
+            </div>
+            <button class="map-reset" type="button" data-map-reset disabled aria-label="复位地图视角">复位视角 ↗</button>
+          </div>
+          <div class="map-canvas" id="map-canvas" aria-label="可拖动旋转的中国立体物候地图">
+            <p class="map-loading">正在展开山河……</p>
+          </div>
+          <div class="map-legend" id="map-legend">${mapLegendHtml(key)}</div>
+          <p class="map-hint">拖动旋转 · 滚轮缩放 · 点选地点看物候</p>
         </div>
-        <div class="map-legend anim-item" style="--i:4" id="map-legend">${mapLegendHtml(key)}</div>
-        <div class="map-season-note anim-item" style="--i:5" id="map-season-note">${mapSeasonNote(key)}</div>
+        <aside class="map-aside" id="map-season-content" role="tabpanel" aria-labelledby="map-tab-${key}">
+          <img class="atlas-season-image" src="img/season-${key}.jpg" alt="" aria-hidden="true" loading="lazy">
+          <div class="map-season-note" id="map-season-note">${mapSeasonNote(key)}</div>
+          <div class="scene-picker" id="map-scenes" role="group" aria-label="物候地点">${mapScenePicker(key, 0)}</div>
+          <div class="map-scene-detail" id="map-scene-detail" aria-live="polite">${mapSceneDetail(key, 0)}</div>
+        </aside>
       </div>
-      <div class="map-stage anim-item" style="--i:2">
-        <div class="map-canvas" id="map-canvas"><p class="map-loading">正在绘制版图……</p></div>
-        <p class="map-hint">拖动旋转 · 滚轮缩放 · 悬浮符号看风景</p>
-      </div>
+      <nav class="map-term-strip" aria-label="本季节气资料">${mapTermLinks(key)}</nav>
     </section>`;
 }
 
 let mapChart = null;
+let mapResizeObserver = null;
 let chinaGeoPromise = null;
-let mapResizeBound = false;
+
+function disposeMapPanel() {
+  mapResizeObserver?.disconnect();
+  mapResizeObserver = null;
+  mapChart?.dispose();
+  mapChart = null;
+}
 
 function loadChinaGeo() {
   if (!chinaGeoPromise) {
     chinaGeoPromise = fetch('data/china.json').then(res => {
       if (!res.ok) throw new Error('china.json ' + res.status);
       return res.json();
+    }).catch(error => {
+      chinaGeoPromise = null;
+      throw error;
     });
   }
   return chinaGeoPromise;
@@ -572,308 +598,221 @@ function loadChinaGeo() {
 function hasWebGL() {
   try {
     const canvas = document.createElement('canvas');
-    return !!(window.WebGLRenderingContext &&
-      (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
-  } catch (err) {
+    const context = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    if (!context) return false;
+    context.getExtension('WEBGL_lose_context')?.loseContext();
+    return true;
+  } catch {
     return false;
   }
 }
 
 async function setupMapPanel(container) {
-  const el = container.querySelector('#map-canvas');
-  if (!el) return;
-
-  if (typeof echarts === 'undefined') {
-    el.innerHTML = '<p class="map-loading">地图组件未加载</p>';
-    return;
-  }
-  if (!hasWebGL()) {
-    el.innerHTML = '<p class="map-loading">当前浏览器未启用 WebGL，无法绘制立体版图</p>';
-    return;
-  }
-
+  const panel = container.querySelector('.atlas-panel');
+  if (!panel) return;
+  const el = panel.querySelector('#map-canvas');
+  const tabs = [...panel.querySelectorAll('.map-tab')];
+  const reset = panel.querySelector('[data-map-reset]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seasonKey = panel.dataset.mapSeason;
+  let selectedScene = 0;
+  let chart = null;
+  let points = buildMapPoints(seasonKey);
   let geo;
-  try {
-    geo = await loadChinaGeo();
-  } catch (err) {
-    el.innerHTML = '<p class="map-loading">地图数据读取失败</p>';
-    return;
+  function homeView() {
+    return { alpha: 53, beta: 0, distance: el.clientWidth < 520 ? 130 : 90, center: [0, 0, 0] };
   }
-  if (!document.body.contains(el)) return;
 
-  const points = buildMapPoints();
-  const provinceNames = (geo.features || [])
-    .map(f => f.properties && f.properties.name)
-    .filter(Boolean);
-  const matchProvince = short => provinceNames.find(n => shortProvince(n) === short) || '';
-
-  echarts.registerMap('china', geo);
-
-  el.innerHTML = '';
-  mapChart = echarts.init(el);
-
-  function buildOption(key) {
-    const s = MAP_SEASONS[key] || MAP_SEASONS.spring;
-    const regions = [];
-    const matched = new Set();
-    s.bands.forEach(b => b.provinces.forEach(short => {
-      const full = matchProvince(short);
-      if (full) {
-        matched.add(full);
-        regions.push({
-          name: full,
-          regionHeight: b.height,
-          itemStyle: {
-            color: b.color,
-            opacity: .96,
-            borderWidth: .8,
-            borderColor: 'rgba(31, 29, 25, .32)'
-          }
-        });
-      }
+  // ECharts GL clips picking to the point-center bounding box. Invisible bounds
+  // keep the full circles/diamonds clickable, including each layer's outermost point.
+  function mapLayerBounds() {
+    return [[70, 15, 0], [140, 60, 3]].map(value => ({
+      value, symbolSize: 0, itemStyle: { opacity: 0 }, label: { show: false }
     }));
-    /* 无名要素（南海诸岛）压平并弱化，避免在低纬度挤出漂浮碎柱 */
-    (geo.features || []).forEach(f => {
-      const n = f.properties && f.properties.name;
-      if (!n || !matched.has(n)) {
-        regions.push({
-          name: n || '',
-          regionHeight: .5,
-          itemStyle: { color: '#e3d9c4', opacity: .8, borderWidth: .5 }
-        });
-      }
-    });
+  }
 
+  function sceneData() {
+    return MAP_SEASONS[seasonKey].marks.map((mark, index) => ({
+      name: mark.name,
+      value: [mark.lng, mark.lat, 2.8],
+      symbolSize: index === selectedScene ? 16 : 10,
+      itemStyle: { color: index === selectedScene ? '#a85138' : '#446f65', opacity: 1, borderColor: '#fffdf6', borderWidth: 2 },
+      label: { show: index === selectedScene, formatter: mark.name, distance: 9,
+        textStyle: { color: '#273f39', fontSize: 13, fontFamily: 'Microsoft YaHei', backgroundColor: 'rgba(252,249,241,.92)', padding: [4, 7] } }
+    })).concat(mapLayerBounds());
+  }
+
+  function selectScene(index) {
+    if (!MAP_SEASONS[seasonKey].marks[index]) return;
+    selectedScene = index;
+    panel.querySelectorAll('[data-scene-index]').forEach(button => {
+      const selected = +button.dataset.sceneIndex === index;
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+    panel.querySelector('#map-scene-detail').innerHTML = mapSceneDetail(seasonKey, index);
+    if (chart) chart.setOption({ series: [{ id: 'atlas-scenes', data: sceneData() }] });
+  }
+
+  function paintSeason(key) {
+    seasonKey = key;
+    selectedScene = 0;
+    points = buildMapPoints(key);
+    panel.dataset.mapSeason = key;
+    tabs.forEach(tab => {
+      const selected = tab.dataset.seasonKey === key;
+      tab.classList.toggle('active', selected);
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    panel.querySelector('.map-aside').setAttribute('aria-labelledby', 'map-tab-' + key);
+    panel.querySelector('.atlas-season-image').src = `img/season-${key}.jpg`;
+    panel.querySelector('#map-season-note').innerHTML = mapSeasonNote(key);
+    panel.querySelector('#map-legend').innerHTML = mapLegendHtml(key);
+    panel.querySelector('#map-scenes').innerHTML = mapScenePicker(key, 0);
+    panel.querySelector('#map-scene-detail').innerHTML = mapSceneDetail(key, 0);
+    panel.querySelector('.map-term-strip').innerHTML = mapTermLinks(key);
+    if (chart) chart.setOption(buildOption(), true);
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      if (tab.dataset.seasonKey !== seasonKey) paintSeason(tab.dataset.seasonKey);
+    });
+    tab.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = tabs.length - 1;
+      if (next === undefined) return;
+      event.preventDefault();
+      tabs[next].focus();
+      tabs[next].click();
+    });
+  });
+  panel.querySelector('#map-scenes').addEventListener('click', event => {
+    const button = event.target.closest('[data-scene-index]');
+    if (button) selectScene(+button.dataset.sceneIndex);
+  });
+  reset.addEventListener('click', () => {
+    if (chart) chart.setOption({ geo3D: { viewControl: homeView() } });
+  });
+
+  function buildOption() {
+    const season = MAP_SEASONS[seasonKey];
+    const colors = new Map();
+    season.bands.forEach(band => band.provinces.forEach(province => colors.set(province, band.color)));
+    const regions = geo.features.map(feature => {
+      const name = feature.properties?.name || '';
+      return {
+        name,
+        height: name ? (name === '海南省' ? .3 : 2.2) : 0,
+        itemStyle: { color: colors.get(shortProvince(name)) || '#d7d3bf',
+          opacity: 1, borderWidth: name ? .7 : 0, borderColor: 'rgba(255,251,235,.78)' }
+      };
+    });
     return {
       backgroundColor: 'transparent',
+      animation: !reducedMotion,
+      animationDuration: 450,
+      animationDurationUpdate: 250,
       tooltip: {
         appendToBody: true,
-        backgroundColor: 'rgba(251, 248, 240, .98)',
-        borderColor: 'rgba(31, 29, 25, .16)',
-        borderWidth: 1,
-        padding: 0,
-        extraCssText: 'max-width:284px;box-shadow:0 18px 44px rgba(31,29,25,.22);border-radius:4px;overflow:hidden;',
-        textStyle: { color: '#1f1d19', fontSize: 12, lineHeight: 20 },
-        formatter: p => {
-          if (p.seriesName === '季节景色') {
-            const m = s.marks[p.dataIndex];
-            const st = m && MAP_SCENE_STYLE[m.scene];
-            if (!m) return '';
-            return `
-              <div class="scene-tip">
-                <img class="scene-tip-img" src="img/scenes/${m.scene}.jpg" alt="${esc(m.name)}" loading="lazy"/>
-                <div class="scene-tip-body">
-                  <p class="scene-tip-name">${esc(m.name)}<span>${esc(m.place)}</span></p>
-                  ${st ? `<p class="scene-tip-tag" style="--tag-c:${st.color}">${esc(st.label)}</p>` : ''}
-                  <p class="scene-tip-desc">${esc(m.desc)}</p>
-                </div>
-              </div>`;
+        backgroundColor: 'rgba(252,249,241,.98)',
+        borderColor: '#d5d6c7',
+        textStyle: { color: '#263c35', fontSize: 12 },
+        extraCssText: 'max-width:240px;white-space:normal;line-height:1.8;box-shadow:0 10px 32px rgba(26,50,40,.1)',
+        formatter: params => {
+          if (params.seriesId === 'atlas-scenes') {
+            const mark = season.marks[params.dataIndex];
+            return `<strong>${esc(mark.name)}</strong><br>${esc(mark.place)}<br>点选查看物候`;
           }
-          if (p.seriesName === '节气现场') {
-            const it = points[p.dataIndex];
-            return it ? `<div class="scene-tip-mini"><b>${esc(it.term.name)}</b>　${esc(it.place.label)}<br/>${esc(it.term.climate)}</div>` : '';
+          if (params.seriesId === 'atlas-terms') {
+            const point = points[params.dataIndex];
+            return point ? `<strong>${esc(point.term.name)}</strong> · ${esc(point.place.label)}<br>查看节气资料 →` : '';
           }
           return '';
         }
       },
       geo3D: {
-        map: 'china',
-        roam: true,
-        boxWidth: 104,
-        boxHeight: 16,
-        regionHeight: 2.8,
-        itemStyle: {
-          color: '#efe7d6',
-          opacity: 1,
-          borderWidth: .7,
-          borderColor: 'rgba(31, 29, 25, .28)'
-        },
+        map: 'china', boxWidth: 106, boxHeight: 10, regionHeight: 2.2,
+        itemStyle: { color: '#c5cfb9', borderWidth: .7, borderColor: 'rgba(255,251,235,.78)' },
         regions,
-        emphasis: {
-          itemStyle: { color: '#e4d7bd' },
-          label: { show: true, color: '#1f1d19', fontSize: 11 }
-        },
         label: { show: false, formatter: p => shortProvince(p.name) },
+        emphasis: { itemStyle: { color: '#e7cf9e' }, label: { show: false } },
         shading: 'lambert',
-        light: {
-          main: { intensity: s.light.main.intensity, color: s.light.main.color, shadow: false, alpha: 46, beta: 26 },
-          ambient: { intensity: s.light.ambient.intensity }
-        },
-        viewControl: {
-          alpha: 46, beta: 6, distance: 92,
-          autoRotate: false,
-          minDistance: 58, maxDistance: 190,
-          animationDurationUpdate: 900,
-          animationEasingUpdate: 'cubicInOut'
-        },
-        groundPlane: { show: false }
+        light: { main: { color: season.light.main.color, intensity: .85, shadow: false, alpha: 50, beta: 18 },
+          ambient: { intensity: .35 } },
+        viewControl: { ...homeView(), autoRotate: false, minDistance: 70, maxDistance: 180,
+          minAlpha: 25, maxAlpha: 85, animationDurationUpdate: reducedMotion ? 0 : 650 },
+        groundPlane: { show: false },
+        temporalSuperSampling: { enable: true }
       },
       series: [
-        {
-          name: '季节界线',
-          type: 'lines3D',
-          coordinateSystem: 'geo3D',
-          polyline: true,
-          silent: true,
-          lineStyle: { width: 2.2, opacity: .85 },
-          data: s.lines.map(l => ({
-            coords: l.coords.map(([lng, lat]) => [lng, lat, 5.6]),
-            lineStyle: { color: l.color }
-          }))
-        },
-        {
-          name: '季节景色',
-          type: 'scatter3D',
-          coordinateSystem: 'geo3D',
-          symbol: 'circle',
-          symbolSize: 10,
-          itemStyle: { borderWidth: 1.2, borderColor: '#fbf8f0', opacity: .96 },
-          label: { show: false },
-          emphasis: { label: { show: false }, itemStyle: { color: '#a9432f' }, scale: 1.5 },
-          data: s.marks.map(m => {
-            const st = MAP_SCENE_STYLE[m.scene] || MAP_SCENE_STYLE.bloom;
-            return {
-              name: m.name,
-              symbol: st.symbol,
-              symbolSize: st.size,
-              value: [m.lng, m.lat, (st.symbol === 'pin' ? 7.0 : 6.3)],
-              itemStyle: { color: st.color, borderWidth: 1.2, borderColor: '#fbf8f0', opacity: .97 }
-            };
-          })
-        },
-        {
-          name: '节气现场',
-          type: 'scatter3D',
-          coordinateSystem: 'geo3D',
-          symbol: 'circle',
-          symbolSize: 5.6,
-          itemStyle: { borderWidth: 1, borderColor: '#fbf8f0', opacity: .9 },
-          label: { show: false },
-          emphasis: { label: { show: false }, itemStyle: { color: '#a9432f' }, scale: 1.6 },
-          data: points.map(p => ({
-            name: p.term.name,
-            value: [p.place.lng, p.place.lat, (p.z || 3.4) + 1.9],
-            itemStyle: { color: MAP_SEASON_COLOR[p.term.season] },
-            termId: p.term.id
-          }))
-        }
+        { id: 'atlas-lines', name: '季候示意', type: 'lines3D', coordinateSystem: 'geo3D',
+          polyline: true, silent: true, lineStyle: { width: 1.6, opacity: .48 },
+          data: season.lines.map(line => ({ coords: line.coords.map(([lng, lat]) => [lng, lat, .2]),
+            lineStyle: { color: line.color } })) },
+        { id: 'atlas-scenes', name: '物候地点', type: 'scatter3D', coordinateSystem: 'geo3D',
+          symbol: 'circle', itemStyle: { opacity: 1 }, label: { show: false },
+          data: sceneData() },
+        { id: 'atlas-terms', name: '节气资料', type: 'scatter3D', coordinateSystem: 'geo3D',
+          symbol: 'diamond', symbolSize: 7, label: { show: false },
+          itemStyle: { color: '#b38b48', borderWidth: 1, borderColor: '#fff8e6', opacity: .95 },
+          data: points.map(point => ({ name: point.term.name, value: [point.place.lng, point.place.lat, .5],
+            termId: point.term.id })).concat(mapLayerBounds()) }
       ]
     };
   }
 
-  let seasonKey = MAP_SEASONS[defaultMapSeason()] ? defaultMapSeason() : 'spring';
-  let flying = false;
-
-  function paint(key) {
-    seasonKey = key;
-    mapChart.setOption(buildOption(key), true);
-    const aside = container.querySelector('.map-aside');
-    if (!aside) return;
-    aside.querySelectorAll('.map-tab').forEach(btn => {
-      const on = btn.dataset.seasonKey === key;
-      btn.classList.toggle('active', on);
-      btn.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    const legend = aside.querySelector('#map-legend');
-    if (legend) legend.innerHTML = mapLegendHtml(key);
-    const note = aside.querySelector('#map-season-note');
-    if (note) note.innerHTML = mapSeasonNote(key);
+  if (typeof echarts === 'undefined' || !hasWebGL()) {
+    el.innerHTML = '<p class="map-loading">立体地图暂不可用，可从物候地点继续探索。</p>';
+    return;
   }
-
-  /* 立体演示：只做由远及近的推入，不自动旋转；用户可自行拖动查看 */
-  function flyIn(startDistance) {
-    if (flying || !mapChart) return;
-    flying = true;
-    const from = { distance: startDistance || 196, alpha: 60 };
-    const to = { distance: 92, alpha: 46 };
-    const t0 = performance.now();
-    const tick = now => {
-      if (!mapChart) { flying = false; return; }
-      const k = Math.min(1, (now - t0) / 1200);
-      const e = 1 - Math.pow(1 - k, 3);
-      mapChart.setOption({
-        geo3D: {
-          viewControl: {
-            autoRotate: false,
-            distance: from.distance + (to.distance - from.distance) * e,
-            alpha: from.alpha + (to.alpha - from.alpha) * e
-          }
-        }
-      });
-      if (k < 1) {
-        requestAnimationFrame(tick);
-      } else {
-        flying = false;
-        if (mapChart) mapChart.setOption({ geo3D: { viewControl: { autoRotate: false } } });
+  try {
+    geo = await loadChinaGeo();
+    if (!el.isConnected) return;
+    echarts.registerMap('china', geo);
+    el.innerHTML = '';
+    chart = echarts.init(el);
+    mapChart = chart;
+    chart.setOption(buildOption());
+    reset.disabled = false;
+    chart.on('click', params => {
+      if (params.seriesId === 'atlas-scenes') selectScene(params.dataIndex);
+      if (params.seriesId === 'atlas-terms') {
+        const term = points[params.dataIndex]?.term;
+        if (term) location.hash = '#/term/' + term.id;
       }
-    };
-    requestAnimationFrame(tick);
-  }
-
-  /* 画布氛围层：春花瓣 / 夏雨丝 / 秋落叶 / 冬飞雪，纯 CSS 动画，不遮挡操作 */
-  function ensureFxLayer() {
-    let fx = el.querySelector('.map-fx');
-    if (!fx) {
-      fx = document.createElement('div');
-      fx.className = 'map-fx';
-      el.appendChild(fx);
-    }
-    return fx;
-  }
-  function paintFx(key) {
-    const fx = ensureFxLayer();
-    fx.className = 'map-fx fx-' + key;
-    const count = 16;
-    fx.innerHTML = Array.from({ length: count }, (_, i) => {
-      const left = (i * 6.3 + (i % 4) * 3.1) % 100;
-      const delay = (i % 8) * .9;
-      const dur = 7 + (i % 5) * 1.6;
-      const drift = ((i * 37) % 60) - 30;
-      const size = 5 + (i % 4) * 2;
-      return `<i style="left:${left.toFixed(1)}%;animation-delay:${delay.toFixed(1)}s;animation-duration:${dur.toFixed(1)}s;--drift:${drift}px;--size:${size}px"></i>`;
-    }).join('');
-  }
-
-  paint(seasonKey);
-  paintFx(seasonKey);
-
-  container.querySelectorAll('.map-tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const key = btn.dataset.seasonKey;
-      if (!MAP_SEASONS[key] || key === seasonKey) return;
-      paint(key);
-      paintFx(key);
-      flyIn(150);
     });
-  });
-
-  /* 风景在悬浮 tooltip 中呈现；点击节气现场点可直达节气资料页 */
-  mapChart.on('click', p => {
-    if (p.seriesName === '节气现场') {
-      const it = points[p.dataIndex];
-      if (it && it.term && it.term.id) location.hash = '#/term/' + it.term.id;
-    }
-  });
-
-  /* 滚到版图这一屏时才播放推近，避免在首屏空播 */
-  const panel = container.querySelector('.panel-map');
-  if (panel && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      if (entries.some(en => en.isIntersecting)) {
-        io.disconnect();
-        flyIn();
+    let compact = el.clientWidth < 520;
+    mapResizeObserver = new ResizeObserver(() => {
+      if (chart.isDisposed()) return;
+      chart.resize();
+      const nextCompact = el.clientWidth < 520;
+      if (nextCompact !== compact) {
+        compact = nextCompact;
+        chart.setOption({ geo3D: { viewControl: homeView() } });
       }
-    }, { threshold: .4 });
-    io.observe(panel);
-  } else {
-    flyIn();
-  }
-
-  if (!mapResizeBound) {
-    mapResizeBound = true;
-    window.addEventListener('resize', () => { if (mapChart) mapChart.resize(); });
+    });
+    mapResizeObserver.observe(el);
+  } catch {
+    if (!el.isConnected) return;
+    chart?.dispose();
+    chart = null;
+    mapChart = null;
+    el.innerHTML = '<p class="map-loading">地图暂时加载失败，可从物候地点继续探索。</p>';
   }
 }
+
+function renderAtlasPage() {
+  setSeason(null);
+  const container = document.getElementById('scroll-container');
+  container.innerHTML = sectionMap() || emptyState('地图资料未就绪');
+  setupMapPanel(container);
+}
+
 
 /* ---------- 全屏翻页 ---------- */
 
@@ -887,8 +826,9 @@ function renderScrollPage() {
     sectionData()
   ].filter(Boolean);
 
-  if (mapChart) { mapChart.dispose(); mapChart = null; }
+  disposeMapPanel();
   container.innerHTML = panels.join('');
+  refreshToday();
   setupMapPanel(container);
 
   const dots = document.getElementById('section-dots');
@@ -973,7 +913,7 @@ function renderTermDetail(termId) {
   const sources = t.sources.length
     ? `<ul class="source-list">${t.sources.map(s => `
         <li>${s.url
-          ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.text)}</a>`
+          ? sourceLink(s.text, s.url)
           : esc(s.text)}</li>`).join('')}</ul>`
     : `<p class="muted">资料未覆盖</p>`;
 
@@ -982,8 +922,9 @@ function renderTermDetail(termId) {
         <h3>诗词</h3>
         <p class="poem-line">${esc(t.poem.content)}</p>
         <cite class="poem-cite">${esc(t.poem.title)}</cite>
+        ${t.poemNote ? `<p class="muted">${esc(t.poemNote)}</p>` : ''}
       </section>`
-    : `<section class="d-card d-wide"><h3>诗词</h3><p class="muted">资料未收录</p></section>`;
+    : `<section class="d-card d-wide"><h3>诗词</h3><p class="muted">资料未覆盖</p></section>`;
 
   const relCounts = `
     <div class="kg-preview">
@@ -1008,6 +949,7 @@ function renderTermDetail(termId) {
           <span class="detail-glyph" aria-hidden="true">${esc(t.seasonCn)}</span>
         </header>
 
+        ${readingPanel(t)}
         <div class="detail-grid">
           <section class="d-card d-wide"><h3>气候</h3><p>${esc(t.climate) || '资料未覆盖'}</p></section>
 
@@ -1032,6 +974,7 @@ function renderTermDetail(termId) {
         </nav>
       </div>
     </section>`;
+  bindReadingPanel(container);
 }
 
 /* ---------- 关系图谱 ---------- */
@@ -1168,7 +1111,7 @@ function renderRelations(selectedId) {
         ${items.length
           ? `<div class="kg-chips">${items.map(it => `
               <span class="kg-chip" data-key="${esc(it.relation.display_text || it.node.name)}" title="${esc(it.relation.source_value || it.node.name)}">${esc(it.relation.display_text || it.node.name)}</span>`).join('')}</div>`
-          : '<p class="muted">资料未收录</p>'}
+          : '<p class="muted">资料未覆盖</p>'}
         ${first && first.relation.source_url
           ? `<a class="kg-source" href="${esc(first.relation.source_url)}" target="_blank" rel="noopener">资料页 ↗</a>`
           : ''}
@@ -1235,214 +1178,6 @@ function bindKgGraph(container) {
   });
 }
 
-/* ---------- 节气问答 ---------- */
-
-function qaExamples() {
-  const t = getCurrentTerm(store.terms) || (store.terms || [])[0];
-  if (!t) return [];
-  return [
-    `${t.name}的三候是什么？`,
-    `${t.name}有什么习俗？`,
-    `${t.name}吃什么？`,
-    `${t.name}有什么诗词？`,
-    `${t.name}在哪些地区？`
-  ];
-}
-
-function renderQa() {
-  const container = document.getElementById('scroll-container');
-  const examples = qaExamples();
-  const cur = getCurrentTerm(store.terms);
-  setSeason(null);
-
-  container.innerHTML = `
-    <section class="panel subpage-panel">
-      <div class="subpage qa">
-        <a class="back-link" href="#cover">← 返回总览</a>
-
-        <div class="subpage-head qa-shell">
-          <p class="eyebrow">ASK THE SOLAR TERMS</p>
-          <h2 class="subpage-title">节气问答</h2>
-          <p class="subpage-desc">回答直接取自交付的节气表与知识关系${cur ? `，当前节气为「${esc(cur.name)}」` : ''}。资料没有覆盖的问题会如实说明，不做推测。</p>
-
-          <form class="qa-form" id="qa-form">
-            <input class="qa-input" id="qa-input" type="text" autocomplete="off"
-              placeholder="试着问：${esc(cur ? cur.name : '立春')}的三候是什么？">
-            <button class="qa-submit" type="submit">提问</button>
-          </form>
-
-          <div class="qa-examples">
-            ${examples.map(q => `<button class="qa-example" type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}
-          </div>
-
-          <div class="qa-answer" id="qa-answer">
-            <p class="muted">输入问题，或点选上方示例开始。</p>
-          </div>
-
-          <p class="qa-note">说明：AI 生成结果（ai/results.json）尚未接入，当前为基于交付资料的知识检索式回答。</p>
-        </div>
-      </div>
-    </section>`;
-
-  const form = document.getElementById('qa-form');
-  const input = document.getElementById('qa-input');
-
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    askQuestion(input.value);
-  });
-
-  document.querySelectorAll('.qa-example').forEach(btn => {
-    btn.addEventListener('click', () => {
-      input.value = btn.dataset.q;
-      askQuestion(btn.dataset.q);
-    });
-  });
-}
-
-function askQuestion(q) {
-  const box = document.getElementById('qa-answer');
-  if (!box) return;
-  const text = String(q || '').trim();
-  if (!text) return;
-  box.innerHTML = renderAnswer(answerQuestion(text));
-}
-
-function answerQuestion(q) {
-  const terms = store.terms || [];
-  const term = terms.find(t => q.includes(t.name)) ||
-    ((/今天|现在|当前/.test(q) && getCurrentTerm(terms)) || null);
-
-  if (term) return answerTerm(term, q);
-
-  /* 没有节气名时，尝试匹配知识关系中的实体 */
-  if (store.kg) {
-    const hits = store.kg.raw.nodes
-      .filter(n => n.type !== 'solar_term' && n.name && n.name.length >= 2 && q.includes(n.name))
-      .sort((a, b) => b.name.length - a.name.length);
-
-    if (hits.length) {
-      const entity = hits[0];
-      const rels = store.kg.raw.relations.filter(r => r.to === entity.id);
-      const fromIds = [...new Set(rels.map(r => r.from))];
-      const froms = fromIds.map(id => store.kg.nodeById.get(id)).filter(Boolean);
-
-      if (froms.length) {
-        const evidence = [...new Set(rels.map(r => r.source_url).filter(Boolean))]
-          .map(url => ({ text: '资料页', url }));
-        return {
-          tag: '关联查询',
-          title: `「${entity.name}」`,
-          body: `<p>在交付资料中，「${esc(entity.name)}」与以下节气相关：</p>
-            <div class="tag-list">${froms.map(n =>
-              `<a class="tag" href="#/term/${esc(n.id)}">${esc(n.name)}</a>`).join('')}</div>`,
-          evidence
-        };
-      }
-    }
-  }
-
-  return { miss: true, question: q };
-}
-
-function answerTerm(t, q) {
-  const intents = [];
-  if (/三候|物候|候/.test(q)) intents.push('phenology');
-  if (/习俗|风俗|传统|活动/.test(q)) intents.push('custom');
-  if (/吃|食|喝|饮/.test(q)) intents.push('food');
-  if (/诗词|诗句|诗文|诗|词/.test(q)) intents.push('poem');
-  if (/气候|天气|气温|温度|冷暖/.test(q)) intents.push('climate');
-  if (/时间|日期|什么时候|几月|几号|交节/.test(q)) intents.push('rule');
-  if (/地域|地区|哪里|地方|省份/.test(q)) intents.push('region');
-  if (/来源|出处|资料|依据/.test(q)) intents.push('sources');
-  if (intents.length === 0) intents.push('overview');
-
-  const hou = t.phenology.map((x, i) => `
-    <div class="hou">
-      <span class="hou-label">${HOU_LABELS[i] || `${cnNum(i + 1)}候`}</span>
-      <span class="hou-text">${esc(stripHou(x))}</span>
-    </div>`).join('');
-
-  const foodItems = t.foods.map(f => {
-    const i = f.search(/[：:]/);
-    return i > 0
-      ? `<li><span class="food-label">${esc(f.slice(0, i))}</span>${esc(f.slice(i + 1))}</li>`
-      : `<li>${esc(f)}</li>`;
-  }).join('');
-
-  const blocks = {
-    phenology: () => `<div class="qa-block"><p class="qa-block-label">三候</p><div class="hou-row">${hou}</div></div>`,
-    custom: () => `<div class="qa-block"><p class="qa-block-label">习俗</p>${t.customs.length
-      ? `<div class="tag-list">${t.customs.map(c => `<span class="tag">${esc(c)}</span>`).join('')}</div>`
-      : '<p class="muted">资料未覆盖</p>'}</div>`,
-    food: () => `<div class="qa-block"><p class="qa-block-label">食俗</p>${foodItems
-      ? `<ul class="food-list">${foodItems}</ul>` : '<p class="muted">资料未覆盖</p>'}</div>`,
-    poem: () => `<div class="qa-block"><p class="qa-block-label">诗词</p>${t.poem
-      ? `<p class="poem-line">${esc(t.poem.content)}</p><cite class="poem-cite">${esc(t.poem.title)}</cite>`
-      : '<p class="muted">资料未收录</p>'}</div>`,
-    climate: () => `<div class="qa-block"><p class="qa-block-label">气候</p><p>${esc(t.climate) || '资料未覆盖'}</p></div>`,
-    rule: () => `<div class="qa-block"><p class="qa-block-label">交节时间</p><p>${esc(cnText(t.term_rule))}</p></div>`,
-    region: () => `<div class="qa-block"><p class="qa-block-label">关联地域</p>${t.regions.length
-      ? `<div class="tag-list">${t.regions.map(r => `<span class="tag">${esc(r)}</span>`).join('')}</div>`
-      : '<p class="muted">资料未覆盖</p>'}</div>`,
-    sources: () => `<div class="qa-block"><p class="qa-block-label">资料来源</p><ul class="source-list">${t.sources.map(s =>
-      `<li>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.text)}</a>` : esc(s.text)}</li>`).join('')}</ul></div>`,
-    overview: () => [
-      blocks.climate(),
-      blocks.phenology(),
-      blocks.custom()
-    ].join('')
-  };
-
-  const labels = {
-    phenology: '三候', custom: '习俗', food: '食俗', poem: '诗词',
-    climate: '气候', rule: '时间', region: '地域', sources: '来源', overview: '概览'
-  };
-
-  return {
-    tag: '节气资料',
-    title: `${t.name} · ${intents.map(k => labels[k]).join('、')}`,
-    body: intents.map(k => blocks[k]()).join(''),
-    evidence: t.sources.filter(s => s.url),
-    termId: t.id,
-    termName: t.name
-  };
-}
-
-function renderAnswer(ans) {
-  if (!ans) return '<p class="muted">请输入一个问题。</p>';
-
-  if (ans.miss) {
-    return `
-      <div class="qa-answer-head">
-        <span class="qa-answer-tag">资料未覆盖</span>
-        <span class="qa-answer-title">${esc(ans.question)}</span>
-      </div>
-      <div class="qa-answer-body">
-        <p>交付的节气表与知识关系中没有能支撑这个问题的记录，这里不做推测。</p>
-        <p class="muted">可以试着问某个节气的三候、习俗、食俗、诗词、地域或交节时间。</p>
-      </div>`;
-  }
-
-  const evidence = ans.evidence && ans.evidence.length
-    ? `<div class="qa-evidence">依据：${ans.evidence.map(e =>
-        e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.text)}</a>` : esc(e.text)
-      ).join(' · ')}</div>`
-    : '';
-
-  const link = ans.termId
-    ? `<p class="qa-note"><a class="text-link" href="#/term/${esc(ans.termId)}">查看「${esc(ans.termName)}」完整资料 →</a></p>`
-    : '';
-
-  return `
-    <div class="qa-answer-head">
-      <span class="qa-answer-tag">${esc(ans.tag)}</span>
-      <span class="qa-answer-title">${esc(ans.title)}</span>
-    </div>
-    <div class="qa-answer-body">${ans.body}</div>
-    ${evidence}${link}`;
-}
-
 /* ---------- 空状态 ---------- */
 
 function emptyState(title) {
@@ -1466,6 +1201,8 @@ function parseHash() {
 }
 
 function render() {
+  disposeMapPanel();
+  window.clearTimeout(todayTimer);
   const { name, param } = parseHash();
   const container = document.getElementById('scroll-container');
   const dots = document.getElementById('section-dots');
@@ -1473,6 +1210,7 @@ function render() {
 
   document.body.classList.remove('header-solid');
   document.body.classList.toggle('is-subpage', !isScroll);
+  document.body.classList.toggle('is-atlas', name === 'atlas');
   dots.style.display = isScroll ? '' : 'none';
 
   document.querySelectorAll('[data-nav]').forEach(a => {
@@ -1482,9 +1220,11 @@ function render() {
   const views = {
     cover:     renderScrollPage,
     overview:  renderScrollPage,
+    atlas:     renderAtlasPage,
     term:      () => renderTermDetail(param),
     relations: () => renderRelations(param),
-    qa:        renderQa
+    qa:        () => renderQa(param),
+    studio:    renderStudio
   };
 
   if (isScroll) setSeason(null);
@@ -1510,6 +1250,10 @@ async function init() {
   }, { passive: true });
 
   window.addEventListener('hashchange', render);
+  window.addEventListener('pageshow', refreshToday);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshToday();
+  });
   render();
 }
 

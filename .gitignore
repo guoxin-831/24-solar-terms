@@ -4,6 +4,35 @@ __pycache__/
 *.pyc
 *.log
 
+# 密钥、个人会话与本机数据库（不随项目发布）
+.env
+.env.*
+!.env.example
+*.credential
+*.pem
+*.key
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.batch.lock
+SolarTermsAI/
+
+# 浏览器登录状态与测试产物
+.playwright/
+.playwright-cli/
+.auth/
+playwright/.auth/
+storageState*.json
+storage-state*.json
+test-results/
+playwright-report/
+*.har
+.DS_Store
+Thumbs.db
+
 # 本地生成物
 .trae-html-share-packages/
 .screenshots/

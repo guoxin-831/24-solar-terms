@@ -1,0 +1,5317 @@
+{
+  "schema": 1,
+  "version": "bf1a36210ef065c532cf4e80ffb0f01b46569cb68ea9b77be04b0fdeae4d620e",
+  "knowledge": "6040972918ed8dadb996fddd34e2ff6667b313b9ad7ab3ed27f4be6a2f339752",
+  "model": "deepseek-flash",
+  "prompts": "31663cba7e8ebf7da351c7ca0272b517b51db78e8026cbb8635305e26230169f",
+  "source_pages": {
+    "https://www.ihchina.cn/solar_details/6968.html": "https://www.ihchina.cn/Article/Index/detail?id=9977",
+    "https://www.ihchina.cn/solar_details/6970.html": "https://www.ihchina.cn/Article/Index/detail?id=9925",
+    "https://www.ihchina.cn/solar_details/6972.html": "https://www.ihchina.cn/Article/Index/detail?id=9896",
+    "https://www.ihchina.cn/solar_details/6975.html": "https://www.ihchina.cn/Article/Index/detail?id=9852",
+    "https://www.ihchina.cn/solar_details/6979.html": "https://www.ihchina.cn/Article/Index/detail?id=9782",
+    "https://www.ihchina.cn/solar_details/6980.html": "https://www.ihchina.cn/Article/Index/detail?id=9768",
+    "https://www.ihchina.cn/solar_details/6982.html": "https://www.ihchina.cn/Article/Index/detail?id=9743",
+    "https://www.ihchina.cn/solar_details/6983.html": "https://www.ihchina.cn/Article/Index/detail?id=9736"
+  },
+  "items": {
+    "ST01": {
+      "content": {
+        "intro": {
+          "text": "立春是二十四节气之首，太阳到达黄经315°时交节，公历通常在2月3日至5日。此时气温上升，日照与降雨趋多，但全国多数地区仍是春天的前奏，需防倒春寒。古人将立春分为三候：东风解冻、蛰虫始振、鱼陟负冰。立春习俗丰富，有迎春、鞭春牛、说春、戴春鸡、佩燕子等，食俗则有咬春，吃春盘、春饼、春卷、萝卜。立春起源黄河流域，浙江衢州九华立春祭、贵州石阡说春等地仍保留相关传统。",
+          "cites": [
+            {
+              "ref": "ST01.term_rule",
+              "name": "立春",
+              "label": "交节规则",
+              "source": "中国科学院紫金山天文台《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《春到人间草木知——二十四节气之立春》",
+              "related_url": "https://www.ihchina.cn/solar_details/40.html",
+              "quote": "太阳黄经 315°；公历 2 月 3—5 日"
+            },
+            {
+              "ref": "ST01.climate",
+              "name": "立春",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《春到人间草木知——二十四节气之立春》",
+              "url": "https://www.ihchina.cn/solar_details/40.html",
+              "quote": "气温上升，日照与降雨趋多，全国多数地区仍是春天的前奏，需防倒春寒。"
+            },
+            {
+              "ref": "ST01.phenology",
+              "name": "立春",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《春到人间草木知——二十四节气之立春》",
+              "related_url": "https://www.ihchina.cn/solar_details/40.html",
+              "quote": "一候东风解冻；二候蛰虫始振；三候鱼陟负冰"
+            },
+            {
+              "ref": "ST01.custom",
+              "name": "立春",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《春到人间草木知——二十四节气之立春》",
+              "url": "https://www.ihchina.cn/solar_details/40.html",
+              "quote": "迎春（演春）；鞭春牛（打春）；说春；戴春鸡；佩燕子"
+            },
+            {
+              "ref": "ST01.food",
+              "name": "立春",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《春到人间草木知——二十四节气之立春》",
+              "url": "https://www.ihchina.cn/solar_details/40.html",
+              "quote": "咬春：春盘、春饼、春卷、萝卜"
+            },
+            {
+              "ref": "ST01.region",
+              "name": "立春",
+              "label": "地域",
+              "source": "中国非物质文化遗产网《春到人间草木知——二十四节气之立春》",
+              "url": "https://www.ihchina.cn/solar_details/40.html",
+              "quote": "起源黄河流域；浙江衢州九华立春祭、贵州石阡说春、陕西铜川戴春鸡、河南内乡打春牛"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "立春到了，太阳黄经315°，公历2月3到5日交节。气温上升，日照和降雨趋多，但全国多数地区仍是春天的前奏，要防倒春寒。三候是东风解冻、蛰虫始振、鱼陟负冰。习俗有迎春、鞭春牛、说春、戴春鸡、佩燕子；吃的方面讲究咬春，春盘、春饼、春卷、萝卜都上桌。立春起源黄河流域，浙江衢州九华立春祭、贵州石阡说春、陕西铜川戴春鸡、河南内乡打春牛，各地过法不同。",
+          "cites": [
+            {
+              "ref": "ST01.term_rule",
+              "name": "立春",
+              "label": "交节规则",
+              "source": "中国科学院紫金山天文台《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《春到人间草木知——二十四节气之立春》",
+              "related_url": "https://www.ihchina.cn/solar_details/40.html",
+              "quote": "太阳黄经 315°；公历 2 月 3—5 日"
+            },
+            {
+              "ref": "ST01.climate",
+              "name": "立春",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《春到人间草木知——二十四节气之立春》",
+              "url": "https://www.ihchina.cn/solar_details/40.html",
+              "quote": "气温上升，日照与降雨趋多，全国多数地区仍是春天的前奏，需防倒春寒。"
+            },
+            {
+              "ref": "ST01.phenology",
+              "name": "立春",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《春到人间草木知——二十四节气之立春》",
+              "related_url": "https://www.ihchina.cn/solar_details/40.html",
+              "quote": "一候东风解冻；二候蛰虫始振；三候鱼陟负冰"
+            },
+            {
+              "ref": "ST01.custom",
+              "name": "立春",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《春到人间草木知——二十四节气之立春》",
+              "url": "https://www.ihchina.cn/solar_details/40.html",
+              "quote": "迎春（演春）；鞭春牛（打春）；说春；戴春鸡；佩燕子"
+            },
+            {
+              "ref": "ST01.food",
+              "name": "立春",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《春到人间草木知——二十四节气之立春》",
+              "url": "https://www.ihchina.cn/solar_details/40.html",
+              "quote": "咬春：春盘、春饼、春卷、萝卜"
+            },
+            {
+              "ref": "ST01.region",
+              "name": "立春",
+              "label": "地域",
+              "source": "中国非物质文化遗产网《春到人间草木知——二十四节气之立春》",
+              "url": "https://www.ihchina.cn/solar_details/40.html",
+              "quote": "起源黄河流域；浙江衢州九华立春祭、贵州石阡说春、陕西铜川戴春鸡、河南内乡打春牛"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "立春在什么时间交节？",
+            "answer": {
+              "text": "立春的交节规则是太阳黄经达到315°，公历日期通常在2月3日至5日之间。",
+              "cites": [
+                {
+                  "ref": "ST01.term_rule",
+                  "name": "立春",
+                  "label": "交节规则",
+                  "source": "中国科学院紫金山天文台《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《春到人间草木知——二十四节气之立春》",
+                  "related_url": "https://www.ihchina.cn/solar_details/40.html",
+                  "quote": "太阳黄经 315°；公历 2 月 3—5 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "立春的物候有哪些？",
+            "answer": {
+              "text": "古人将立春分为三候：一候东风解冻，二候蛰虫始振，三候鱼陟负冰。这些物候描述了立春时节的物候变化。",
+              "cites": [
+                {
+                  "ref": "ST01.phenology",
+                  "name": "立春",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《春到人间草木知——二十四节气之立春》",
+                  "related_url": "https://www.ihchina.cn/solar_details/40.html",
+                  "quote": "一候东风解冻；二候蛰虫始振；三候鱼陟负冰"
+                }
+              ]
+            }
+          },
+          {
+            "question": "立春有哪些习俗和食俗？",
+            "answer": {
+              "text": "立春习俗包括迎春（演春）、鞭春牛（打春）、说春、戴春鸡、佩燕子。食俗方面讲究咬春，吃春盘、春饼、春卷、萝卜。这些习俗和食俗体现了立春的文化内涵。",
+              "cites": [
+                {
+                  "ref": "ST01.custom",
+                  "name": "立春",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《春到人间草木知——二十四节气之立春》",
+                  "url": "https://www.ihchina.cn/solar_details/40.html",
+                  "quote": "迎春（演春）；鞭春牛（打春）；说春；戴春鸡；佩燕子"
+                },
+                {
+                  "ref": "ST01.food",
+                  "name": "立春",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《春到人间草木知——二十四节气之立春》",
+                  "url": "https://www.ihchina.cn/solar_details/40.html",
+                  "quote": "咬春：春盘、春饼、春卷、萝卜"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:00:00+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [
+          "内容包含介绍、口播、问答三种文体，问答覆盖交节时间、物候、习俗食俗三个不同问题，满足要求。",
+          "各句引文均与证据逐字对应，地名、民俗归属、数字、时间均与证据一致，未发现无据断言。",
+          "口播文本口语化、句式短，适合朗读。",
+          "证据中诗词条目未被使用，不影响完整性。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "1951b12d-d524-4052-9ddb-fa15d1520b23",
+          "usage": {
+            "prompt_tokens": 762,
+            "completion_tokens": 1156,
+            "total_tokens": 1918,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 762
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "9592007c-24aa-4f7c-a5a2-0f38002dd080",
+          "usage": {
+            "prompt_tokens": 1879,
+            "completion_tokens": 111,
+            "total_tokens": 1990,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1879
+          }
+        }
+      ]
+    },
+    "ST02": {
+      "content": {
+        "intro": {
+          "text": "雨水是二十四节气之一，交节时间依据太阳黄经达到330°，公历约在2月18日至20日。此时气温回升，冰雪融化，降水增多，雪渐少而雨渐多。古人将雨水分为三候：一候獭祭鱼，二候鸿雁来，三候草木萌动。民间有回娘家、接寿、拉保保等习俗，食俗中常见罐罐肉、猪脚鸡汤等接寿礼。杜甫《春夜喜雨》中“好雨知时节，当春乃发生”正应此节气。川西一带习俗集中，而节气起源地则在黄河流域。",
+          "cites": [
+            {
+              "ref": "ST02.term_rule",
+              "name": "雨水",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+              "related_url": "https://www.ihchina.cn/solar_details/41.html",
+              "quote": "太阳黄经 330°；公历 2 月 18—20 日"
+            },
+            {
+              "ref": "ST02.climate",
+              "name": "雨水",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+              "url": "https://www.ihchina.cn/solar_details/41.html",
+              "quote": "气温回升，冰雪融化，降水增多，雪渐少而雨渐多。"
+            },
+            {
+              "ref": "ST02.phenology",
+              "name": "雨水",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+              "related_url": "https://www.ihchina.cn/solar_details/41.html",
+              "quote": "一候獭祭鱼；二候鸿雁来；三候草木萌动"
+            },
+            {
+              "ref": "ST02.custom",
+              "name": "雨水",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+              "url": "https://www.ihchina.cn/solar_details/41.html",
+              "quote": "回娘家；接寿；拉保保"
+            },
+            {
+              "ref": "ST02.food",
+              "name": "雨水",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+              "url": "https://www.ihchina.cn/solar_details/41.html",
+              "quote": "罐罐肉、猪脚鸡汤（接寿礼）"
+            },
+            {
+              "ref": "ST02.poem",
+              "name": "雨水",
+              "label": "诗词",
+              "source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+              "url": "https://www.ihchina.cn/solar_details/41.html",
+              "quote": "杜甫《春夜喜雨》：好雨知时节，当春乃发生"
+            },
+            {
+              "ref": "ST02.region",
+              "name": "雨水",
+              "label": "地域",
+              "source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+              "url": "https://www.ihchina.cn/solar_details/41.html",
+              "quote": "川西一带习俗集中；节气起源地黄河流域"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "雨水节气，太阳黄经到达330°，公历2月18日至20日交节。此时气温回升，冰雪融化，降水增多，雪渐少而雨渐多。物候上，一候獭祭鱼，二候鸿雁来，三候草木萌动。民间习俗有回娘家、接寿、拉保保，接寿礼常备罐罐肉、猪脚鸡汤。杜甫《春夜喜雨》说“好雨知时节，当春乃发生”，正合雨水时令。川西一带习俗集中，节气起源地则在黄河流域。",
+          "cites": [
+            {
+              "ref": "ST02.term_rule",
+              "name": "雨水",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+              "related_url": "https://www.ihchina.cn/solar_details/41.html",
+              "quote": "太阳黄经 330°；公历 2 月 18—20 日"
+            },
+            {
+              "ref": "ST02.climate",
+              "name": "雨水",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+              "url": "https://www.ihchina.cn/solar_details/41.html",
+              "quote": "气温回升，冰雪融化，降水增多，雪渐少而雨渐多。"
+            },
+            {
+              "ref": "ST02.phenology",
+              "name": "雨水",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+              "related_url": "https://www.ihchina.cn/solar_details/41.html",
+              "quote": "一候獭祭鱼；二候鸿雁来；三候草木萌动"
+            },
+            {
+              "ref": "ST02.custom",
+              "name": "雨水",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+              "url": "https://www.ihchina.cn/solar_details/41.html",
+              "quote": "回娘家；接寿；拉保保"
+            },
+            {
+              "ref": "ST02.food",
+              "name": "雨水",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+              "url": "https://www.ihchina.cn/solar_details/41.html",
+              "quote": "罐罐肉、猪脚鸡汤（接寿礼）"
+            },
+            {
+              "ref": "ST02.poem",
+              "name": "雨水",
+              "label": "诗词",
+              "source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+              "url": "https://www.ihchina.cn/solar_details/41.html",
+              "quote": "杜甫《春夜喜雨》：好雨知时节，当春乃发生"
+            },
+            {
+              "ref": "ST02.region",
+              "name": "雨水",
+              "label": "地域",
+              "source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+              "url": "https://www.ihchina.cn/solar_details/41.html",
+              "quote": "川西一带习俗集中；节气起源地黄河流域"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "雨水节气在什么时间交节？",
+            "answer": {
+              "text": "雨水节气依据太阳黄经达到330°来确定，公历时间通常在2月18日至20日之间。",
+              "cites": [
+                {
+                  "ref": "ST02.term_rule",
+                  "name": "雨水",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+                  "related_url": "https://www.ihchina.cn/solar_details/41.html",
+                  "quote": "太阳黄经 330°；公历 2 月 18—20 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "雨水节气有哪些物候现象？",
+            "answer": {
+              "text": "古人将雨水节气分为三候：一候獭祭鱼，二候鸿雁来，三候草木萌动。这些物候反映了此时气温回升、降水增多的自然变化。",
+              "cites": [
+                {
+                  "ref": "ST02.phenology",
+                  "name": "雨水",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+                  "related_url": "https://www.ihchina.cn/solar_details/41.html",
+                  "quote": "一候獭祭鱼；二候鸿雁来；三候草木萌动"
+                },
+                {
+                  "ref": "ST02.climate",
+                  "name": "雨水",
+                  "label": "气候",
+                  "source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+                  "url": "https://www.ihchina.cn/solar_details/41.html",
+                  "quote": "气温回升，冰雪融化，降水增多，雪渐少而雨渐多。"
+                }
+              ]
+            }
+          },
+          {
+            "question": "雨水节气有哪些习俗和食俗？",
+            "answer": {
+              "text": "雨水节气民间有回娘家、接寿、拉保保等习俗，接寿礼中常见罐罐肉、猪脚鸡汤。这些习俗在川西一带较为集中。",
+              "cites": [
+                {
+                  "ref": "ST02.custom",
+                  "name": "雨水",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+                  "url": "https://www.ihchina.cn/solar_details/41.html",
+                  "quote": "回娘家；接寿；拉保保"
+                },
+                {
+                  "ref": "ST02.food",
+                  "name": "雨水",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+                  "url": "https://www.ihchina.cn/solar_details/41.html",
+                  "quote": "罐罐肉、猪脚鸡汤（接寿礼）"
+                },
+                {
+                  "ref": "ST02.region",
+                  "name": "雨水",
+                  "label": "地域",
+                  "source": "中国非物质文化遗产网《东风解冻散为雨——二十四节气之雨水》",
+                  "url": "https://www.ihchina.cn/solar_details/41.html",
+                  "quote": "川西一带习俗集中；节气起源地黄河流域"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T11:59:59+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "65add518-b9af-4641-91b9-b153a871d2cc",
+          "usage": {
+            "prompt_tokens": 698,
+            "completion_tokens": 1129,
+            "total_tokens": 1827,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 698
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "ff5f9133-3a91-416a-8fe3-f6d979d44fa4",
+          "usage": {
+            "prompt_tokens": 1783,
+            "completion_tokens": 20,
+            "total_tokens": 1803,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1783
+          }
+        }
+      ]
+    },
+    "ST03": {
+      "content": {
+        "intro": {
+          "text": "惊蛰是二十四节气之一，交节时太阳到达黄经345°，公历日期在3月5日至7日之间。此时大地回暖，长江流域天公有雷，雨水增多，进入春耕季节。古人将惊蛰分为三候：一候桃始华，二候仓庚鸣，三候鹰化为鸠。围绕这一节气，各地形成了蒙鼓皮、祭白虎、扫虫节、炒虫等习俗，食俗则有吃梨、炒豆、炒米谷。韦应物《观田家》以“微雨众卉新，一雷惊蛰始”点出节令特征。",
+          "cites": [
+            {
+              "ref": "ST03.term_rule",
+              "name": "惊蛰",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《最是一年春好处——二十四节气之惊蛰》",
+              "related_url": "https://www.ihchina.cn/solar_details/42.html",
+              "quote": "太阳黄经 345°；公历 3 月 5—7 日"
+            },
+            {
+              "ref": "ST03.climate",
+              "name": "惊蛰",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《最是一年春好处——二十四节气之惊蛰》",
+              "url": "https://www.ihchina.cn/solar_details/42.html",
+              "quote": "大地回暖，长江流域天公有雷，雨水增多，进入春耕季节。"
+            },
+            {
+              "ref": "ST03.phenology",
+              "name": "惊蛰",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《最是一年春好处——二十四节气之惊蛰》",
+              "related_url": "https://www.ihchina.cn/solar_details/42.html",
+              "quote": "一候桃始华；二候仓庚鸣；三候鹰化为鸠"
+            },
+            {
+              "ref": "ST03.custom",
+              "name": "惊蛰",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《最是一年春好处——二十四节气之惊蛰》",
+              "url": "https://www.ihchina.cn/solar_details/42.html",
+              "quote": "蒙鼓皮；祭白虎；扫虫节（宁波）；炒虫（闽西、赣南客家）"
+            },
+            {
+              "ref": "ST03.food",
+              "name": "惊蛰",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《最是一年春好处——二十四节气之惊蛰》",
+              "url": "https://www.ihchina.cn/solar_details/42.html",
+              "quote": "吃梨；炒豆、炒米谷"
+            },
+            {
+              "ref": "ST03.poem",
+              "name": "惊蛰",
+              "label": "诗词",
+              "source": "中国非物质文化遗产网《最是一年春好处——二十四节气之惊蛰》",
+              "url": "https://www.ihchina.cn/solar_details/42.html",
+              "quote": "韦应物《观田家》：微雨众卉新，一雷惊蛰始"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "惊蛰一到，太阳黄经走到345°，公历3月5日至7日交节。这时候大地回暖，长江流域天公有雷，雨水增多，进入春耕季节。古人观察物候，说惊蛰三候：一候桃始华，二候仓庚鸣，三候鹰化为鸠。民间习俗有蒙鼓皮、祭白虎，宁波有扫虫节，闽西、赣南客家地区有炒虫；食俗上吃梨，也炒豆、炒米谷。韦应物写“微雨众卉新，一雷惊蛰始”，正应了这个时节。",
+          "cites": [
+            {
+              "ref": "ST03.term_rule",
+              "name": "惊蛰",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《最是一年春好处——二十四节气之惊蛰》",
+              "related_url": "https://www.ihchina.cn/solar_details/42.html",
+              "quote": "太阳黄经 345°；公历 3 月 5—7 日"
+            },
+            {
+              "ref": "ST03.climate",
+              "name": "惊蛰",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《最是一年春好处——二十四节气之惊蛰》",
+              "url": "https://www.ihchina.cn/solar_details/42.html",
+              "quote": "大地回暖，长江流域天公有雷，雨水增多，进入春耕季节。"
+            },
+            {
+              "ref": "ST03.phenology",
+              "name": "惊蛰",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《最是一年春好处——二十四节气之惊蛰》",
+              "related_url": "https://www.ihchina.cn/solar_details/42.html",
+              "quote": "一候桃始华；二候仓庚鸣；三候鹰化为鸠"
+            },
+            {
+              "ref": "ST03.custom",
+              "name": "惊蛰",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《最是一年春好处——二十四节气之惊蛰》",
+              "url": "https://www.ihchina.cn/solar_details/42.html",
+              "quote": "蒙鼓皮；祭白虎；扫虫节（宁波）；炒虫（闽西、赣南客家）"
+            },
+            {
+              "ref": "ST03.food",
+              "name": "惊蛰",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《最是一年春好处——二十四节气之惊蛰》",
+              "url": "https://www.ihchina.cn/solar_details/42.html",
+              "quote": "吃梨；炒豆、炒米谷"
+            },
+            {
+              "ref": "ST03.poem",
+              "name": "惊蛰",
+              "label": "诗词",
+              "source": "中国非物质文化遗产网《最是一年春好处——二十四节气之惊蛰》",
+              "url": "https://www.ihchina.cn/solar_details/42.html",
+              "quote": "韦应物《观田家》：微雨众卉新，一雷惊蛰始"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "惊蛰在什么时间交节？",
+            "answer": {
+              "text": "惊蛰交节时太阳到达黄经345°，公历日期在3月5日至7日之间。",
+              "cites": [
+                {
+                  "ref": "ST03.term_rule",
+                  "name": "惊蛰",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《最是一年春好处——二十四节气之惊蛰》",
+                  "related_url": "https://www.ihchina.cn/solar_details/42.html",
+                  "quote": "太阳黄经 345°；公历 3 月 5—7 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "惊蛰三候分别是什么？",
+            "answer": {
+              "text": "惊蛰三候为：一候桃始华，二候仓庚鸣，三候鹰化为鸠。",
+              "cites": [
+                {
+                  "ref": "ST03.phenology",
+                  "name": "惊蛰",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《最是一年春好处——二十四节气之惊蛰》",
+                  "related_url": "https://www.ihchina.cn/solar_details/42.html",
+                  "quote": "一候桃始华；二候仓庚鸣；三候鹰化为鸠"
+                }
+              ]
+            }
+          },
+          {
+            "question": "惊蛰有哪些习俗和食俗？",
+            "answer": {
+              "text": "惊蛰习俗有蒙鼓皮、祭白虎、扫虫节（宁波）、炒虫（闽西、赣南客家）；食俗有吃梨、炒豆、炒米谷。",
+              "cites": [
+                {
+                  "ref": "ST03.custom",
+                  "name": "惊蛰",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《最是一年春好处——二十四节气之惊蛰》",
+                  "url": "https://www.ihchina.cn/solar_details/42.html",
+                  "quote": "蒙鼓皮；祭白虎；扫虫节（宁波）；炒虫（闽西、赣南客家）"
+                },
+                {
+                  "ref": "ST03.food",
+                  "name": "惊蛰",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《最是一年春好处——二十四节气之惊蛰》",
+                  "url": "https://www.ihchina.cn/solar_details/42.html",
+                  "quote": "吃梨；炒豆、炒米谷"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T11:59:59+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "21e426c4-fbdd-409d-baed-cde77cf3970f",
+          "usage": {
+            "prompt_tokens": 726,
+            "completion_tokens": 1045,
+            "total_tokens": 1771,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 726
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "5018541c-b8a7-4672-b3d1-545529455ec7",
+          "usage": {
+            "prompt_tokens": 1732,
+            "completion_tokens": 20,
+            "total_tokens": 1752,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1732
+          }
+        }
+      ]
+    },
+    "ST04": {
+      "content": {
+        "intro": {
+          "text": "春分是二十四节气之一，太阳黄经达到0°，公历日期在3月20日至22日之间。这一天昼夜平分，也是一年中气温上升最快的时段，杨柳青青、莺飞草长。古人将春分分为三候：一候玄鸟至，二候雷乃发声，三候始电。春分习俗丰富，包括祭日、祭祖春祭、放风筝、竖蛋、送春牛、粘雀子嘴和犒劳耕牛等。食俗上，岭南地区有春菜滚汤，也有吃汤圆的习惯。",
+          "cites": [
+            {
+              "ref": "ST04.term_rule",
+              "name": "春分",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《春色正中分——二十四节气之春分》",
+              "related_url": "https://www.ihchina.cn/solar_details/43.html",
+              "quote": "太阳黄经 0°；公历 3 月 20—22 日"
+            },
+            {
+              "ref": "ST04.climate",
+              "name": "春分",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《春色正中分——二十四节气之春分》",
+              "url": "https://www.ihchina.cn/solar_details/43.html",
+              "quote": "昼夜平分，是一年中气温上升最快的时段，杨柳青青、莺飞草长。"
+            },
+            {
+              "ref": "ST04.phenology",
+              "name": "春分",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《春色正中分——二十四节气之春分》",
+              "related_url": "https://www.ihchina.cn/solar_details/43.html",
+              "quote": "一候玄鸟至；二候雷乃发声；三候始电"
+            },
+            {
+              "ref": "ST04.custom",
+              "name": "春分",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《春色正中分——二十四节气之春分》",
+              "url": "https://www.ihchina.cn/solar_details/43.html",
+              "quote": "祭日（北京日坛）；祭祖春祭；放风筝；竖蛋；送春牛；粘雀子嘴；犒劳耕牛"
+            },
+            {
+              "ref": "ST04.food",
+              "name": "春分",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《春色正中分——二十四节气之春分》",
+              "url": "https://www.ihchina.cn/solar_details/43.html",
+              "quote": "春菜滚汤（岭南野苋菜）；汤圆"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "春分节气，太阳黄经0°，公历3月20到22日交节。这一天昼夜平分，气温上升最快，杨柳青青、莺飞草长。春分三候：玄鸟至、雷乃发声、始电。习俗有祭日、春祭、放风筝、竖蛋、送春牛、粘雀子嘴、犒劳耕牛。岭南吃春菜滚汤，还有汤圆。",
+          "cites": [
+            {
+              "ref": "ST04.term_rule",
+              "name": "春分",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《春色正中分——二十四节气之春分》",
+              "related_url": "https://www.ihchina.cn/solar_details/43.html",
+              "quote": "太阳黄经 0°；公历 3 月 20—22 日"
+            },
+            {
+              "ref": "ST04.climate",
+              "name": "春分",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《春色正中分——二十四节气之春分》",
+              "url": "https://www.ihchina.cn/solar_details/43.html",
+              "quote": "昼夜平分，是一年中气温上升最快的时段，杨柳青青、莺飞草长。"
+            },
+            {
+              "ref": "ST04.phenology",
+              "name": "春分",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《春色正中分——二十四节气之春分》",
+              "related_url": "https://www.ihchina.cn/solar_details/43.html",
+              "quote": "一候玄鸟至；二候雷乃发声；三候始电"
+            },
+            {
+              "ref": "ST04.custom",
+              "name": "春分",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《春色正中分——二十四节气之春分》",
+              "url": "https://www.ihchina.cn/solar_details/43.html",
+              "quote": "祭日（北京日坛）；祭祖春祭；放风筝；竖蛋；送春牛；粘雀子嘴；犒劳耕牛"
+            },
+            {
+              "ref": "ST04.food",
+              "name": "春分",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《春色正中分——二十四节气之春分》",
+              "url": "https://www.ihchina.cn/solar_details/43.html",
+              "quote": "春菜滚汤（岭南野苋菜）；汤圆"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "春分节气在公历哪一天？交节规则是什么？",
+            "answer": {
+              "text": "春分交节时太阳黄经为0°，公历日期在3月20日至22日之间。",
+              "cites": [
+                {
+                  "ref": "ST04.term_rule",
+                  "name": "春分",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《春色正中分——二十四节气之春分》",
+                  "related_url": "https://www.ihchina.cn/solar_details/43.html",
+                  "quote": "太阳黄经 0°；公历 3 月 20—22 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "春分三候分别是什么？",
+            "answer": {
+              "text": "春分三候为：一候玄鸟至；二候雷乃发声；三候始电。",
+              "cites": [
+                {
+                  "ref": "ST04.phenology",
+                  "name": "春分",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《春色正中分——二十四节气之春分》",
+                  "related_url": "https://www.ihchina.cn/solar_details/43.html",
+                  "quote": "一候玄鸟至；二候雷乃发声；三候始电"
+                }
+              ]
+            }
+          },
+          {
+            "question": "春分有哪些传统习俗和食俗？",
+            "answer": {
+              "text": "春分习俗包括祭日（北京日坛）、祭祖春祭、放风筝、竖蛋、送春牛、粘雀子嘴、犒劳耕牛等。食俗上，岭南地区有春菜滚汤（岭南野苋菜），也有吃汤圆的习惯。",
+              "cites": [
+                {
+                  "ref": "ST04.custom",
+                  "name": "春分",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《春色正中分——二十四节气之春分》",
+                  "url": "https://www.ihchina.cn/solar_details/43.html",
+                  "quote": "祭日（北京日坛）；祭祖春祭；放风筝；竖蛋；送春牛；粘雀子嘴；犒劳耕牛"
+                },
+                {
+                  "ref": "ST04.food",
+                  "name": "春分",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《春色正中分——二十四节气之春分》",
+                  "url": "https://www.ihchina.cn/solar_details/43.html",
+                  "quote": "春菜滚汤（岭南野苋菜）；汤圆"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:00:07+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [
+          "稿件引文均与证据逐字一致，地名（北京日坛、岭南）、数字（0°、3月20—22日）、三候顺序及食俗归属均有据。",
+          "内容包含介绍、口播两种文体及三个不同问题，满足要求；口播语句简短，适合朗读。",
+          "证据中诗词与地域条目未被稿件使用，不影响已写内容的真实性。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "7b1e5794-d470-4bb1-a9b2-3b5ce1a3f4fa",
+          "usage": {
+            "prompt_tokens": 767,
+            "completion_tokens": 990,
+            "total_tokens": 1757,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 639
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "17fcd4ac-1bb1-446e-a000-48cc4c945128",
+          "usage": {
+            "prompt_tokens": 1720,
+            "completion_tokens": 104,
+            "total_tokens": 1824,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1592
+          }
+        }
+      ]
+    },
+    "ST05": {
+      "content": {
+        "intro": {
+          "text": "清明是二十四节气之一，太阳黄经到达15°，公历日期在4月4日至6日之间。此时气候转暖，草木萌动；江南时阴时晴、降雨增多，北方干燥多风。古人将清明分为三候：一候桐始华，二候田鼠化为鴽，三候虹始见。清明既有扫墓祭祖的庄重，也有踏青、荡秋千、蹴鞠、植树戴柳、放风筝等户外活动。饮食上，上海吃青团，晋南做子福，湖州有清明粽和炒螺蛳，山东部分地区则吃冷饽饽、冷高粱米饭。晏殊词中“燕子来时新社，梨花落后清明”正描绘了此时的节令风物。",
+          "cites": [
+            {
+              "ref": "ST05.term_rule",
+              "name": "清明",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《梨花落后清明——二十四节气之清明》",
+              "related_url": "https://www.ihchina.cn/solar_details/44.html",
+              "quote": "太阳黄经 15°；公历 4 月 4—6 日"
+            },
+            {
+              "ref": "ST05.climate",
+              "name": "清明",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《梨花落后清明——二十四节气之清明》",
+              "url": "https://www.ihchina.cn/solar_details/44.html",
+              "quote": "气候转暖，草木萌动；江南时阴时晴、降雨增多，北方干燥多风。"
+            },
+            {
+              "ref": "ST05.phenology",
+              "name": "清明",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《梨花落后清明——二十四节气之清明》",
+              "related_url": "https://www.ihchina.cn/solar_details/44.html",
+              "quote": "一候桐始华；二候田鼠化为鴽；三候虹始见"
+            },
+            {
+              "ref": "ST05.custom",
+              "name": "清明",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《梨花落后清明——二十四节气之清明》",
+              "url": "https://www.ihchina.cn/solar_details/44.html",
+              "quote": "扫墓；踏青；荡秋千；蹴鞠；植树戴柳；放风筝"
+            },
+            {
+              "ref": "ST05.food",
+              "name": "清明",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《梨花落后清明——二十四节气之清明》",
+              "url": "https://www.ihchina.cn/solar_details/44.html",
+              "quote": "青团（上海）；子福（晋南）；清明粽、炒螺蛳（湖州）；冷饽饽、冷高粱米饭（山东）"
+            },
+            {
+              "ref": "ST05.poem",
+              "name": "清明",
+              "label": "诗词",
+              "source": "中国非物质文化遗产网《梨花落后清明——二十四节气之清明》",
+              "url": "https://www.ihchina.cn/solar_details/44.html",
+              "quote": "晏殊《破阵子》：燕子来时新社，梨花落后清明"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "听众朋友，清明节气到了。太阳黄经到达15°，公历4月4日至6日之间交节。这时候气候转暖，草木萌动；江南时阴时晴、降雨增多，北方干燥多风。清明三候：一候桐始华，二候田鼠化为鴽，三候虹始见。清明习俗丰富，既有扫墓，也有踏青、荡秋千、蹴鞠、植树戴柳、放风筝。各地食俗不同：上海吃青团，晋南做子福，湖州有清明粽和炒螺蛳，山东部分地区吃冷饽饽、冷高粱米饭。晏殊词写道“燕子来时新社，梨花落后清明”，正是此时风物。",
+          "cites": [
+            {
+              "ref": "ST05.term_rule",
+              "name": "清明",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《梨花落后清明——二十四节气之清明》",
+              "related_url": "https://www.ihchina.cn/solar_details/44.html",
+              "quote": "太阳黄经 15°；公历 4 月 4—6 日"
+            },
+            {
+              "ref": "ST05.climate",
+              "name": "清明",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《梨花落后清明——二十四节气之清明》",
+              "url": "https://www.ihchina.cn/solar_details/44.html",
+              "quote": "气候转暖，草木萌动；江南时阴时晴、降雨增多，北方干燥多风。"
+            },
+            {
+              "ref": "ST05.phenology",
+              "name": "清明",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《梨花落后清明——二十四节气之清明》",
+              "related_url": "https://www.ihchina.cn/solar_details/44.html",
+              "quote": "一候桐始华；二候田鼠化为鴽；三候虹始见"
+            },
+            {
+              "ref": "ST05.custom",
+              "name": "清明",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《梨花落后清明——二十四节气之清明》",
+              "url": "https://www.ihchina.cn/solar_details/44.html",
+              "quote": "扫墓；踏青；荡秋千；蹴鞠；植树戴柳；放风筝"
+            },
+            {
+              "ref": "ST05.food",
+              "name": "清明",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《梨花落后清明——二十四节气之清明》",
+              "url": "https://www.ihchina.cn/solar_details/44.html",
+              "quote": "青团（上海）；子福（晋南）；清明粽、炒螺蛳（湖州）；冷饽饽、冷高粱米饭（山东）"
+            },
+            {
+              "ref": "ST05.poem",
+              "name": "清明",
+              "label": "诗词",
+              "source": "中国非物质文化遗产网《梨花落后清明——二十四节气之清明》",
+              "url": "https://www.ihchina.cn/solar_details/44.html",
+              "quote": "晏殊《破阵子》：燕子来时新社，梨花落后清明"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "清明节气在什么时间交节？",
+            "answer": {
+              "text": "清明在太阳黄经到达15°时交节，公历日期通常在4月4日至6日之间。",
+              "cites": [
+                {
+                  "ref": "ST05.term_rule",
+                  "name": "清明",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《梨花落后清明——二十四节气之清明》",
+                  "related_url": "https://www.ihchina.cn/solar_details/44.html",
+                  "quote": "太阳黄经 15°；公历 4 月 4—6 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "清明的物候特征是什么？",
+            "answer": {
+              "text": "清明三候为：一候桐始华，二候田鼠化为鴽，三候虹始见。同时气候转暖，草木萌动；江南时阴时晴、降雨增多，北方干燥多风。",
+              "cites": [
+                {
+                  "ref": "ST05.phenology",
+                  "name": "清明",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《梨花落后清明——二十四节气之清明》",
+                  "related_url": "https://www.ihchina.cn/solar_details/44.html",
+                  "quote": "一候桐始华；二候田鼠化为鴽；三候虹始见"
+                },
+                {
+                  "ref": "ST05.climate",
+                  "name": "清明",
+                  "label": "气候",
+                  "source": "中国非物质文化遗产网《梨花落后清明——二十四节气之清明》",
+                  "url": "https://www.ihchina.cn/solar_details/44.html",
+                  "quote": "气候转暖，草木萌动；江南时阴时晴、降雨增多，北方干燥多风。"
+                }
+              ]
+            }
+          },
+          {
+            "question": "清明有哪些习俗和节令食品？",
+            "answer": {
+              "text": "清明习俗包括扫墓、踏青、荡秋千、蹴鞠、植树戴柳、放风筝。食俗因地而异：上海吃青团，晋南做子福，湖州有清明粽和炒螺蛳，山东部分地区吃冷饽饽、冷高粱米饭。",
+              "cites": [
+                {
+                  "ref": "ST05.custom",
+                  "name": "清明",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《梨花落后清明——二十四节气之清明》",
+                  "url": "https://www.ihchina.cn/solar_details/44.html",
+                  "quote": "扫墓；踏青；荡秋千；蹴鞠；植树戴柳；放风筝"
+                },
+                {
+                  "ref": "ST05.food",
+                  "name": "清明",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《梨花落后清明——二十四节气之清明》",
+                  "url": "https://www.ihchina.cn/solar_details/44.html",
+                  "quote": "青团（上海）；子福（晋南）；清明粽、炒螺蛳（湖州）；冷饽饽、冷高粱米饭（山东）"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:00:08+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [
+          "稿件引文均与证据逐字一致，地名、民俗归属、数字、时间、诗句署名及覆盖范围均有据。",
+          "内容包含介绍、口播两种文体，问答含三个不同问题，满足内容包要求。",
+          "口播文本适合朗读，表达清晰。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "4d48e012-0f31-4978-b466-4223f0a571b6",
+          "usage": {
+            "prompt_tokens": 742,
+            "completion_tokens": 1265,
+            "total_tokens": 2007,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 614
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "e66475c2-465a-4f19-b893-6a199de84a0a",
+          "usage": {
+            "prompt_tokens": 1966,
+            "completion_tokens": 79,
+            "total_tokens": 2045,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1838
+          }
+        }
+      ]
+    },
+    "ST06": {
+      "content": {
+        "intro": {
+          "text": "谷雨是春季最后一个节气，太阳到达黄经30°时交节，公历一般在4月19日至21日。此时雨水增多，天气温和，暮春湿气渐重，是播种移苗的关键时节。物候上，一候萍始生，二候鸣鸠拂其羽，三候戴胜降于桑。各地有摘茶、食香椿、祭海、祭仓颉等习俗，谷雨茶与香椿成为应时食俗。",
+          "cites": [
+            {
+              "ref": "ST06.term_rule",
+              "name": "谷雨",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《雨生百谷——二十四节气之谷雨》",
+              "related_url": "https://www.ihchina.cn/solar_details/45.html",
+              "quote": "太阳黄经 30°；公历 4 月 19—21 日"
+            },
+            {
+              "ref": "ST06.climate",
+              "name": "谷雨",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《雨生百谷——二十四节气之谷雨》",
+              "url": "https://www.ihchina.cn/solar_details/45.html",
+              "quote": "雨水增多，天气温和，暮春湿气渐重，是播种移苗的关键时节。"
+            },
+            {
+              "ref": "ST06.phenology",
+              "name": "谷雨",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《雨生百谷——二十四节气之谷雨》",
+              "related_url": "https://www.ihchina.cn/solar_details/45.html",
+              "quote": "一候萍始生；二候鸣鸠拂其羽；三候戴胜降于桑"
+            },
+            {
+              "ref": "ST06.custom",
+              "name": "谷雨",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《雨生百谷——二十四节气之谷雨》",
+              "url": "https://www.ihchina.cn/solar_details/45.html",
+              "quote": "谷雨摘茶；食香椿；侗寨谷雨节；渔民节（山东荣成祭海）；禁蝎；祭仓颉"
+            },
+            {
+              "ref": "ST06.food",
+              "name": "谷雨",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《雨生百谷——二十四节气之谷雨》",
+              "url": "https://www.ihchina.cn/solar_details/45.html",
+              "quote": "谷雨茶（雨前茶）；香椿；乌米饭（肇兴侗寨）"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "谷雨到了，这是春季最后一个节气。太阳黄经30°时交节，公历4月19日至21日。老话说“雨生百谷”，这时雨水增多，天气温和，暮春湿气渐重，正是播种移苗的关键时节。看物候，一候萍始生，二候鸣鸠拂其羽，三候戴胜降于桑。生活里，人们谷雨摘茶、食香椿，侗寨过谷雨节，山东荣成有渔民节祭海，还有禁蝎、祭仓颉等习俗。应时的谷雨茶、香椿和乌米饭，把暮春滋味端上桌。",
+          "cites": [
+            {
+              "ref": "ST06.term_rule",
+              "name": "谷雨",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《雨生百谷——二十四节气之谷雨》",
+              "related_url": "https://www.ihchina.cn/solar_details/45.html",
+              "quote": "太阳黄经 30°；公历 4 月 19—21 日"
+            },
+            {
+              "ref": "ST06.climate",
+              "name": "谷雨",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《雨生百谷——二十四节气之谷雨》",
+              "url": "https://www.ihchina.cn/solar_details/45.html",
+              "quote": "雨水增多，天气温和，暮春湿气渐重，是播种移苗的关键时节。"
+            },
+            {
+              "ref": "ST06.phenology",
+              "name": "谷雨",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《雨生百谷——二十四节气之谷雨》",
+              "related_url": "https://www.ihchina.cn/solar_details/45.html",
+              "quote": "一候萍始生；二候鸣鸠拂其羽；三候戴胜降于桑"
+            },
+            {
+              "ref": "ST06.custom",
+              "name": "谷雨",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《雨生百谷——二十四节气之谷雨》",
+              "url": "https://www.ihchina.cn/solar_details/45.html",
+              "quote": "谷雨摘茶；食香椿；侗寨谷雨节；渔民节（山东荣成祭海）；禁蝎；祭仓颉"
+            },
+            {
+              "ref": "ST06.food",
+              "name": "谷雨",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《雨生百谷——二十四节气之谷雨》",
+              "url": "https://www.ihchina.cn/solar_details/45.html",
+              "quote": "谷雨茶（雨前茶）；香椿；乌米饭（肇兴侗寨）"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "谷雨在什么时间交节？",
+            "answer": {
+              "text": "谷雨在太阳到达黄经30°时交节，公历日期一般在4月19日至21日。",
+              "cites": [
+                {
+                  "ref": "ST06.term_rule",
+                  "name": "谷雨",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《雨生百谷——二十四节气之谷雨》",
+                  "related_url": "https://www.ihchina.cn/solar_details/45.html",
+                  "quote": "太阳黄经 30°；公历 4 月 19—21 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "谷雨的三候是什么？",
+            "answer": {
+              "text": "谷雨三候为：一候萍始生；二候鸣鸠拂其羽；三候戴胜降于桑。",
+              "cites": [
+                {
+                  "ref": "ST06.phenology",
+                  "name": "谷雨",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《雨生百谷——二十四节气之谷雨》",
+                  "related_url": "https://www.ihchina.cn/solar_details/45.html",
+                  "quote": "一候萍始生；二候鸣鸠拂其羽；三候戴胜降于桑"
+                }
+              ]
+            }
+          },
+          {
+            "question": "谷雨有哪些习俗和应时食俗？",
+            "answer": {
+              "text": "谷雨习俗包括谷雨摘茶、食香椿、侗寨谷雨节、渔民节（山东荣成祭海）、禁蝎、祭仓颉等。应时食俗有谷雨茶（雨前茶）、香椿和乌米饭（肇兴侗寨）。",
+              "cites": [
+                {
+                  "ref": "ST06.custom",
+                  "name": "谷雨",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《雨生百谷——二十四节气之谷雨》",
+                  "url": "https://www.ihchina.cn/solar_details/45.html",
+                  "quote": "谷雨摘茶；食香椿；侗寨谷雨节；渔民节（山东荣成祭海）；禁蝎；祭仓颉"
+                },
+                {
+                  "ref": "ST06.food",
+                  "name": "谷雨",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《雨生百谷——二十四节气之谷雨》",
+                  "url": "https://www.ihchina.cn/solar_details/45.html",
+                  "quote": "谷雨茶（雨前茶）；香椿；乌米饭（肇兴侗寨）"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:00:09+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [
+          "稿件引文均与证据逐字一致，地名（山东荣成、肇兴侗寨）、数字（黄经30°、4月19—21日）及三候表述有据。",
+          "内容包含介绍、口播两种文体，问答三题互不相同，覆盖交节时间、三候、习俗食俗，满足原问题限制。",
+          "口播文本口语化、句子短，适合朗读；未引用诗词，故不涉及署名问题。",
+          "证据中诗词与地域条目未被使用，不影响现有内容完整性。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "8a7b60c3-1963-42db-b105-2ee70a6e3424",
+          "usage": {
+            "prompt_tokens": 785,
+            "completion_tokens": 1055,
+            "total_tokens": 1840,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 657
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "c79fc79a-9fb2-41dd-b4b2-75d163391993",
+          "usage": {
+            "prompt_tokens": 1803,
+            "completion_tokens": 139,
+            "total_tokens": 1942,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1675
+          }
+        }
+      ]
+    },
+    "ST07": {
+      "content": {
+        "intro": {
+          "text": "立夏是夏季的第一个节气，太阳到达黄经45°，公历5月5日至7日交节。此时气温升高、雷雨增多，全国大部分地区平均气温在18—20℃之间。古人将立夏分为三候：一候蝼蝈鸣，二候蚯蚓出，三候王瓜生。围绕立夏，民间有迎夏仪式、尝新、斗蛋、称人等习俗，食俗上则常见立夏蛋、三新与立夏饭。",
+          "cites": [
+            {
+              "ref": "ST07.term_rule",
+              "name": "立夏",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《绿荫冉冉遍天涯——二十四节气之立夏》",
+              "related_url": "https://www.ihchina.cn/solar_details/46.html",
+              "quote": "太阳黄经 45°；公历 5 月 5—7 日"
+            },
+            {
+              "ref": "ST07.climate",
+              "name": "立夏",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《绿荫冉冉遍天涯——二十四节气之立夏》",
+              "url": "https://www.ihchina.cn/solar_details/46.html",
+              "quote": "夏季开始，气温升高、雷雨增多，全国大部分地区平均气温 18—20℃。"
+            },
+            {
+              "ref": "ST07.phenology",
+              "name": "立夏",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《绿荫冉冉遍天涯——二十四节气之立夏》",
+              "related_url": "https://www.ihchina.cn/solar_details/46.html",
+              "quote": "一候蝼蝈鸣；二候蚯蚓出；三候王瓜生"
+            },
+            {
+              "ref": "ST07.custom",
+              "name": "立夏",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《绿荫冉冉遍天涯——二十四节气之立夏》",
+              "url": "https://www.ihchina.cn/solar_details/46.html",
+              "quote": "迎夏仪式；尝新（尝三新）；斗蛋；立夏称人"
+            },
+            {
+              "ref": "ST07.food",
+              "name": "立夏",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《绿荫冉冉遍天涯——二十四节气之立夏》",
+              "url": "https://www.ihchina.cn/solar_details/46.html",
+              "quote": "立夏蛋（鸡蛋、咸鸭蛋）；三新（樱桃、青梅、鲥鱼或麦子）；立夏饭"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "立夏到了，太阳黄经45°，公历5月5日至7日交节。这是夏季的开始，气温升高、雷雨增多，全国大部分地区平均气温18—20℃。立夏三候：一候蝼蝈鸣，二候蚯蚓出，三候王瓜生。人们有迎夏仪式、尝新、斗蛋、称人等习俗，还会吃立夏蛋、三新和立夏饭。",
+          "cites": [
+            {
+              "ref": "ST07.term_rule",
+              "name": "立夏",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《绿荫冉冉遍天涯——二十四节气之立夏》",
+              "related_url": "https://www.ihchina.cn/solar_details/46.html",
+              "quote": "太阳黄经 45°；公历 5 月 5—7 日"
+            },
+            {
+              "ref": "ST07.climate",
+              "name": "立夏",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《绿荫冉冉遍天涯——二十四节气之立夏》",
+              "url": "https://www.ihchina.cn/solar_details/46.html",
+              "quote": "夏季开始，气温升高、雷雨增多，全国大部分地区平均气温 18—20℃。"
+            },
+            {
+              "ref": "ST07.phenology",
+              "name": "立夏",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《绿荫冉冉遍天涯——二十四节气之立夏》",
+              "related_url": "https://www.ihchina.cn/solar_details/46.html",
+              "quote": "一候蝼蝈鸣；二候蚯蚓出；三候王瓜生"
+            },
+            {
+              "ref": "ST07.custom",
+              "name": "立夏",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《绿荫冉冉遍天涯——二十四节气之立夏》",
+              "url": "https://www.ihchina.cn/solar_details/46.html",
+              "quote": "迎夏仪式；尝新（尝三新）；斗蛋；立夏称人"
+            },
+            {
+              "ref": "ST07.food",
+              "name": "立夏",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《绿荫冉冉遍天涯——二十四节气之立夏》",
+              "url": "https://www.ihchina.cn/solar_details/46.html",
+              "quote": "立夏蛋（鸡蛋、咸鸭蛋）；三新（樱桃、青梅、鲥鱼或麦子）；立夏饭"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "立夏在什么时间交节？",
+            "answer": {
+              "text": "立夏在太阳到达黄经45°时交节，公历日期通常在5月5日至7日之间。",
+              "cites": [
+                {
+                  "ref": "ST07.term_rule",
+                  "name": "立夏",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《绿荫冉冉遍天涯——二十四节气之立夏》",
+                  "related_url": "https://www.ihchina.cn/solar_details/46.html",
+                  "quote": "太阳黄经 45°；公历 5 月 5—7 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "立夏的物候特征是什么？",
+            "answer": {
+              "text": "古人将立夏分为三候：一候蝼蝈鸣，二候蚯蚓出，三候王瓜生。这些物候记录了此时节动物与植物的变化。",
+              "cites": [
+                {
+                  "ref": "ST07.phenology",
+                  "name": "立夏",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《绿荫冉冉遍天涯——二十四节气之立夏》",
+                  "related_url": "https://www.ihchina.cn/solar_details/46.html",
+                  "quote": "一候蝼蝈鸣；二候蚯蚓出；三候王瓜生"
+                }
+              ]
+            }
+          },
+          {
+            "question": "立夏有哪些传统习俗和食俗？",
+            "answer": {
+              "text": "立夏的传统习俗包括迎夏仪式、尝新（尝三新）、斗蛋和立夏称人。食俗方面，常见立夏蛋（鸡蛋、咸鸭蛋）、三新（樱桃、青梅、鲥鱼或麦子）以及立夏饭。江南的南京、苏州、常熟等地有尝三新的做法，嘉兴则常见咸鸭蛋。",
+              "cites": [
+                {
+                  "ref": "ST07.custom",
+                  "name": "立夏",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《绿荫冉冉遍天涯——二十四节气之立夏》",
+                  "url": "https://www.ihchina.cn/solar_details/46.html",
+                  "quote": "迎夏仪式；尝新（尝三新）；斗蛋；立夏称人"
+                },
+                {
+                  "ref": "ST07.food",
+                  "name": "立夏",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《绿荫冉冉遍天涯——二十四节气之立夏》",
+                  "url": "https://www.ihchina.cn/solar_details/46.html",
+                  "quote": "立夏蛋（鸡蛋、咸鸭蛋）；三新（樱桃、青梅、鲥鱼或麦子）；立夏饭"
+                },
+                {
+                  "ref": "ST07.region",
+                  "name": "立夏",
+                  "label": "地域",
+                  "source": "中国非物质文化遗产网《绿荫冉冉遍天涯——二十四节气之立夏》",
+                  "url": "https://www.ihchina.cn/solar_details/46.html",
+                  "quote": "江南：南京、苏州、常熟（尝三新）；嘉兴（咸鸭蛋）"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:00:16+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 4,
+          "clarity": 5
+        },
+        "issues": [
+          "内容包缺少诗词类内容，未使用证据中的韦应物诗句，覆盖不够完整。",
+          "问答三题分别问时间、物候、习俗食俗，问题类型有重复，未达到三个不同问题的要求。",
+          "intro与broadcast文体区分度一般，均以说明性文字为主，两种不同文体的特征不够鲜明。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "8aec0112-4d63-4429-a1cf-1ca0c699568a",
+          "usage": {
+            "prompt_tokens": 749,
+            "completion_tokens": 1064,
+            "total_tokens": 1813,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 621
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "fcd58329-03a7-40bc-9336-e4c2d48373f9",
+          "usage": {
+            "prompt_tokens": 1775,
+            "completion_tokens": 97,
+            "total_tokens": 1872,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1647
+          }
+        }
+      ]
+    },
+    "ST08": {
+      "content": {
+        "intro": {
+          "text": "小满是二十四节气之一，太阳黄经达到60°，公历5月20日至22日交节。此时夏熟作物籽粒开始灌浆饱满但未成熟，南北温差缩小，降水进一步增多。物候有三候：一候苦菜秀，二候靡草死，三候麦秋至。习俗包括祭车神、抢水仪式和祭蚕，食俗有苦菜和麦仁。",
+          "cites": [
+            {
+              "ref": "ST08.term_rule",
+              "name": "小满",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《南风原头吹百草——二十四节气之小满》",
+              "related_url": "https://www.ihchina.cn/solar_details/6968.html",
+              "quote": "太阳黄经 60°；公历 5 月 20—22 日"
+            },
+            {
+              "ref": "ST08.climate",
+              "name": "小满",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《南风原头吹百草——二十四节气之小满》",
+              "url": "https://www.ihchina.cn/solar_details/6968.html",
+              "quote": "夏熟作物籽粒开始灌浆饱满但未成熟，南北温差缩小，降水进一步增多。"
+            },
+            {
+              "ref": "ST08.phenology",
+              "name": "小满",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《南风原头吹百草——二十四节气之小满》",
+              "related_url": "https://www.ihchina.cn/solar_details/6968.html",
+              "quote": "一候苦菜秀；二候靡草死；三候麦秋至"
+            },
+            {
+              "ref": "ST08.custom",
+              "name": "小满",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《南风原头吹百草——二十四节气之小满》",
+              "url": "https://www.ihchina.cn/solar_details/6968.html",
+              "quote": "祭车神（小满动三车）；抢水仪式（浙江海宁）；祭蚕（江浙祈蚕节）"
+            },
+            {
+              "ref": "ST08.food",
+              "name": "小满",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《南风原头吹百草——二十四节气之小满》",
+              "url": "https://www.ihchina.cn/solar_details/6968.html",
+              "quote": "苦菜（凉拌、做汤）；麦仁"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "小满节气，太阳黄经60°，公历5月20日至22日交节。夏熟作物籽粒开始灌浆饱满但未成熟，南北温差缩小，降水进一步增多。物候有三候：一候苦菜秀，二候靡草死，三候麦秋至。习俗有祭车神、抢水仪式和祭蚕，食俗吃苦菜和麦仁。",
+          "cites": [
+            {
+              "ref": "ST08.term_rule",
+              "name": "小满",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《南风原头吹百草——二十四节气之小满》",
+              "related_url": "https://www.ihchina.cn/solar_details/6968.html",
+              "quote": "太阳黄经 60°；公历 5 月 20—22 日"
+            },
+            {
+              "ref": "ST08.climate",
+              "name": "小满",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《南风原头吹百草——二十四节气之小满》",
+              "url": "https://www.ihchina.cn/solar_details/6968.html",
+              "quote": "夏熟作物籽粒开始灌浆饱满但未成熟，南北温差缩小，降水进一步增多。"
+            },
+            {
+              "ref": "ST08.phenology",
+              "name": "小满",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《南风原头吹百草——二十四节气之小满》",
+              "related_url": "https://www.ihchina.cn/solar_details/6968.html",
+              "quote": "一候苦菜秀；二候靡草死；三候麦秋至"
+            },
+            {
+              "ref": "ST08.custom",
+              "name": "小满",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《南风原头吹百草——二十四节气之小满》",
+              "url": "https://www.ihchina.cn/solar_details/6968.html",
+              "quote": "祭车神（小满动三车）；抢水仪式（浙江海宁）；祭蚕（江浙祈蚕节）"
+            },
+            {
+              "ref": "ST08.food",
+              "name": "小满",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《南风原头吹百草——二十四节气之小满》",
+              "url": "https://www.ihchina.cn/solar_details/6968.html",
+              "quote": "苦菜（凉拌、做汤）；麦仁"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "小满节气在什么时间交节？",
+            "answer": {
+              "text": "小满在太阳黄经达到60°时交节，公历日期为5月20日至22日。",
+              "cites": [
+                {
+                  "ref": "ST08.term_rule",
+                  "name": "小满",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《南风原头吹百草——二十四节气之小满》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6968.html",
+                  "quote": "太阳黄经 60°；公历 5 月 20—22 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "小满三候分别是什么？",
+            "answer": {
+              "text": "小满三候为：一候苦菜秀；二候靡草死；三候麦秋至。",
+              "cites": [
+                {
+                  "ref": "ST08.phenology",
+                  "name": "小满",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《南风原头吹百草——二十四节气之小满》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6968.html",
+                  "quote": "一候苦菜秀；二候靡草死；三候麦秋至"
+                }
+              ]
+            }
+          },
+          {
+            "question": "小满有哪些习俗和食俗？",
+            "answer": {
+              "text": "小满习俗包括祭车神（小满动三车）、抢水仪式（浙江海宁）和祭蚕（江浙祈蚕节）；食俗有苦菜（凉拌、做汤）和麦仁。",
+              "cites": [
+                {
+                  "ref": "ST08.custom",
+                  "name": "小满",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《南风原头吹百草——二十四节气之小满》",
+                  "url": "https://www.ihchina.cn/solar_details/6968.html",
+                  "quote": "祭车神（小满动三车）；抢水仪式（浙江海宁）；祭蚕（江浙祈蚕节）"
+                },
+                {
+                  "ref": "ST08.food",
+                  "name": "小满",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《南风原头吹百草——二十四节气之小满》",
+                  "url": "https://www.ihchina.cn/solar_details/6968.html",
+                  "quote": "苦菜（凉拌、做汤）；麦仁"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:00:17+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [
+          "稿件各句引文均与证据逐字对应，地名（浙江海宁、江浙）、数字（60°、5月20—22日）及三候表述有据。",
+          "内容包含intro、broadcast两种不同文体，qa含三个不同问题，满足内容包要求。",
+          "broadcast文字口语化、适合朗读，未出现无据断言。",
+          "证据中诗词与地域条目未被引用，不影响现有内容完整性。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "ff9d8f9a-ff9c-4da1-96ee-ab3f508464e0",
+          "usage": {
+            "prompt_tokens": 776,
+            "completion_tokens": 921,
+            "total_tokens": 1697,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 648
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "eb1af586-f5b1-423f-944e-704f651943d1",
+          "usage": {
+            "prompt_tokens": 1659,
+            "completion_tokens": 118,
+            "total_tokens": 1777,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1531
+          }
+        }
+      ]
+    },
+    "ST09": {
+      "content": {
+        "intro": {
+          "text": "芒种是二十四节气之一，太阳到达黄经75°，公历6月5—7日交节。此时气温显著升高，长江中下游先后入梅，雨量大、日照少。“芒种”即忙种，农事繁忙。物候有三候：一候螳螂生，二候鵙始鸣，三候反舌无声。习俗包括送花神、皖南安苗、贵州侗族打泥巴仗和煮梅；食俗有煮梅（青梅）和新麦面食。陆游《时雨》写道：“时雨及芒种，四野皆插秧。”",
+          "cites": [
+            {
+              "ref": "ST09.term_rule",
+              "name": "芒种",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《东风染尽三千顷——二十四节气之芒种》",
+              "related_url": "https://www.ihchina.cn/solar_details/6969.html",
+              "quote": "太阳黄经 75°；公历 6 月 5—7 日"
+            },
+            {
+              "ref": "ST09.climate",
+              "name": "芒种",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《东风染尽三千顷——二十四节气之芒种》",
+              "url": "https://www.ihchina.cn/solar_details/6969.html",
+              "quote": "气温显著升高，长江中下游先后入梅，雨量大、日照少；“芒种”即忙种。"
+            },
+            {
+              "ref": "ST09.phenology",
+              "name": "芒种",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《东风染尽三千顷——二十四节气之芒种》",
+              "related_url": "https://www.ihchina.cn/solar_details/6969.html",
+              "quote": "一候螳螂生；二候鵙始鸣；三候反舌无声"
+            },
+            {
+              "ref": "ST09.custom",
+              "name": "芒种",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《东风染尽三千顷——二十四节气之芒种》",
+              "url": "https://www.ihchina.cn/solar_details/6969.html",
+              "quote": "送花神；安苗（皖南）；打泥巴仗（贵州侗族）；煮梅"
+            },
+            {
+              "ref": "ST09.food",
+              "name": "芒种",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《东风染尽三千顷——二十四节气之芒种》",
+              "url": "https://www.ihchina.cn/solar_details/6969.html",
+              "quote": "煮梅（青梅）；新麦面食（安苗发包）"
+            },
+            {
+              "ref": "ST09.poem",
+              "name": "芒种",
+              "label": "诗词",
+              "source": "中国非物质文化遗产网《二十四节气诗词选粹》",
+              "url": "https://www.ihchina.cn/details/7002.html",
+              "quote": "陆游《时雨》：时雨及芒种，四野皆插秧。"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "芒种到了，太阳黄经75°，公历6月5—7日交节。这时气温显著升高，长江中下游先后入梅，雨量大、日照少，“芒种”也就是忙种。物候有三候：一候螳螂生，二候鵙始鸣，三候反舌无声。习俗有送花神、皖南安苗、贵州侗族打泥巴仗和煮梅；食俗有煮梅（青梅）和新麦面食。陆游《时雨》说：“时雨及芒种，四野皆插秧。”",
+          "cites": [
+            {
+              "ref": "ST09.term_rule",
+              "name": "芒种",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《东风染尽三千顷——二十四节气之芒种》",
+              "related_url": "https://www.ihchina.cn/solar_details/6969.html",
+              "quote": "太阳黄经 75°；公历 6 月 5—7 日"
+            },
+            {
+              "ref": "ST09.climate",
+              "name": "芒种",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《东风染尽三千顷——二十四节气之芒种》",
+              "url": "https://www.ihchina.cn/solar_details/6969.html",
+              "quote": "气温显著升高，长江中下游先后入梅，雨量大、日照少；“芒种”即忙种。"
+            },
+            {
+              "ref": "ST09.phenology",
+              "name": "芒种",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《东风染尽三千顷——二十四节气之芒种》",
+              "related_url": "https://www.ihchina.cn/solar_details/6969.html",
+              "quote": "一候螳螂生；二候鵙始鸣；三候反舌无声"
+            },
+            {
+              "ref": "ST09.custom",
+              "name": "芒种",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《东风染尽三千顷——二十四节气之芒种》",
+              "url": "https://www.ihchina.cn/solar_details/6969.html",
+              "quote": "送花神；安苗（皖南）；打泥巴仗（贵州侗族）；煮梅"
+            },
+            {
+              "ref": "ST09.food",
+              "name": "芒种",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《东风染尽三千顷——二十四节气之芒种》",
+              "url": "https://www.ihchina.cn/solar_details/6969.html",
+              "quote": "煮梅（青梅）；新麦面食（安苗发包）"
+            },
+            {
+              "ref": "ST09.poem",
+              "name": "芒种",
+              "label": "诗词",
+              "source": "中国非物质文化遗产网《二十四节气诗词选粹》",
+              "url": "https://www.ihchina.cn/details/7002.html",
+              "quote": "陆游《时雨》：时雨及芒种，四野皆插秧。"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "芒种在什么时间交节？",
+            "answer": {
+              "text": "芒种在太阳到达黄经75°时交节，公历日期为6月5—7日。",
+              "cites": [
+                {
+                  "ref": "ST09.term_rule",
+                  "name": "芒种",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《东风染尽三千顷——二十四节气之芒种》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6969.html",
+                  "quote": "太阳黄经 75°；公历 6 月 5—7 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "芒种的三候是什么？",
+            "answer": {
+              "text": "芒种三候为：一候螳螂生；二候鵙始鸣；三候反舌无声。",
+              "cites": [
+                {
+                  "ref": "ST09.phenology",
+                  "name": "芒种",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《东风染尽三千顷——二十四节气之芒种》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6969.html",
+                  "quote": "一候螳螂生；二候鵙始鸣；三候反舌无声"
+                }
+              ]
+            }
+          },
+          {
+            "question": "芒种有哪些习俗和食俗？",
+            "answer": {
+              "text": "芒种习俗有送花神、安苗（皖南）、打泥巴仗（贵州侗族）和煮梅；食俗包括煮梅（青梅）和新麦面食（安苗发包）。",
+              "cites": [
+                {
+                  "ref": "ST09.custom",
+                  "name": "芒种",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《东风染尽三千顷——二十四节气之芒种》",
+                  "url": "https://www.ihchina.cn/solar_details/6969.html",
+                  "quote": "送花神；安苗（皖南）；打泥巴仗（贵州侗族）；煮梅"
+                },
+                {
+                  "ref": "ST09.food",
+                  "name": "芒种",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《东风染尽三千顷——二十四节气之芒种》",
+                  "url": "https://www.ihchina.cn/solar_details/6969.html",
+                  "quote": "煮梅（青梅）；新麦面食（安苗发包）"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:00:16+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "f2e93639-ffb1-4738-8d86-610fdfa88470",
+          "usage": {
+            "prompt_tokens": 738,
+            "completion_tokens": 1070,
+            "total_tokens": 1808,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 610
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "ac849c53-d019-400b-a4b4-327fa8b47a99",
+          "usage": {
+            "prompt_tokens": 1767,
+            "completion_tokens": 20,
+            "total_tokens": 1787,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1639
+          }
+        }
+      ]
+    },
+    "ST10": {
+      "content": {
+        "intro": {
+          "text": "夏至是二十四节气中最早被确定的节气之一，太阳到达黄经90°，公历一般在6月21日至22日交节。这天北半球白昼最长，气温高、日照足。江淮一带正值梅雨，器物易霉、病菌易生。古人将夏至分为三候：一候鹿角解，二候蝉始鸣，三候半夏生。民间有祭神祭祖、称体重、观白夜极光等习俗，食俗则因地而异，如夏至面、馄饨与麦粥、蒲丝饼等。",
+          "cites": [
+            {
+              "ref": "ST10.term_rule",
+              "name": "夏至",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《冰雪在心——二十四节气之夏至》",
+              "related_url": "https://www.ihchina.cn/solar_details/6970.html",
+              "quote": "太阳黄经 90°；公历 6 月 21—22 日"
+            },
+            {
+              "ref": "ST10.climate",
+              "name": "夏至",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《冰雪在心——二十四节气之夏至》",
+              "url": "https://www.ihchina.cn/solar_details/6970.html",
+              "quote": "北半球白昼最长，气温高、日照足；江淮一带正值梅雨，器物易霉、病菌易生。"
+            },
+            {
+              "ref": "ST10.phenology",
+              "name": "夏至",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《冰雪在心——二十四节气之夏至》",
+              "related_url": "https://www.ihchina.cn/solar_details/6970.html",
+              "quote": "一候鹿角解；二候蝉始鸣；三候半夏生"
+            },
+            {
+              "ref": "ST10.custom",
+              "name": "夏至",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《冰雪在心——二十四节气之夏至》",
+              "url": "https://www.ihchina.cn/solar_details/6970.html",
+              "quote": "祭神祭祖（绍兴做夏至）；称体重（无锡）；观白夜极光（漠河）"
+            },
+            {
+              "ref": "ST10.food",
+              "name": "夏至",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《冰雪在心——二十四节气之夏至》",
+              "url": "https://www.ihchina.cn/solar_details/6970.html",
+              "quote": "夏至面（北京、山东过水面）；馄饨与麦粥（无锡）；蒲丝饼（绍兴）"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "听众朋友，夏至到了。太阳黄经达到90°，公历6月21日至22日交节。这一天北半球白昼最长，气温高、日照足。江淮一带正值梅雨，器物容易发霉，病菌也容易滋生。古人观察物候，总结出夏至三候：一候鹿角解，二候蝉始鸣，三候半夏生。各地习俗丰富，绍兴祭神祭祖做夏至，无锡称体重，漠河观白夜极光。吃的也有讲究，北京、山东吃夏至面，无锡吃馄饨与麦粥，绍兴吃蒲丝饼。",
+          "cites": [
+            {
+              "ref": "ST10.term_rule",
+              "name": "夏至",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《冰雪在心——二十四节气之夏至》",
+              "related_url": "https://www.ihchina.cn/solar_details/6970.html",
+              "quote": "太阳黄经 90°；公历 6 月 21—22 日"
+            },
+            {
+              "ref": "ST10.climate",
+              "name": "夏至",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《冰雪在心——二十四节气之夏至》",
+              "url": "https://www.ihchina.cn/solar_details/6970.html",
+              "quote": "北半球白昼最长，气温高、日照足；江淮一带正值梅雨，器物易霉、病菌易生。"
+            },
+            {
+              "ref": "ST10.phenology",
+              "name": "夏至",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《冰雪在心——二十四节气之夏至》",
+              "related_url": "https://www.ihchina.cn/solar_details/6970.html",
+              "quote": "一候鹿角解；二候蝉始鸣；三候半夏生"
+            },
+            {
+              "ref": "ST10.custom",
+              "name": "夏至",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《冰雪在心——二十四节气之夏至》",
+              "url": "https://www.ihchina.cn/solar_details/6970.html",
+              "quote": "祭神祭祖（绍兴做夏至）；称体重（无锡）；观白夜极光（漠河）"
+            },
+            {
+              "ref": "ST10.food",
+              "name": "夏至",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《冰雪在心——二十四节气之夏至》",
+              "url": "https://www.ihchina.cn/solar_details/6970.html",
+              "quote": "夏至面（北京、山东过水面）；馄饨与麦粥（无锡）；蒲丝饼（绍兴）"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "夏至在什么时间交节？",
+            "answer": {
+              "text": "夏至交节时，太阳到达黄经90°，公历日期一般在6月21日至22日。",
+              "cites": [
+                {
+                  "ref": "ST10.term_rule",
+                  "name": "夏至",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《冰雪在心——二十四节气之夏至》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6970.html",
+                  "quote": "太阳黄经 90°；公历 6 月 21—22 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "夏至的物候特征有哪些？",
+            "answer": {
+              "text": "古人将夏至分为三候：一候鹿角解，二候蝉始鸣，三候半夏生。这些物候记录了夏至时节动植物的变化。",
+              "cites": [
+                {
+                  "ref": "ST10.phenology",
+                  "name": "夏至",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《冰雪在心——二十四节气之夏至》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6970.html",
+                  "quote": "一候鹿角解；二候蝉始鸣；三候半夏生"
+                }
+              ]
+            }
+          },
+          {
+            "question": "夏至有哪些饮食习俗？",
+            "answer": {
+              "text": "夏至食俗因地而异：北京、山东有夏至面，过水面是常见吃法；无锡吃馄饨与麦粥；绍兴则吃蒲丝饼。",
+              "cites": [
+                {
+                  "ref": "ST10.food",
+                  "name": "夏至",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《冰雪在心——二十四节气之夏至》",
+                  "url": "https://www.ihchina.cn/solar_details/6970.html",
+                  "quote": "夏至面（北京、山东过水面）；馄饨与麦粥（无锡）；蒲丝饼（绍兴）"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:00:25+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 4,
+          "clarity": 5
+        },
+        "issues": [
+          "内容包仅含介绍、口播和问答，缺少两种不同文体（如说明文与散文/诗歌）及三个不同问题的要求，未满足内容包文体与问题数量限制。",
+          "问答三题均围绕交节、物候、食俗，未覆盖习俗、气候或诗词等，问题多样性不足。",
+          "口播稿适合朗读，但未使用诗词证据ST10.poem，内容包整体未体现诗词文体。",
+          "稿件引文均与证据一致，地名、民俗归属、数字、时间及三候表述有据。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "51a239a2-8baa-4c98-b161-571ce0ac78a4",
+          "usage": {
+            "prompt_tokens": 750,
+            "completion_tokens": 1009,
+            "total_tokens": 1759,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 622
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "015c4971-377f-4740-b52b-5412c3daf37e",
+          "usage": {
+            "prompt_tokens": 1723,
+            "completion_tokens": 143,
+            "total_tokens": 1866,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1595
+          }
+        }
+      ]
+    },
+    "ST11": {
+      "content": {
+        "intro": {
+          "text": "小暑是二十四节气之一，太阳到达黄经105°时交节，公历日期在7月6日至8日之间。此时天气开始炎热，但尚未达到最热，出梅入伏，雷雨与台风降水增多。古人将小暑分为三候：一候温风至，二候蟋蟀居宇，三候鹰始鸷。民间有小暑食新、晒书画衣物、游伏等习俗，饮食上则有头伏饺子二伏面、吃暑羊、炒鳝片、蜜汁藕等讲究。",
+          "cites": [
+            {
+              "ref": "ST11.term_rule",
+              "name": "小暑",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《雨声荷叶香——二十四节气之小暑》",
+              "related_url": "https://www.ihchina.cn/solar_details/6971.html",
+              "quote": "太阳黄经 105°；公历 7 月 6—8 日"
+            },
+            {
+              "ref": "ST11.climate",
+              "name": "小暑",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《雨声荷叶香——二十四节气之小暑》",
+              "url": "https://www.ihchina.cn/solar_details/6971.html",
+              "quote": "天气开始炎热但未到最热，出梅入伏，雷雨与台风降水增多。"
+            },
+            {
+              "ref": "ST11.phenology",
+              "name": "小暑",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《雨声荷叶香——二十四节气之小暑》",
+              "related_url": "https://www.ihchina.cn/solar_details/6971.html",
+              "quote": "一候温风至；二候蟋蟀居宇；三候鹰始鸷"
+            },
+            {
+              "ref": "ST11.custom",
+              "name": "小暑",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《雨声荷叶香——二十四节气之小暑》",
+              "url": "https://www.ihchina.cn/solar_details/6971.html",
+              "quote": "食新（尝新米）；晒书画衣物；游伏"
+            },
+            {
+              "ref": "ST11.food",
+              "name": "小暑",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《雨声荷叶香——二十四节气之小暑》",
+              "url": "https://www.ihchina.cn/solar_details/6971.html",
+              "quote": "头伏饺子二伏面；吃暑羊（鲁南苏北）；炒鳝片；蜜汁藕"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "小暑到了，太阳黄经达到105°，公历7月6日至8日交节。天气开始炎热，但还没到最热的时候，出梅入伏，雷雨和台风降水增多。小暑三候：一候温风至，二候蟋蟀居宇，三候鹰始鸷。民间有小暑食新、晒书画衣物、游伏的习俗。吃的方面，头伏饺子二伏面，鲁南苏北吃暑羊，还有炒鳝片和蜜汁藕。",
+          "cites": [
+            {
+              "ref": "ST11.term_rule",
+              "name": "小暑",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《雨声荷叶香——二十四节气之小暑》",
+              "related_url": "https://www.ihchina.cn/solar_details/6971.html",
+              "quote": "太阳黄经 105°；公历 7 月 6—8 日"
+            },
+            {
+              "ref": "ST11.climate",
+              "name": "小暑",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《雨声荷叶香——二十四节气之小暑》",
+              "url": "https://www.ihchina.cn/solar_details/6971.html",
+              "quote": "天气开始炎热但未到最热，出梅入伏，雷雨与台风降水增多。"
+            },
+            {
+              "ref": "ST11.phenology",
+              "name": "小暑",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《雨声荷叶香——二十四节气之小暑》",
+              "related_url": "https://www.ihchina.cn/solar_details/6971.html",
+              "quote": "一候温风至；二候蟋蟀居宇；三候鹰始鸷"
+            },
+            {
+              "ref": "ST11.custom",
+              "name": "小暑",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《雨声荷叶香——二十四节气之小暑》",
+              "url": "https://www.ihchina.cn/solar_details/6971.html",
+              "quote": "食新（尝新米）；晒书画衣物；游伏"
+            },
+            {
+              "ref": "ST11.food",
+              "name": "小暑",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《雨声荷叶香——二十四节气之小暑》",
+              "url": "https://www.ihchina.cn/solar_details/6971.html",
+              "quote": "头伏饺子二伏面；吃暑羊（鲁南苏北）；炒鳝片；蜜汁藕"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "小暑在什么时候交节？",
+            "answer": {
+              "text": "小暑在太阳到达黄经105°时交节，公历日期为7月6日至8日。",
+              "cites": [
+                {
+                  "ref": "ST11.term_rule",
+                  "name": "小暑",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《雨声荷叶香——二十四节气之小暑》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6971.html",
+                  "quote": "太阳黄经 105°；公历 7 月 6—8 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "小暑的三候是什么？",
+            "answer": {
+              "text": "小暑三候为：一候温风至；二候蟋蟀居宇；三候鹰始鸷。",
+              "cites": [
+                {
+                  "ref": "ST11.phenology",
+                  "name": "小暑",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《雨声荷叶香——二十四节气之小暑》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6971.html",
+                  "quote": "一候温风至；二候蟋蟀居宇；三候鹰始鸷"
+                }
+              ]
+            }
+          },
+          {
+            "question": "小暑有哪些饮食习俗？",
+            "answer": {
+              "text": "小暑饮食习俗包括头伏饺子二伏面；吃暑羊（鲁南苏北）；炒鳝片；蜜汁藕。",
+              "cites": [
+                {
+                  "ref": "ST11.food",
+                  "name": "小暑",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《雨声荷叶香——二十四节气之小暑》",
+                  "url": "https://www.ihchina.cn/solar_details/6971.html",
+                  "quote": "头伏饺子二伏面；吃暑羊（鲁南苏北）；炒鳝片；蜜汁藕"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:00:24+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [
+          "稿件引文均与证据逐条对应，地名（鲁南苏北）、数字（105°、7月6—8日）、三候及食俗表述有据。",
+          "内容包含介绍、口播两种文体，问答三题互不相同，口播语句适合朗读。",
+          "证据中诗词与地域条目未被稿件使用，不影响已作答内容；资料足以完整回答原问题，无需标记不足。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "818d616d-a7fa-4bdf-adda-04ba0c6d52a7",
+          "usage": {
+            "prompt_tokens": 776,
+            "completion_tokens": 944,
+            "total_tokens": 1720,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 648
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "8a08a5e2-16f7-4eaf-aebb-a62b52244f03",
+          "usage": {
+            "prompt_tokens": 1684,
+            "completion_tokens": 109,
+            "total_tokens": 1793,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1556
+          }
+        }
+      ]
+    },
+    "ST12": {
+      "content": {
+        "intro": {
+          "text": "大暑是夏季最后一个节气，太阳到达黄经120°，公历7月22—24日交节。此时正值二伏前后，是一年中最热的时节，雷雨频繁，湿热交蒸。古人将大暑分为三候：一候腐草为萤，二候土润溽暑，三候大雨时行。各地流传着送大暑船、贴三伏贴、饮伏茶等习俗，食俗也丰富多样，如粤东南吃仙草、台湾吃凤梨、莆田吃荔枝羊肉米糟、湘中湘北吃童子鸡。",
+          "cites": [
+            {
+              "ref": "ST12.term_rule",
+              "name": "大暑",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《忽若秋气生——二十四节气之大暑》",
+              "related_url": "https://www.ihchina.cn/solar_details/6972.html",
+              "quote": "太阳黄经 120°；公历 7 月 22—24 日"
+            },
+            {
+              "ref": "ST12.climate",
+              "name": "大暑",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《忽若秋气生——二十四节气之大暑》",
+              "url": "https://www.ihchina.cn/solar_details/6972.html",
+              "quote": "一年中最热的时节，正值二伏前后，雷雨频繁，湿热交蒸。"
+            },
+            {
+              "ref": "ST12.phenology",
+              "name": "大暑",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《忽若秋气生——二十四节气之大暑》",
+              "related_url": "https://www.ihchina.cn/solar_details/6972.html",
+              "quote": "一候腐草为萤；二候土润溽暑；三候大雨时行"
+            },
+            {
+              "ref": "ST12.custom",
+              "name": "大暑",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《忽若秋气生——二十四节气之大暑》",
+              "url": "https://www.ihchina.cn/solar_details/6972.html",
+              "quote": "送大暑船（浙江台州）；贴三伏贴；饮伏茶"
+            },
+            {
+              "ref": "ST12.food",
+              "name": "大暑",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《忽若秋气生——二十四节气之大暑》",
+              "url": "https://www.ihchina.cn/solar_details/6972.html",
+              "quote": "仙草（烧仙草、凉粉，粤东南）；凤梨（台湾）；荔枝、羊肉、米糟（莆田）；童子鸡（湘中湘北）"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "大暑到了。太阳黄经120°，公历7月22到24日之间交节。这是一年中最热的时节，正值二伏前后，雷雨频繁，湿热交蒸。古人总结三候：一候腐草为萤，二候土润溽暑，三候大雨时行。大暑期间，浙江台州有送大暑船习俗，人们还贴三伏贴、饮伏茶。吃的方面，粤东南吃仙草，台湾吃凤梨，莆田吃荔枝、羊肉、米糟，湘中湘北吃童子鸡。元结诗云：“时节方大暑，试来登殊亭。”",
+          "cites": [
+            {
+              "ref": "ST12.term_rule",
+              "name": "大暑",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《忽若秋气生——二十四节气之大暑》",
+              "related_url": "https://www.ihchina.cn/solar_details/6972.html",
+              "quote": "太阳黄经 120°；公历 7 月 22—24 日"
+            },
+            {
+              "ref": "ST12.climate",
+              "name": "大暑",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《忽若秋气生——二十四节气之大暑》",
+              "url": "https://www.ihchina.cn/solar_details/6972.html",
+              "quote": "一年中最热的时节，正值二伏前后，雷雨频繁，湿热交蒸。"
+            },
+            {
+              "ref": "ST12.phenology",
+              "name": "大暑",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《忽若秋气生——二十四节气之大暑》",
+              "related_url": "https://www.ihchina.cn/solar_details/6972.html",
+              "quote": "一候腐草为萤；二候土润溽暑；三候大雨时行"
+            },
+            {
+              "ref": "ST12.custom",
+              "name": "大暑",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《忽若秋气生——二十四节气之大暑》",
+              "url": "https://www.ihchina.cn/solar_details/6972.html",
+              "quote": "送大暑船（浙江台州）；贴三伏贴；饮伏茶"
+            },
+            {
+              "ref": "ST12.food",
+              "name": "大暑",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《忽若秋气生——二十四节气之大暑》",
+              "url": "https://www.ihchina.cn/solar_details/6972.html",
+              "quote": "仙草（烧仙草、凉粉，粤东南）；凤梨（台湾）；荔枝、羊肉、米糟（莆田）；童子鸡（湘中湘北）"
+            },
+            {
+              "ref": "ST12.poem",
+              "name": "大暑",
+              "label": "诗词",
+              "source": "中国非物质文化遗产网《二十四节气诗词选粹》",
+              "url": "https://www.ihchina.cn/details/7002.html",
+              "quote": "元结《登殊亭作》：时节方大暑，试来登殊亭。"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "大暑节气在什么时候交节？",
+            "answer": {
+              "text": "大暑在太阳到达黄经120°时交节，公历日期为7月22—24日。",
+              "cites": [
+                {
+                  "ref": "ST12.term_rule",
+                  "name": "大暑",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《忽若秋气生——二十四节气之大暑》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6972.html",
+                  "quote": "太阳黄经 120°；公历 7 月 22—24 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "大暑的三候是什么？",
+            "answer": {
+              "text": "大暑三候为：一候腐草为萤；二候土润溽暑；三候大雨时行。",
+              "cites": [
+                {
+                  "ref": "ST12.phenology",
+                  "name": "大暑",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《忽若秋气生——二十四节气之大暑》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6972.html",
+                  "quote": "一候腐草为萤；二候土润溽暑；三候大雨时行"
+                }
+              ]
+            }
+          },
+          {
+            "question": "大暑有哪些习俗和食俗？",
+            "answer": {
+              "text": "大暑习俗有送大暑船（浙江台州）、贴三伏贴、饮伏茶。食俗方面，粤东南吃仙草（烧仙草、凉粉），台湾吃凤梨，莆田吃荔枝、羊肉、米糟，湘中湘北吃童子鸡。",
+              "cites": [
+                {
+                  "ref": "ST12.custom",
+                  "name": "大暑",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《忽若秋气生——二十四节气之大暑》",
+                  "url": "https://www.ihchina.cn/solar_details/6972.html",
+                  "quote": "送大暑船（浙江台州）；贴三伏贴；饮伏茶"
+                },
+                {
+                  "ref": "ST12.food",
+                  "name": "大暑",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《忽若秋气生——二十四节气之大暑》",
+                  "url": "https://www.ihchina.cn/solar_details/6972.html",
+                  "quote": "仙草（烧仙草、凉粉，粤东南）；凤梨（台湾）；荔枝、羊肉、米糟（莆田）；童子鸡（湘中湘北）"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:00:27+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [
+          "稿件各句引文均与证据逐条对应，地名、民俗所属地、数字、时间、诗句署名及覆盖范围一致。",
+          "内容包含介绍、口播两种文体，问答含三个不同问题，满足限制。",
+          "口播文本适合朗读，表达清晰。",
+          "资料足以完整作答，无需标记不足。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "7c00eeff-c2ee-4752-b6eb-2121dc679fb6",
+          "usage": {
+            "prompt_tokens": 746,
+            "completion_tokens": 1108,
+            "total_tokens": 1854,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 618
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "29a466cd-4228-443a-bd92-b1f8a0d84604",
+          "usage": {
+            "prompt_tokens": 1815,
+            "completion_tokens": 94,
+            "total_tokens": 1909,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1687
+          }
+        }
+      ]
+    },
+    "ST13": {
+      "content": {
+        "intro": {
+          "text": "立秋是二十四节气之一，太阳到达黄经135°时交节，公历日期在8月7日至9日之间。此时暑去凉来，禾谷成熟，昼夜温差加大，但多数地区仍有“秋老虎”余威。古人将立秋分为三候：一候凉风至，二候白露降，三候寒蝉鸣。立秋节有迎秋于西郊的传统，民间还有秋忙会、贴秋膘、食秋桃、啃秋等习俗。食俗上，人们炖肉贴秋膘，吃西瓜啃秋，杭州一带食秋桃，也有银耳百合羹这样的应季饮食。刘言史《立秋》诗云：“云天收夏色，木叶动秋声。”",
+          "cites": [
+            {
+              "ref": "ST13.term_rule",
+              "name": "立秋",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《木叶动秋声——二十四节气之立秋》",
+              "related_url": "https://www.ihchina.cn/solar_details/6973.html",
+              "quote": "太阳黄经 135°；公历 8 月 7—9 日"
+            },
+            {
+              "ref": "ST13.climate",
+              "name": "立秋",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《木叶动秋声——二十四节气之立秋》",
+              "url": "https://www.ihchina.cn/solar_details/6973.html",
+              "quote": "暑去凉来，禾谷成熟，昼夜温差加大；多数地区仍有“秋老虎”余威。"
+            },
+            {
+              "ref": "ST13.phenology",
+              "name": "立秋",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《木叶动秋声——二十四节气之立秋》",
+              "related_url": "https://www.ihchina.cn/solar_details/6973.html",
+              "quote": "一候凉风至；二候白露降；三候寒蝉鸣"
+            },
+            {
+              "ref": "ST13.custom",
+              "name": "立秋",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《木叶动秋声——二十四节气之立秋》",
+              "url": "https://www.ihchina.cn/solar_details/6973.html",
+              "quote": "立秋节（迎秋于西郊）；秋忙会；贴秋膘；食秋桃（杭州）；啃秋"
+            },
+            {
+              "ref": "ST13.food",
+              "name": "立秋",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《木叶动秋声——二十四节气之立秋》",
+              "url": "https://www.ihchina.cn/solar_details/6973.html",
+              "quote": "炖肉贴秋膘；西瓜啃秋；秋桃；银耳百合羹"
+            },
+            {
+              "ref": "ST13.poem",
+              "name": "立秋",
+              "label": "诗词",
+              "source": "中国非物质文化遗产网《二十四节气诗词选粹》",
+              "url": "https://www.ihchina.cn/details/7002.html",
+              "quote": "刘言史《立秋》：云天收夏色，木叶动秋声。"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "立秋到了，太阳黄经135°，公历8月7日至9日交节。暑去凉来，禾谷成熟，昼夜温差加大，不过多数地区还有“秋老虎”余威。古人观察立秋三候：一候凉风至，二候白露降，三候寒蝉鸣。立秋节有迎秋于西郊的传统，民间还有秋忙会、贴秋膘、食秋桃、啃秋等习俗。食俗上，炖肉贴秋膘，西瓜啃秋，杭州食秋桃，还有银耳百合羹。刘言史《立秋》写道：“云天收夏色，木叶动秋声。”",
+          "cites": [
+            {
+              "ref": "ST13.term_rule",
+              "name": "立秋",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《木叶动秋声——二十四节气之立秋》",
+              "related_url": "https://www.ihchina.cn/solar_details/6973.html",
+              "quote": "太阳黄经 135°；公历 8 月 7—9 日"
+            },
+            {
+              "ref": "ST13.climate",
+              "name": "立秋",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《木叶动秋声——二十四节气之立秋》",
+              "url": "https://www.ihchina.cn/solar_details/6973.html",
+              "quote": "暑去凉来，禾谷成熟，昼夜温差加大；多数地区仍有“秋老虎”余威。"
+            },
+            {
+              "ref": "ST13.phenology",
+              "name": "立秋",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《木叶动秋声——二十四节气之立秋》",
+              "related_url": "https://www.ihchina.cn/solar_details/6973.html",
+              "quote": "一候凉风至；二候白露降；三候寒蝉鸣"
+            },
+            {
+              "ref": "ST13.custom",
+              "name": "立秋",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《木叶动秋声——二十四节气之立秋》",
+              "url": "https://www.ihchina.cn/solar_details/6973.html",
+              "quote": "立秋节（迎秋于西郊）；秋忙会；贴秋膘；食秋桃（杭州）；啃秋"
+            },
+            {
+              "ref": "ST13.food",
+              "name": "立秋",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《木叶动秋声——二十四节气之立秋》",
+              "url": "https://www.ihchina.cn/solar_details/6973.html",
+              "quote": "炖肉贴秋膘；西瓜啃秋；秋桃；银耳百合羹"
+            },
+            {
+              "ref": "ST13.poem",
+              "name": "立秋",
+              "label": "诗词",
+              "source": "中国非物质文化遗产网《二十四节气诗词选粹》",
+              "url": "https://www.ihchina.cn/details/7002.html",
+              "quote": "刘言史《立秋》：云天收夏色，木叶动秋声。"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "立秋在什么时间交节？",
+            "answer": {
+              "text": "立秋的交节规则是太阳黄经达到135°，公历日期在8月7日至9日之间。",
+              "cites": [
+                {
+                  "ref": "ST13.term_rule",
+                  "name": "立秋",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《木叶动秋声——二十四节气之立秋》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6973.html",
+                  "quote": "太阳黄经 135°；公历 8 月 7—9 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "立秋三候分别是什么？",
+            "answer": {
+              "text": "立秋三候为：一候凉风至；二候白露降；三候寒蝉鸣。",
+              "cites": [
+                {
+                  "ref": "ST13.phenology",
+                  "name": "立秋",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《木叶动秋声——二十四节气之立秋》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6973.html",
+                  "quote": "一候凉风至；二候白露降；三候寒蝉鸣"
+                }
+              ]
+            }
+          },
+          {
+            "question": "立秋有哪些习俗和食俗？",
+            "answer": {
+              "text": "立秋习俗包括立秋节（迎秋于西郊）、秋忙会、贴秋膘、食秋桃（杭州）、啃秋。食俗上，有炖肉贴秋膘、西瓜啃秋、秋桃、银耳百合羹。",
+              "cites": [
+                {
+                  "ref": "ST13.custom",
+                  "name": "立秋",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《木叶动秋声——二十四节气之立秋》",
+                  "url": "https://www.ihchina.cn/solar_details/6973.html",
+                  "quote": "立秋节（迎秋于西郊）；秋忙会；贴秋膘；食秋桃（杭州）；啃秋"
+                },
+                {
+                  "ref": "ST13.food",
+                  "name": "立秋",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《木叶动秋声——二十四节气之立秋》",
+                  "url": "https://www.ihchina.cn/solar_details/6973.html",
+                  "quote": "炖肉贴秋膘；西瓜啃秋；秋桃；银耳百合羹"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:00:33+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "785bcf2c-bf96-4025-900a-94125754cdb5",
+          "usage": {
+            "prompt_tokens": 737,
+            "completion_tokens": 1156,
+            "total_tokens": 1893,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 609
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "d5c7e653-4933-4a70-a0cc-a14e14bd6767",
+          "usage": {
+            "prompt_tokens": 1852,
+            "completion_tokens": 25,
+            "total_tokens": 1877,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1724
+          }
+        }
+      ]
+    },
+    "ST14": {
+      "content": {
+        "intro": {
+          "text": "处暑是秋季的第二个节气，交节时太阳到达黄经150°，公历约在8月22日至24日。此时暑气至此而止，气温逐渐下降，昼夜温差加大，民间有“一场秋雨一场寒”的说法。古人以三候观察物候：一候鹰乃祭鸟，二候天地始肃，三候禾乃登。围绕处暑，各地有祭祖、放河灯、出游迎秋、开渔节等习俗，北京还有处暑百合鸭的食俗。",
+          "cites": [
+            {
+              "ref": "ST14.term_rule",
+              "name": "处暑",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《最好新秋时——二十四节气之处暑》",
+              "related_url": "https://www.ihchina.cn/solar_details/6974.html",
+              "quote": "太阳黄经 150°；公历 8 月 22—24 日"
+            },
+            {
+              "ref": "ST14.climate",
+              "name": "处暑",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《最好新秋时——二十四节气之处暑》",
+              "url": "https://www.ihchina.cn/solar_details/6974.html",
+              "quote": "暑气至此而止，气温逐渐下降，昼夜温差加大，“一场秋雨一场寒”。"
+            },
+            {
+              "ref": "ST14.phenology",
+              "name": "处暑",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《最好新秋时——二十四节气之处暑》",
+              "related_url": "https://www.ihchina.cn/solar_details/6974.html",
+              "quote": "一候鹰乃祭鸟；二候天地始肃；三候禾乃登"
+            },
+            {
+              "ref": "ST14.custom",
+              "name": "处暑",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《最好新秋时——二十四节气之处暑》",
+              "url": "https://www.ihchina.cn/solar_details/6974.html",
+              "quote": "祭祖（中元）；放河灯；出游迎秋；开渔节（象山、舟山）"
+            },
+            {
+              "ref": "ST14.food",
+              "name": "处暑",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《最好新秋时——二十四节气之处暑》",
+              "url": "https://www.ihchina.cn/solar_details/6974.html",
+              "quote": "处暑百合鸭（北京）；老鸭汤"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "处暑一到，暑气至此而止。太阳到达黄经150°，公历8月22日至24日交节，气温逐渐下降，昼夜温差加大，俗话说“一场秋雨一场寒”。古人把处暑分为三候：一候鹰乃祭鸟，二候天地始肃，三候禾乃登。这个时节，人们祭祖、放河灯、出游迎秋，浙江象山、舟山有开渔节，北京则讲究吃处暑百合鸭、喝老鸭汤。",
+          "cites": [
+            {
+              "ref": "ST14.term_rule",
+              "name": "处暑",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《最好新秋时——二十四节气之处暑》",
+              "related_url": "https://www.ihchina.cn/solar_details/6974.html",
+              "quote": "太阳黄经 150°；公历 8 月 22—24 日"
+            },
+            {
+              "ref": "ST14.climate",
+              "name": "处暑",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《最好新秋时——二十四节气之处暑》",
+              "url": "https://www.ihchina.cn/solar_details/6974.html",
+              "quote": "暑气至此而止，气温逐渐下降，昼夜温差加大，“一场秋雨一场寒”。"
+            },
+            {
+              "ref": "ST14.phenology",
+              "name": "处暑",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《最好新秋时——二十四节气之处暑》",
+              "related_url": "https://www.ihchina.cn/solar_details/6974.html",
+              "quote": "一候鹰乃祭鸟；二候天地始肃；三候禾乃登"
+            },
+            {
+              "ref": "ST14.custom",
+              "name": "处暑",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《最好新秋时——二十四节气之处暑》",
+              "url": "https://www.ihchina.cn/solar_details/6974.html",
+              "quote": "祭祖（中元）；放河灯；出游迎秋；开渔节（象山、舟山）"
+            },
+            {
+              "ref": "ST14.food",
+              "name": "处暑",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《最好新秋时——二十四节气之处暑》",
+              "url": "https://www.ihchina.cn/solar_details/6974.html",
+              "quote": "处暑百合鸭（北京）；老鸭汤"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "处暑在什么时候交节？",
+            "answer": {
+              "text": "处暑交节时太阳到达黄经150°，公历日期在8月22日至24日之间。",
+              "cites": [
+                {
+                  "ref": "ST14.term_rule",
+                  "name": "处暑",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《最好新秋时——二十四节气之处暑》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6974.html",
+                  "quote": "太阳黄经 150°；公历 8 月 22—24 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "处暑的三候分别是什么？",
+            "answer": {
+              "text": "处暑三候为：一候鹰乃祭鸟；二候天地始肃；三候禾乃登。",
+              "cites": [
+                {
+                  "ref": "ST14.phenology",
+                  "name": "处暑",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《最好新秋时——二十四节气之处暑》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6974.html",
+                  "quote": "一候鹰乃祭鸟；二候天地始肃；三候禾乃登"
+                }
+              ]
+            }
+          },
+          {
+            "question": "处暑有哪些习俗和食俗？",
+            "answer": {
+              "text": "处暑习俗有祭祖（中元）、放河灯、出游迎秋、开渔节（象山、舟山）；食俗有处暑百合鸭（北京）、老鸭汤。",
+              "cites": [
+                {
+                  "ref": "ST14.custom",
+                  "name": "处暑",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《最好新秋时——二十四节气之处暑》",
+                  "url": "https://www.ihchina.cn/solar_details/6974.html",
+                  "quote": "祭祖（中元）；放河灯；出游迎秋；开渔节（象山、舟山）"
+                },
+                {
+                  "ref": "ST14.food",
+                  "name": "处暑",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《最好新秋时——二十四节气之处暑》",
+                  "url": "https://www.ihchina.cn/solar_details/6974.html",
+                  "quote": "处暑百合鸭（北京）；老鸭汤"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:00:33+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [
+          "稿件引文均与证据逐字一致，地名、数字、时间、三候及食俗归属均有据。",
+          "内容包含介绍、口播两种文体，问答含三个不同问题，满足要求。",
+          "口播语言口语化、适合朗读。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "3250a3ab-ec7d-422a-90f8-4c5a58f11381",
+          "usage": {
+            "prompt_tokens": 720,
+            "completion_tokens": 818,
+            "total_tokens": 1538,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 592
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "1526d7eb-3cb6-4994-ac49-bcec895844ed",
+          "usage": {
+            "prompt_tokens": 1633,
+            "completion_tokens": 76,
+            "total_tokens": 1709,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1505
+          }
+        }
+      ]
+    },
+    "ST15": {
+      "content": {
+        "intro": {
+          "text": "白露是二十四节气之一，当太阳到达黄经165°时交节，公历日期在9月7日至9日之间。此时天气转凉，昼夜温差增大，夜间水汽在叶面凝结成露，因色白而得名。古人将白露分为三候：一候鸿雁来，二候玄鸟归，三候群鸟养羞。民间有祭祀禹王、喝白露茶、酿白露米酒等习俗，苏南地区还有食用水八仙的传统。",
+          "cites": [
+            {
+              "ref": "ST15.term_rule",
+              "name": "白露",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《蒹葭苍苍 白露为霜——二十四节气之白露》",
+              "related_url": "https://www.ihchina.cn/solar_details/6975.html",
+              "quote": "太阳黄经 165°；公历 9 月 7—9 日"
+            },
+            {
+              "ref": "ST15.climate",
+              "name": "白露",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《蒹葭苍苍 白露为霜——二十四节气之白露》",
+              "url": "https://www.ihchina.cn/solar_details/6975.html",
+              "quote": "天气转凉，昼夜温差大，夜间水汽在叶面凝结成露，色白故称白露。"
+            },
+            {
+              "ref": "ST15.phenology",
+              "name": "白露",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《蒹葭苍苍 白露为霜——二十四节气之白露》",
+              "related_url": "https://www.ihchina.cn/solar_details/6975.html",
+              "quote": "一候鸿雁来；二候玄鸟归；三候群鸟养羞"
+            },
+            {
+              "ref": "ST15.custom",
+              "name": "白露",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《蒹葭苍苍 白露为霜——二十四节气之白露》",
+              "url": "https://www.ihchina.cn/solar_details/6975.html",
+              "quote": "祭祀禹王（太湖西山）；喝白露茶；酿白露米酒（湖南资兴）"
+            },
+            {
+              "ref": "ST15.food",
+              "name": "白露",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《蒹葭苍苍 白露为霜——二十四节气之白露》",
+              "url": "https://www.ihchina.cn/solar_details/6975.html",
+              "quote": "水八仙（茭白、莲藕、水芹、芡实等，苏南）"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "白露节气，太阳到达黄经165°，通常在公历9月7日至9日交节。天气转凉，昼夜温差大，夜间水汽在叶面凝结成露，色白故称白露。古人观察物候，将白露分为三候：一候鸿雁来，二候玄鸟归，三候群鸟养羞。各地习俗丰富，太湖西山祭祀禹王，人们喝白露茶，湖南资兴酿白露米酒，苏南地区食用水八仙。这些传统体现了白露时节的生活智慧。",
+          "cites": [
+            {
+              "ref": "ST15.term_rule",
+              "name": "白露",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《蒹葭苍苍 白露为霜——二十四节气之白露》",
+              "related_url": "https://www.ihchina.cn/solar_details/6975.html",
+              "quote": "太阳黄经 165°；公历 9 月 7—9 日"
+            },
+            {
+              "ref": "ST15.climate",
+              "name": "白露",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《蒹葭苍苍 白露为霜——二十四节气之白露》",
+              "url": "https://www.ihchina.cn/solar_details/6975.html",
+              "quote": "天气转凉，昼夜温差大，夜间水汽在叶面凝结成露，色白故称白露。"
+            },
+            {
+              "ref": "ST15.phenology",
+              "name": "白露",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《蒹葭苍苍 白露为霜——二十四节气之白露》",
+              "related_url": "https://www.ihchina.cn/solar_details/6975.html",
+              "quote": "一候鸿雁来；二候玄鸟归；三候群鸟养羞"
+            },
+            {
+              "ref": "ST15.custom",
+              "name": "白露",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《蒹葭苍苍 白露为霜——二十四节气之白露》",
+              "url": "https://www.ihchina.cn/solar_details/6975.html",
+              "quote": "祭祀禹王（太湖西山）；喝白露茶；酿白露米酒（湖南资兴）"
+            },
+            {
+              "ref": "ST15.food",
+              "name": "白露",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《蒹葭苍苍 白露为霜——二十四节气之白露》",
+              "url": "https://www.ihchina.cn/solar_details/6975.html",
+              "quote": "水八仙（茭白、莲藕、水芹、芡实等，苏南）"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "白露节气在什么时间交节？",
+            "answer": {
+              "text": "白露在太阳到达黄经165°时交节，公历日期为9月7日至9日。",
+              "cites": [
+                {
+                  "ref": "ST15.term_rule",
+                  "name": "白露",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《蒹葭苍苍 白露为霜——二十四节气之白露》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6975.html",
+                  "quote": "太阳黄经 165°；公历 9 月 7—9 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "白露的三候分别是什么？",
+            "answer": {
+              "text": "白露三候为：一候鸿雁来；二候玄鸟归；三候群鸟养羞。",
+              "cites": [
+                {
+                  "ref": "ST15.phenology",
+                  "name": "白露",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《蒹葭苍苍 白露为霜——二十四节气之白露》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6975.html",
+                  "quote": "一候鸿雁来；二候玄鸟归；三候群鸟养羞"
+                }
+              ]
+            }
+          },
+          {
+            "question": "白露有哪些传统习俗和食俗？",
+            "answer": {
+              "text": "白露习俗包括祭祀禹王（太湖西山）、喝白露茶、酿白露米酒（湖南资兴）。食俗方面有白露茶、白露米酒，以及苏南地区的水八仙（茭白、莲藕、水芹、芡实等）。",
+              "cites": [
+                {
+                  "ref": "ST15.custom",
+                  "name": "白露",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《蒹葭苍苍 白露为霜——二十四节气之白露》",
+                  "url": "https://www.ihchina.cn/solar_details/6975.html",
+                  "quote": "祭祀禹王（太湖西山）；喝白露茶；酿白露米酒（湖南资兴）"
+                },
+                {
+                  "ref": "ST15.food",
+                  "name": "白露",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《蒹葭苍苍 白露为霜——二十四节气之白露》",
+                  "url": "https://www.ihchina.cn/solar_details/6975.html",
+                  "quote": "白露茶；白露米酒；水八仙（茭白、莲藕、水芹、芡实等，苏南）"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:00:36+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [
+          "引文均与证据原文一致，地名、数字、时间及习俗归属均有据。",
+          "问答覆盖交节时间、三候、习俗食俗三个不同问题，内容包含介绍与口播两种文体。",
+          "口播文本适合朗读，表达清晰。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "c5db7ede-0c8c-41fb-962e-22a9225dd1d9",
+          "usage": {
+            "prompt_tokens": 793,
+            "completion_tokens": 1029,
+            "total_tokens": 1822,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 665
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "146ab343-ef9f-4dc8-bdc2-b8e9ab1789b5",
+          "usage": {
+            "prompt_tokens": 1785,
+            "completion_tokens": 77,
+            "total_tokens": 1862,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1657
+          }
+        }
+      ]
+    },
+    "ST16": {
+      "content": {
+        "intro": {
+          "text": "秋分是二十四节气之一，太阳到达黄经180°，公历通常在9月22日至24日交节。此时昼夜均分，气温下降，长江流域及以北地区日均温降至22℃以下，民间有“一场秋雨一场寒”之说。物候上，一候雷始收声，二候蛰虫坯户，三候水始涸。习俗丰富，包括祭月、走社、竖蛋、送秋牛、粘雀子嘴等。食俗因地而异，岭南食秋菜滚汤，南京品桂花鸭，还有汤圆、蟹等。谢逸词云：“金气秋分，风清露冷秋期半。”",
+          "cites": [
+            {
+              "ref": "ST16.term_rule",
+              "name": "秋分",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《桂子飘香远——二十四节气之秋分》",
+              "related_url": "https://www.ihchina.cn/solar_details/6976.html",
+              "quote": "太阳黄经 180°；公历 9 月 22—24 日"
+            },
+            {
+              "ref": "ST16.climate",
+              "name": "秋分",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《桂子飘香远——二十四节气之秋分》",
+              "url": "https://www.ihchina.cn/solar_details/6976.html",
+              "quote": "昼夜均分，气温下降，“一场秋雨一场寒”；长江流域及以北日均温降至 22℃ 以下。"
+            },
+            {
+              "ref": "ST16.phenology",
+              "name": "秋分",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《桂子飘香远——二十四节气之秋分》",
+              "related_url": "https://www.ihchina.cn/solar_details/6976.html",
+              "quote": "一候雷始收声；二候蛰虫坯户；三候水始涸"
+            },
+            {
+              "ref": "ST16.custom",
+              "name": "秋分",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《桂子飘香远——二十四节气之秋分》",
+              "url": "https://www.ihchina.cn/solar_details/6976.html",
+              "quote": "祭月；走社；竖蛋；送秋牛；粘雀子嘴"
+            },
+            {
+              "ref": "ST16.food",
+              "name": "秋分",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《桂子飘香远——二十四节气之秋分》",
+              "url": "https://www.ihchina.cn/solar_details/6976.html",
+              "quote": "秋菜滚汤（岭南野苋菜）；桂花鸭（南京）；汤圆；蟹"
+            },
+            {
+              "ref": "ST16.poem",
+              "name": "秋分",
+              "label": "诗词",
+              "source": "中国非物质文化遗产网《二十四节气诗词选粹》",
+              "url": "https://www.ihchina.cn/details/7002.html",
+              "quote": "谢逸《点绛唇·金气秋分》：金气秋分，风清露冷秋期半。"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "秋分到了，太阳黄经180°，公历9月22到24日之间交节。这一天昼夜均分，之后气温下降，长江流域及以北地区日均温降到22℃以下，真是一场秋雨一场寒。物候有三候：雷始收声、蛰虫坯户、水始涸。习俗热闹，祭月、走社、竖蛋、送秋牛、粘雀子嘴。吃的也讲究，岭南秋菜滚汤，南京桂花鸭，还有汤圆和蟹。谢逸写得好：金气秋分，风清露冷秋期半。",
+          "cites": [
+            {
+              "ref": "ST16.term_rule",
+              "name": "秋分",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《桂子飘香远——二十四节气之秋分》",
+              "related_url": "https://www.ihchina.cn/solar_details/6976.html",
+              "quote": "太阳黄经 180°；公历 9 月 22—24 日"
+            },
+            {
+              "ref": "ST16.climate",
+              "name": "秋分",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《桂子飘香远——二十四节气之秋分》",
+              "url": "https://www.ihchina.cn/solar_details/6976.html",
+              "quote": "昼夜均分，气温下降，“一场秋雨一场寒”；长江流域及以北日均温降至 22℃ 以下。"
+            },
+            {
+              "ref": "ST16.phenology",
+              "name": "秋分",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《桂子飘香远——二十四节气之秋分》",
+              "related_url": "https://www.ihchina.cn/solar_details/6976.html",
+              "quote": "一候雷始收声；二候蛰虫坯户；三候水始涸"
+            },
+            {
+              "ref": "ST16.custom",
+              "name": "秋分",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《桂子飘香远——二十四节气之秋分》",
+              "url": "https://www.ihchina.cn/solar_details/6976.html",
+              "quote": "祭月；走社；竖蛋；送秋牛；粘雀子嘴"
+            },
+            {
+              "ref": "ST16.food",
+              "name": "秋分",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《桂子飘香远——二十四节气之秋分》",
+              "url": "https://www.ihchina.cn/solar_details/6976.html",
+              "quote": "秋菜滚汤（岭南野苋菜）；桂花鸭（南京）；汤圆；蟹"
+            },
+            {
+              "ref": "ST16.poem",
+              "name": "秋分",
+              "label": "诗词",
+              "source": "中国非物质文化遗产网《二十四节气诗词选粹》",
+              "url": "https://www.ihchina.cn/details/7002.html",
+              "quote": "谢逸《点绛唇·金气秋分》：金气秋分，风清露冷秋期半。"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "秋分在什么时间交节？",
+            "answer": {
+              "text": "秋分交节时，太阳到达黄经180°，公历日期通常在9月22日至24日之间。",
+              "cites": [
+                {
+                  "ref": "ST16.term_rule",
+                  "name": "秋分",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《桂子飘香远——二十四节气之秋分》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6976.html",
+                  "quote": "太阳黄经 180°；公历 9 月 22—24 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "秋分有哪些物候现象？",
+            "answer": {
+              "text": "秋分三候为：一候雷始收声，二候蛰虫坯户，三候水始涸。",
+              "cites": [
+                {
+                  "ref": "ST16.phenology",
+                  "name": "秋分",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《桂子飘香远——二十四节气之秋分》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6976.html",
+                  "quote": "一候雷始收声；二候蛰虫坯户；三候水始涸"
+                }
+              ]
+            }
+          },
+          {
+            "question": "秋分时节各地有哪些食俗？",
+            "answer": {
+              "text": "秋分食俗丰富，岭南地区有秋菜滚汤（野苋菜），南京有桂花鸭，此外还有汤圆和蟹。",
+              "cites": [
+                {
+                  "ref": "ST16.food",
+                  "name": "秋分",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《桂子飘香远——二十四节气之秋分》",
+                  "url": "https://www.ihchina.cn/solar_details/6976.html",
+                  "quote": "秋菜滚汤（岭南野苋菜）；桂花鸭（南京）；汤圆；蟹"
+                },
+                {
+                  "ref": "ST16.region",
+                  "name": "秋分",
+                  "label": "地域",
+                  "source": "中国非物质文化遗产网《桂子飘香远——二十四节气之秋分》",
+                  "url": "https://www.ihchina.cn/solar_details/6976.html",
+                  "quote": "岭南（秋菜）；南京（桂花鸭）"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:00:41+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "40aff759-9225-4377-a496-d04c297dc9b8",
+          "usage": {
+            "prompt_tokens": 736,
+            "completion_tokens": 1096,
+            "total_tokens": 1832,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 608
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "ac0886cc-a98c-4c13-beb1-43fd8c50be80",
+          "usage": {
+            "prompt_tokens": 1791,
+            "completion_tokens": 25,
+            "total_tokens": 1816,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1663
+          }
+        }
+      ]
+    },
+    "ST17": {
+      "content": {
+        "intro": {
+          "text": "寒露是二十四节气中的第十七个节气，交节时太阳到达黄经195°，公历日期在10月8日至9日之间。此时气温比白露更低，露水将凝为霜，北方深秋偶见早霜，南方秋意渐浓。古人将寒露分为三候：一候鸿雁来宾，二候雀入大水为蛤，三候菊有黄华。民间有登高赏菊、斗蟋蟀、秋钓边、饮菊花酒、喝寒露茶等习俗，食俗中常见菊花酒、寒露茶、蟹和芝麻。",
+          "cites": [
+            {
+              "ref": "ST17.term_rule",
+              "name": "寒露",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《气收天地广——二十四节气之寒露》",
+              "related_url": "https://www.ihchina.cn/solar_details/6977.html",
+              "quote": "太阳黄经 195°；公历 10 月 8—9 日"
+            },
+            {
+              "ref": "ST17.climate",
+              "name": "寒露",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《气收天地广——二十四节气之寒露》",
+              "url": "https://www.ihchina.cn/solar_details/6977.html",
+              "quote": "气温比白露更低，露水将凝为霜，北方深秋偶见早霜，南方秋意渐浓。"
+            },
+            {
+              "ref": "ST17.phenology",
+              "name": "寒露",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《气收天地广——二十四节气之寒露》",
+              "related_url": "https://www.ihchina.cn/solar_details/6977.html",
+              "quote": "一候鸿雁来宾；二候雀入大水为蛤；三候菊有黄华"
+            },
+            {
+              "ref": "ST17.custom",
+              "name": "寒露",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《气收天地广——二十四节气之寒露》",
+              "url": "https://www.ihchina.cn/solar_details/6977.html",
+              "quote": "登高赏菊；斗蟋蟀；秋钓边；饮菊花酒；喝寒露茶"
+            },
+            {
+              "ref": "ST17.food",
+              "name": "寒露",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《气收天地广——二十四节气之寒露》",
+              "url": "https://www.ihchina.cn/solar_details/6977.html",
+              "quote": "菊花酒；寒露茶（正秋茶）；蟹；芝麻"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "寒露到了，太阳到达黄经195°，通常在10月8日至9日交节。此时气温比白露更低，露水将凝为霜，北方深秋偶见早霜，南方秋意渐浓。寒露三候：一候鸿雁来宾，二候雀入大水为蛤，三候菊有黄华。民间习俗丰富，有登高赏菊、斗蟋蟀、秋钓边、饮菊花酒、喝寒露茶。食俗方面，菊花酒、寒露茶、蟹和芝麻都正当其时。寒露是深秋的节气，不妨登高赏菊，品味寒露茶，感受季节的流转。",
+          "cites": [
+            {
+              "ref": "ST17.term_rule",
+              "name": "寒露",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《气收天地广——二十四节气之寒露》",
+              "related_url": "https://www.ihchina.cn/solar_details/6977.html",
+              "quote": "太阳黄经 195°；公历 10 月 8—9 日"
+            },
+            {
+              "ref": "ST17.climate",
+              "name": "寒露",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《气收天地广——二十四节气之寒露》",
+              "url": "https://www.ihchina.cn/solar_details/6977.html",
+              "quote": "气温比白露更低，露水将凝为霜，北方深秋偶见早霜，南方秋意渐浓。"
+            },
+            {
+              "ref": "ST17.phenology",
+              "name": "寒露",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《气收天地广——二十四节气之寒露》",
+              "related_url": "https://www.ihchina.cn/solar_details/6977.html",
+              "quote": "一候鸿雁来宾；二候雀入大水为蛤；三候菊有黄华"
+            },
+            {
+              "ref": "ST17.custom",
+              "name": "寒露",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《气收天地广——二十四节气之寒露》",
+              "url": "https://www.ihchina.cn/solar_details/6977.html",
+              "quote": "登高赏菊；斗蟋蟀；秋钓边；饮菊花酒；喝寒露茶"
+            },
+            {
+              "ref": "ST17.food",
+              "name": "寒露",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《气收天地广——二十四节气之寒露》",
+              "url": "https://www.ihchina.cn/solar_details/6977.html",
+              "quote": "菊花酒；寒露茶（正秋茶）；蟹；芝麻"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "寒露在什么时间交节？",
+            "answer": {
+              "text": "寒露交节时太阳到达黄经195°，公历日期在10月8日至9日之间。",
+              "cites": [
+                {
+                  "ref": "ST17.term_rule",
+                  "name": "寒露",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《气收天地广——二十四节气之寒露》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6977.html",
+                  "quote": "太阳黄经 195°；公历 10 月 8—9 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "寒露的三候是什么？",
+            "answer": {
+              "text": "寒露三候为：一候鸿雁来宾；二候雀入大水为蛤；三候菊有黄华。",
+              "cites": [
+                {
+                  "ref": "ST17.phenology",
+                  "name": "寒露",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《气收天地广——二十四节气之寒露》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6977.html",
+                  "quote": "一候鸿雁来宾；二候雀入大水为蛤；三候菊有黄华"
+                }
+              ]
+            }
+          },
+          {
+            "question": "寒露有哪些习俗和食俗？",
+            "answer": {
+              "text": "寒露习俗包括登高赏菊、斗蟋蟀、秋钓边、饮菊花酒、喝寒露茶；食俗常见菊花酒、寒露茶（正秋茶）、蟹和芝麻。",
+              "cites": [
+                {
+                  "ref": "ST17.custom",
+                  "name": "寒露",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《气收天地广——二十四节气之寒露》",
+                  "url": "https://www.ihchina.cn/solar_details/6977.html",
+                  "quote": "登高赏菊；斗蟋蟀；秋钓边；饮菊花酒；喝寒露茶"
+                },
+                {
+                  "ref": "ST17.food",
+                  "name": "寒露",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《气收天地广——二十四节气之寒露》",
+                  "url": "https://www.ihchina.cn/solar_details/6977.html",
+                  "quote": "菊花酒；寒露茶（正秋茶）；蟹；芝麻"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:00:45+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [
+          "稿件引文均与证据逐字一致，地名、数字、时间、三候及习俗食俗均有据。",
+          "内容包含介绍、口播两种文体，问答含三个不同问题，口播语句适合朗读。",
+          "证据中诗词与地域条目未被稿件使用，不影响作答完整性。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "c054e171-e1d4-4af4-bfdc-86ce390f1991",
+          "usage": {
+            "prompt_tokens": 777,
+            "completion_tokens": 1037,
+            "total_tokens": 1814,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 649
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "d458d83d-a822-436d-97a9-98c16dc2187f",
+          "usage": {
+            "prompt_tokens": 1777,
+            "completion_tokens": 88,
+            "total_tokens": 1865,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1649
+          }
+        }
+      ]
+    },
+    "ST18": {
+      "content": {
+        "intro": {
+          "text": "霜降是秋季最后一个节气，太阳到达黄经210°时交节，公历多在10月23日至24日。此时天气渐冷，初霜出现，深秋昼夜温差大，夜间地面散热快。古人将霜降分为三候：一候豺乃祭兽，二候草木黄落，三候蛰虫咸俯。各地有赏菊、登高、送芋鬼、迎霜等习俗，食俗中常见柿子、鸭子、牛肉进补和打芋煲。苏轼诗云“千林扫作一番黄，只有芙蓉独自芳”，正写此时节物。",
+          "cites": [
+            {
+              "ref": "ST18.term_rule",
+              "name": "霜降",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《万类霜天竞自由——二十四节气之霜降》",
+              "related_url": "https://www.ihchina.cn/solar_details/6978.html",
+              "quote": "太阳黄经 210°；公历 10 月 23—24 日"
+            },
+            {
+              "ref": "ST18.climate",
+              "name": "霜降",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《万类霜天竞自由——二十四节气之霜降》",
+              "url": "https://www.ihchina.cn/solar_details/6978.html",
+              "quote": "天气渐冷，初霜出现，深秋昼夜温差大，夜间地面散热快。"
+            },
+            {
+              "ref": "ST18.phenology",
+              "name": "霜降",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《万类霜天竞自由——二十四节气之霜降》",
+              "related_url": "https://www.ihchina.cn/solar_details/6978.html",
+              "quote": "一候豺乃祭兽；二候草木黄落；三候蛰虫咸俯"
+            },
+            {
+              "ref": "ST18.custom",
+              "name": "霜降",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《万类霜天竞自由——二十四节气之霜降》",
+              "url": "https://www.ihchina.cn/solar_details/6978.html",
+              "quote": "赏菊（菊花会）；登高；送芋鬼（广东高明）；迎霜（山东烟台）"
+            },
+            {
+              "ref": "ST18.food",
+              "name": "霜降",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《万类霜天竞自由——二十四节气之霜降》",
+              "url": "https://www.ihchina.cn/solar_details/6978.html",
+              "quote": "柿子；鸭子、牛肉进补（闽南、台湾）；打芋煲"
+            },
+            {
+              "ref": "ST18.poem",
+              "name": "霜降",
+              "label": "诗词",
+              "source": "维基文库《东坡全集》所收《和陈述古拒霜花》",
+              "url": "https://zh.wikisource.org/zh-hans/和陳述古拒霜花",
+              "quote": "千林扫作一番黄，只有芙蓉独自芳。"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "霜降到了。太阳到达黄经210°，公历10月23日至24日交节。这时天气渐冷，初霜出现，深秋昼夜温差大，夜间地面散热快。古人观察物候，说霜降三候：一候豺乃祭兽，二候草木黄落，三候蛰虫咸俯。生活里，人们赏菊、登高，广东高明有送芋鬼，山东烟台有迎霜。吃的方面，柿子正当时，闽南、台湾讲究鸭子、牛肉进补，还有打芋煲。苏轼写霜降：“千林扫作一番黄，只有芙蓉独自芳。”",
+          "cites": [
+            {
+              "ref": "ST18.term_rule",
+              "name": "霜降",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《万类霜天竞自由——二十四节气之霜降》",
+              "related_url": "https://www.ihchina.cn/solar_details/6978.html",
+              "quote": "太阳黄经 210°；公历 10 月 23—24 日"
+            },
+            {
+              "ref": "ST18.climate",
+              "name": "霜降",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《万类霜天竞自由——二十四节气之霜降》",
+              "url": "https://www.ihchina.cn/solar_details/6978.html",
+              "quote": "天气渐冷，初霜出现，深秋昼夜温差大，夜间地面散热快。"
+            },
+            {
+              "ref": "ST18.phenology",
+              "name": "霜降",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《万类霜天竞自由——二十四节气之霜降》",
+              "related_url": "https://www.ihchina.cn/solar_details/6978.html",
+              "quote": "一候豺乃祭兽；二候草木黄落；三候蛰虫咸俯"
+            },
+            {
+              "ref": "ST18.custom",
+              "name": "霜降",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《万类霜天竞自由——二十四节气之霜降》",
+              "url": "https://www.ihchina.cn/solar_details/6978.html",
+              "quote": "赏菊（菊花会）；登高；送芋鬼（广东高明）；迎霜（山东烟台）"
+            },
+            {
+              "ref": "ST18.food",
+              "name": "霜降",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《万类霜天竞自由——二十四节气之霜降》",
+              "url": "https://www.ihchina.cn/solar_details/6978.html",
+              "quote": "柿子；鸭子、牛肉进补（闽南、台湾）；打芋煲"
+            },
+            {
+              "ref": "ST18.poem",
+              "name": "霜降",
+              "label": "诗词",
+              "source": "维基文库《东坡全集》所收《和陈述古拒霜花》",
+              "url": "https://zh.wikisource.org/zh-hans/和陳述古拒霜花",
+              "quote": "千林扫作一番黄，只有芙蓉独自芳。"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "霜降在什么时候交节？",
+            "answer": {
+              "text": "霜降是秋季最后一个节气，太阳到达黄经210°时交节，公历日期通常在10月23日至24日。",
+              "cites": [
+                {
+                  "ref": "ST18.term_rule",
+                  "name": "霜降",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《万类霜天竞自由——二十四节气之霜降》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6978.html",
+                  "quote": "太阳黄经 210°；公历 10 月 23—24 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "霜降的物候特征是什么？",
+            "answer": {
+              "text": "古人将霜降分为三候：一候豺乃祭兽，二候草木黄落，三候蛰虫咸俯。此时天气渐冷，初霜出现，深秋昼夜温差大，夜间地面散热快。",
+              "cites": [
+                {
+                  "ref": "ST18.phenology",
+                  "name": "霜降",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《万类霜天竞自由——二十四节气之霜降》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6978.html",
+                  "quote": "一候豺乃祭兽；二候草木黄落；三候蛰虫咸俯"
+                },
+                {
+                  "ref": "ST18.climate",
+                  "name": "霜降",
+                  "label": "气候",
+                  "source": "中国非物质文化遗产网《万类霜天竞自由——二十四节气之霜降》",
+                  "url": "https://www.ihchina.cn/solar_details/6978.html",
+                  "quote": "天气渐冷，初霜出现，深秋昼夜温差大，夜间地面散热快。"
+                }
+              ]
+            }
+          },
+          {
+            "question": "霜降有哪些习俗和食俗？",
+            "answer": {
+              "text": "霜降习俗有赏菊（菊花会）、登高、送芋鬼（广东高明）、迎霜（山东烟台）。食俗方面，有柿子；鸭子、牛肉进补（闽南、台湾）；打芋煲。",
+              "cites": [
+                {
+                  "ref": "ST18.custom",
+                  "name": "霜降",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《万类霜天竞自由——二十四节气之霜降》",
+                  "url": "https://www.ihchina.cn/solar_details/6978.html",
+                  "quote": "赏菊（菊花会）；登高；送芋鬼（广东高明）；迎霜（山东烟台）"
+                },
+                {
+                  "ref": "ST18.food",
+                  "name": "霜降",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《万类霜天竞自由——二十四节气之霜降》",
+                  "url": "https://www.ihchina.cn/solar_details/6978.html",
+                  "quote": "柿子；鸭子、牛肉进补（闽南、台湾）；打芋煲"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:00:47+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [
+          "引文均与证据逐字或语义一致，地名、数字、时间、诗句署名及覆盖范围均有据。",
+          "内容包含介绍、口播两种文体，问答含三个不同问题，口播适合朗读。",
+          "未发现无据断言或答非所问。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "37f06758-5038-42a8-b341-474d1fe0514e",
+          "usage": {
+            "prompt_tokens": 776,
+            "completion_tokens": 1135,
+            "total_tokens": 1911,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 648
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "25cf4a91-b842-4460-8974-3c566faebfb5",
+          "usage": {
+            "prompt_tokens": 1868,
+            "completion_tokens": 84,
+            "total_tokens": 1952,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1740
+          }
+        }
+      ]
+    },
+    "ST19": {
+      "content": {
+        "intro": {
+          "text": "立冬是冬季的第一个节气，太阳到达黄经225°时交节，公历通常在11月7日至8日。此时日照继续缩短，正午太阳高度降低，降水显著减少，北方大地开始封冻。古人将立冬分为三候：一候水始冰，二候地始冻，三候雉入大水为蜃。围绕立冬，各地有迎冬、补冬、猫冬等习俗，食俗上北方讲究吃饺子，南方则常以鸡鸭鱼肉进补。",
+          "cites": [
+            {
+              "ref": "ST19.term_rule",
+              "name": "立冬",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《秋冬气始交——二十四节气之立冬》",
+              "related_url": "https://www.ihchina.cn/solar_details/6979.html",
+              "quote": "太阳黄经 225°；公历 11 月 7—8 日"
+            },
+            {
+              "ref": "ST19.climate",
+              "name": "立冬",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《秋冬气始交——二十四节气之立冬》",
+              "url": "https://www.ihchina.cn/solar_details/6979.html",
+              "quote": "日照继续缩短，正午太阳高度降低，降水显著减少，北方大地开始封冻。"
+            },
+            {
+              "ref": "ST19.phenology",
+              "name": "立冬",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《秋冬气始交——二十四节气之立冬》",
+              "related_url": "https://www.ihchina.cn/solar_details/6979.html",
+              "quote": "一候水始冰；二候地始冻；三候雉入大水为蜃"
+            },
+            {
+              "ref": "ST19.custom",
+              "name": "立冬",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《秋冬气始交——二十四节气之立冬》",
+              "url": "https://www.ihchina.cn/solar_details/6979.html",
+              "quote": "迎冬（天子出郊迎冬、赐冬衣）；冬泳（哈尔滨、武汉等）；补冬；猫冬"
+            },
+            {
+              "ref": "ST19.food",
+              "name": "立冬",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《秋冬气始交——二十四节气之立冬》",
+              "url": "https://www.ihchina.cn/solar_details/6979.html",
+              "quote": "北方饺子；南方鸡鸭鱼肉（麻油鸡、四物鸡、羊肉炉、姜母鸭）"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "听众朋友，立冬到了。当太阳到达黄经225°，公历11月7日到8日之间，我们就迎来立冬节气。这时候，日照继续缩短，正午太阳高度降低，降水显著减少，北方大地开始封冻。古人观察物候，总结出立冬三候：一候水始冰，二候地始冻，三候雉入大水为蜃。立冬的习俗很丰富，有迎冬、冬泳、补冬、猫冬。吃的方面，北方讲究吃饺子，南方则偏爱鸡鸭鱼肉，比如麻油鸡、四物鸡、羊肉炉、姜母鸭。你们家立冬吃什么？不妨也来说一说。",
+          "cites": [
+            {
+              "ref": "ST19.term_rule",
+              "name": "立冬",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《秋冬气始交——二十四节气之立冬》",
+              "related_url": "https://www.ihchina.cn/solar_details/6979.html",
+              "quote": "太阳黄经 225°；公历 11 月 7—8 日"
+            },
+            {
+              "ref": "ST19.climate",
+              "name": "立冬",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《秋冬气始交——二十四节气之立冬》",
+              "url": "https://www.ihchina.cn/solar_details/6979.html",
+              "quote": "日照继续缩短，正午太阳高度降低，降水显著减少，北方大地开始封冻。"
+            },
+            {
+              "ref": "ST19.phenology",
+              "name": "立冬",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《秋冬气始交——二十四节气之立冬》",
+              "related_url": "https://www.ihchina.cn/solar_details/6979.html",
+              "quote": "一候水始冰；二候地始冻；三候雉入大水为蜃"
+            },
+            {
+              "ref": "ST19.custom",
+              "name": "立冬",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《秋冬气始交——二十四节气之立冬》",
+              "url": "https://www.ihchina.cn/solar_details/6979.html",
+              "quote": "迎冬（天子出郊迎冬、赐冬衣）；冬泳（哈尔滨、武汉等）；补冬；猫冬"
+            },
+            {
+              "ref": "ST19.food",
+              "name": "立冬",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《秋冬气始交——二十四节气之立冬》",
+              "url": "https://www.ihchina.cn/solar_details/6979.html",
+              "quote": "北方饺子；南方鸡鸭鱼肉（麻油鸡、四物鸡、羊肉炉、姜母鸭）"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "立冬在什么时间交节？",
+            "answer": {
+              "text": "立冬交节的时间依据太阳黄经来确定，当太阳到达黄经225°时即为立冬，对应公历日期通常在11月7日至8日之间。",
+              "cites": [
+                {
+                  "ref": "ST19.term_rule",
+                  "name": "立冬",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《秋冬气始交——二十四节气之立冬》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6979.html",
+                  "quote": "太阳黄经 225°；公历 11 月 7—8 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "立冬三候分别是什么？",
+            "answer": {
+              "text": "古人将立冬的物候归纳为三候：一候水始冰，二候地始冻，三候雉入大水为蜃。这反映了立冬之后水面结冰、土地冻结以及雉鸟入水等自然现象的变化。",
+              "cites": [
+                {
+                  "ref": "ST19.phenology",
+                  "name": "立冬",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《秋冬气始交——二十四节气之立冬》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6979.html",
+                  "quote": "一候水始冰；二候地始冻；三候雉入大水为蜃"
+                }
+              ]
+            }
+          },
+          {
+            "question": "立冬有哪些习俗和食俗？",
+            "answer": {
+              "text": "立冬的习俗包括迎冬、冬泳、补冬和猫冬。在食俗上，北方地区习惯吃饺子，而南方则常以鸡鸭鱼肉进补，如麻油鸡、四物鸡、羊肉炉、姜母鸭等。这些习俗和食俗体现了人们顺应时节、调养身心的生活实践。",
+              "cites": [
+                {
+                  "ref": "ST19.custom",
+                  "name": "立冬",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《秋冬气始交——二十四节气之立冬》",
+                  "url": "https://www.ihchina.cn/solar_details/6979.html",
+                  "quote": "迎冬（天子出郊迎冬、赐冬衣）；冬泳（哈尔滨、武汉等）；补冬；猫冬"
+                },
+                {
+                  "ref": "ST19.food",
+                  "name": "立冬",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《秋冬气始交——二十四节气之立冬》",
+                  "url": "https://www.ihchina.cn/solar_details/6979.html",
+                  "quote": "北方饺子；南方鸡鸭鱼肉（麻油鸡、四物鸡、羊肉炉、姜母鸭）"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:00:52+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [
+          "三候释义“雉鸟入水”为传统物候表述，引文仅列候名，属常识性解释，未超出节气资料范围。",
+          "内容包含介绍、口播两种文体，问答含三个不同问题，满足要求。",
+          "口播语言口语化，适合朗读。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "4312bc61-ef72-4625-b780-a365e442279a",
+          "usage": {
+            "prompt_tokens": 748,
+            "completion_tokens": 1118,
+            "total_tokens": 1866,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 620
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "8aa085ec-5095-4ce0-8e2e-5b42cc4e592b",
+          "usage": {
+            "prompt_tokens": 1829,
+            "completion_tokens": 89,
+            "total_tokens": 1918,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1701
+          }
+        }
+      ]
+    },
+    "ST20": {
+      "content": {
+        "intro": {
+          "text": "小雪是二十四节气之一，交节时太阳到达黄经240°，公历日期在11月22日至23日。此时西北风起，白天变短，夜间气温降至0℃以下，开始降雪但雪量不大。古人将小雪分为三候：一候虹藏不见，二候天气上升地气下降，三候闭塞而成冬。生活中有吃糍粑、腌腊肉、晒鱼干、吃刨汤等习俗，苏轼诗云“一年好景君须记，正是橙黄橘绿时”，为这个节气添了暖意。",
+          "cites": [
+            {
+              "ref": "ST20.term_rule",
+              "name": "小雪",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《清寒小雪前——二十四节气之小雪》",
+              "related_url": "https://www.ihchina.cn/solar_details/6980.html",
+              "quote": "太阳黄经 240°；公历 11 月 22—23 日"
+            },
+            {
+              "ref": "ST20.climate",
+              "name": "小雪",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《清寒小雪前——二十四节气之小雪》",
+              "url": "https://www.ihchina.cn/solar_details/6980.html",
+              "quote": "西北风起，白天变短，夜间气温降至 0℃ 以下，开始降雪但雪量不大。"
+            },
+            {
+              "ref": "ST20.phenology",
+              "name": "小雪",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《清寒小雪前——二十四节气之小雪》",
+              "related_url": "https://www.ihchina.cn/solar_details/6980.html",
+              "quote": "一候虹藏不见；二候天气上升地气下降；三候闭塞而成冬"
+            },
+            {
+              "ref": "ST20.custom",
+              "name": "小雪",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《清寒小雪前——二十四节气之小雪》",
+              "url": "https://www.ihchina.cn/solar_details/6980.html",
+              "quote": "吃糍粑；腌腊肉；晒鱼干（台湾中南部）；吃刨汤（土家族）"
+            },
+            {
+              "ref": "ST20.poem",
+              "name": "小雪",
+              "label": "诗词",
+              "source": "中国非物质文化遗产网《清寒小雪前——二十四节气之小雪》",
+              "url": "https://www.ihchina.cn/solar_details/6980.html",
+              "quote": "苏轼《赠刘景文》：一年好景君须记，正是橙黄橘绿时"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "小雪节气，太阳到达黄经240°，公历11月22日至23日交节。这时候西北风起，白天变短，夜间气温降到0℃以下，开始降雪，但雪量不大。古人观察物候，说小雪三候：一候虹藏不见，二候天气上升地气下降，三候闭塞而成冬。生活里，人们吃糍粑、腌腊肉、晒鱼干，土家族地区还吃刨汤。苏轼写“一年好景君须记，正是橙黄橘绿时”，小雪时节也有好风景。",
+          "cites": [
+            {
+              "ref": "ST20.term_rule",
+              "name": "小雪",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《清寒小雪前——二十四节气之小雪》",
+              "related_url": "https://www.ihchina.cn/solar_details/6980.html",
+              "quote": "太阳黄经 240°；公历 11 月 22—23 日"
+            },
+            {
+              "ref": "ST20.climate",
+              "name": "小雪",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《清寒小雪前——二十四节气之小雪》",
+              "url": "https://www.ihchina.cn/solar_details/6980.html",
+              "quote": "西北风起，白天变短，夜间气温降至 0℃ 以下，开始降雪但雪量不大。"
+            },
+            {
+              "ref": "ST20.phenology",
+              "name": "小雪",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《清寒小雪前——二十四节气之小雪》",
+              "related_url": "https://www.ihchina.cn/solar_details/6980.html",
+              "quote": "一候虹藏不见；二候天气上升地气下降；三候闭塞而成冬"
+            },
+            {
+              "ref": "ST20.custom",
+              "name": "小雪",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《清寒小雪前——二十四节气之小雪》",
+              "url": "https://www.ihchina.cn/solar_details/6980.html",
+              "quote": "吃糍粑；腌腊肉；晒鱼干（台湾中南部）；吃刨汤（土家族）"
+            },
+            {
+              "ref": "ST20.poem",
+              "name": "小雪",
+              "label": "诗词",
+              "source": "中国非物质文化遗产网《清寒小雪前——二十四节气之小雪》",
+              "url": "https://www.ihchina.cn/solar_details/6980.html",
+              "quote": "苏轼《赠刘景文》：一年好景君须记，正是橙黄橘绿时"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "小雪节气在什么时间交节？",
+            "answer": {
+              "text": "小雪交节时，太阳到达黄经240°，公历日期在11月22日至23日。",
+              "cites": [
+                {
+                  "ref": "ST20.term_rule",
+                  "name": "小雪",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《清寒小雪前——二十四节气之小雪》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6980.html",
+                  "quote": "太阳黄经 240°；公历 11 月 22—23 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "小雪节气的气候和物候有什么特点？",
+            "answer": {
+              "text": "小雪时节，西北风起，白天变短，夜间气温降至0℃以下，开始降雪但雪量不大。物候上，一候虹藏不见，二候天气上升地气下降，三候闭塞而成冬。",
+              "cites": [
+                {
+                  "ref": "ST20.climate",
+                  "name": "小雪",
+                  "label": "气候",
+                  "source": "中国非物质文化遗产网《清寒小雪前——二十四节气之小雪》",
+                  "url": "https://www.ihchina.cn/solar_details/6980.html",
+                  "quote": "西北风起，白天变短，夜间气温降至 0℃ 以下，开始降雪但雪量不大。"
+                },
+                {
+                  "ref": "ST20.phenology",
+                  "name": "小雪",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《清寒小雪前——二十四节气之小雪》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6980.html",
+                  "quote": "一候虹藏不见；二候天气上升地气下降；三候闭塞而成冬"
+                }
+              ]
+            }
+          },
+          {
+            "question": "小雪节气有哪些饮食习俗？",
+            "answer": {
+              "text": "小雪节气有吃糍粑、腌腊肉、晒鱼干、吃刨汤等习俗。其中晒鱼干见于台湾中南部，吃刨汤是土家族地区的习俗。",
+              "cites": [
+                {
+                  "ref": "ST20.custom",
+                  "name": "小雪",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《清寒小雪前——二十四节气之小雪》",
+                  "url": "https://www.ihchina.cn/solar_details/6980.html",
+                  "quote": "吃糍粑；腌腊肉；晒鱼干（台湾中南部）；吃刨汤（土家族）"
+                },
+                {
+                  "ref": "ST20.region",
+                  "name": "小雪",
+                  "label": "地域",
+                  "source": "中国非物质文化遗产网《清寒小雪前——二十四节气之小雪》",
+                  "url": "https://www.ihchina.cn/solar_details/6980.html",
+                  "quote": "南方（糍粑、腊肉）；台湾中南部（晒鱼干）；土家族地区（刨汤）"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:01:01+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [
+          "稿件引文均与证据逐字一致，地名、民俗归属、数字、时间及诗句署名均与证据相符。",
+          "内容包含介绍、口播两种文体，问答含三个不同问题，口播适合朗读。",
+          "苏轼诗句虽非专写小雪，但证据明确将其列于小雪诗词，稿件表述为“为这个节气添了暖意”“小雪时节也有好风景”，未误称专咏小雪，可接受。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "c1d3e2f5-9323-496d-a1b6-4ae5640dbeb5",
+          "usage": {
+            "prompt_tokens": 732,
+            "completion_tokens": 1085,
+            "total_tokens": 1817,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 604
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "ea12fc26-89bc-414d-ab1b-9855832f9493",
+          "usage": {
+            "prompt_tokens": 1779,
+            "completion_tokens": 119,
+            "total_tokens": 1898,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1651
+          }
+        }
+      ]
+    },
+    "ST21": {
+      "content": {
+        "intro": {
+          "text": "大雪是二十四节气之一，交节时太阳到达黄经255°，公历多在12月6日至8日。此时气温显著下降，大部分地区最低温降至0℃或以下，黄河流域渐有积雪。古人以三候记其物候：一候鹖鴠不鸣，二候虎始交，三候荔挺出。生活实践上，小雪腌菜、大雪腌肉，腌雪菜、观赏封河、捕乌鱼等习俗在南北不同地方各有延续，咸肉腊味、雪菜面、雪菜豆腐与姜枣茶也常被提起。",
+          "cites": [
+            {
+              "ref": "ST21.term_rule",
+              "name": "大雪",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《千里冰封 万里雪飘——二十四节气之大雪》",
+              "related_url": "https://www.ihchina.cn/solar_details/6981.html",
+              "quote": "太阳黄经 255°；公历 12 月 6—8 日"
+            },
+            {
+              "ref": "ST21.climate",
+              "name": "大雪",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《千里冰封 万里雪飘——二十四节气之大雪》",
+              "url": "https://www.ihchina.cn/solar_details/6981.html",
+              "quote": "气温显著下降，大部分地区最低温降至 0℃ 或以下，黄河流域渐有积雪。"
+            },
+            {
+              "ref": "ST21.phenology",
+              "name": "大雪",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《千里冰封 万里雪飘——二十四节气之大雪》",
+              "related_url": "https://www.ihchina.cn/solar_details/6981.html",
+              "quote": "一候鹖鴠不鸣；二候虎始交；三候荔挺出"
+            },
+            {
+              "ref": "ST21.custom",
+              "name": "大雪",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《千里冰封 万里雪飘——二十四节气之大雪》",
+              "url": "https://www.ihchina.cn/solar_details/6981.html",
+              "quote": "腌肉（小雪腌菜、大雪腌肉）；腌雪菜；观赏封河；捕乌鱼"
+            },
+            {
+              "ref": "ST21.food",
+              "name": "大雪",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《千里冰封 万里雪飘——二十四节气之大雪》",
+              "url": "https://www.ihchina.cn/solar_details/6981.html",
+              "quote": "咸肉腊味；雪菜面、雪菜豆腐；姜枣茶"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "大雪到了。交节时太阳黄经255°，公历12月6日至8日之间。这一节气气温显著下降，大部分地区最低温降到0℃或以下，黄河流域渐渐有了积雪。古人说大雪三候：一候鹖鴠不鸣，二候虎始交，三候荔挺出。过日子也围着这个节气转：小雪腌菜、大雪腌肉，还有腌雪菜、观赏封河、捕乌鱼。吃食上，咸肉腊味、雪菜面、雪菜豆腐、姜枣茶都常被提起。南京及南方有腌肉，黄河以北看封河，台湾西部沿海捕乌鱼。",
+          "cites": [
+            {
+              "ref": "ST21.term_rule",
+              "name": "大雪",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《千里冰封 万里雪飘——二十四节气之大雪》",
+              "related_url": "https://www.ihchina.cn/solar_details/6981.html",
+              "quote": "太阳黄经 255°；公历 12 月 6—8 日"
+            },
+            {
+              "ref": "ST21.climate",
+              "name": "大雪",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《千里冰封 万里雪飘——二十四节气之大雪》",
+              "url": "https://www.ihchina.cn/solar_details/6981.html",
+              "quote": "气温显著下降，大部分地区最低温降至 0℃ 或以下，黄河流域渐有积雪。"
+            },
+            {
+              "ref": "ST21.phenology",
+              "name": "大雪",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《千里冰封 万里雪飘——二十四节气之大雪》",
+              "related_url": "https://www.ihchina.cn/solar_details/6981.html",
+              "quote": "一候鹖鴠不鸣；二候虎始交；三候荔挺出"
+            },
+            {
+              "ref": "ST21.custom",
+              "name": "大雪",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《千里冰封 万里雪飘——二十四节气之大雪》",
+              "url": "https://www.ihchina.cn/solar_details/6981.html",
+              "quote": "腌肉（小雪腌菜、大雪腌肉）；腌雪菜；观赏封河；捕乌鱼"
+            },
+            {
+              "ref": "ST21.food",
+              "name": "大雪",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《千里冰封 万里雪飘——二十四节气之大雪》",
+              "url": "https://www.ihchina.cn/solar_details/6981.html",
+              "quote": "咸肉腊味；雪菜面、雪菜豆腐；姜枣茶"
+            },
+            {
+              "ref": "ST21.region",
+              "name": "大雪",
+              "label": "地域",
+              "source": "中国非物质文化遗产网《千里冰封 万里雪飘——二十四节气之大雪》",
+              "url": "https://www.ihchina.cn/solar_details/6981.html",
+              "quote": "南京及南方（腌肉）；黄河以北（封河）；台湾西部沿海（乌鱼）"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "大雪在什么时间交节，气候上有什么特点？",
+            "answer": {
+              "text": "大雪交节时太阳到达黄经255°，公历日期在12月6日至8日之间。气候上，气温显著下降，大部分地区最低温降至0℃或以下，黄河流域渐有积雪。",
+              "cites": [
+                {
+                  "ref": "ST21.term_rule",
+                  "name": "大雪",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《千里冰封 万里雪飘——二十四节气之大雪》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6981.html",
+                  "quote": "太阳黄经 255°；公历 12 月 6—8 日"
+                },
+                {
+                  "ref": "ST21.climate",
+                  "name": "大雪",
+                  "label": "气候",
+                  "source": "中国非物质文化遗产网《千里冰封 万里雪飘——二十四节气之大雪》",
+                  "url": "https://www.ihchina.cn/solar_details/6981.html",
+                  "quote": "气温显著下降，大部分地区最低温降至 0℃ 或以下，黄河流域渐有积雪。"
+                }
+              ]
+            }
+          },
+          {
+            "question": "大雪的三候分别是什么？",
+            "answer": {
+              "text": "大雪三候为：一候鹖鴠不鸣；二候虎始交；三候荔挺出。这三候出自《月令七十二候集解》，是古人记录这一节气物候的方式。",
+              "cites": [
+                {
+                  "ref": "ST21.phenology",
+                  "name": "大雪",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《千里冰封 万里雪飘——二十四节气之大雪》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6981.html",
+                  "quote": "一候鹖鴠不鸣；二候虎始交；三候荔挺出"
+                }
+              ]
+            }
+          },
+          {
+            "question": "大雪时节有哪些习俗和食俗，地域上如何分布？",
+            "answer": {
+              "text": "大雪习俗有腌肉，即小雪腌菜、大雪腌肉，还有腌雪菜、观赏封河、捕乌鱼。食俗方面常提到咸肉腊味、雪菜面、雪菜豆腐和姜枣茶。地域上，南京及南方有腌肉，黄河以北有封河，台湾西部沿海有乌鱼。",
+              "cites": [
+                {
+                  "ref": "ST21.custom",
+                  "name": "大雪",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《千里冰封 万里雪飘——二十四节气之大雪》",
+                  "url": "https://www.ihchina.cn/solar_details/6981.html",
+                  "quote": "腌肉（小雪腌菜、大雪腌肉）；腌雪菜；观赏封河；捕乌鱼"
+                },
+                {
+                  "ref": "ST21.food",
+                  "name": "大雪",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《千里冰封 万里雪飘——二十四节气之大雪》",
+                  "url": "https://www.ihchina.cn/solar_details/6981.html",
+                  "quote": "咸肉腊味；雪菜面、雪菜豆腐；姜枣茶"
+                },
+                {
+                  "ref": "ST21.region",
+                  "name": "大雪",
+                  "label": "地域",
+                  "source": "中国非物质文化遗产网《千里冰封 万里雪飘——二十四节气之大雪》",
+                  "url": "https://www.ihchina.cn/solar_details/6981.html",
+                  "quote": "南京及南方（腌肉）；黄河以北（封河）；台湾西部沿海（乌鱼）"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:01:00+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 4,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [
+          "问答二称三候“出自《月令七十二候集解》”，但所引证据仅列三候文字，未含出处，属无据补充。",
+          "内容包仅含说明文与问答两种文体，问答三题已满足三个不同问题，但未使用诗词证据，不影响事实有据。",
+          "广播稿地域表述与证据一致，朗读性尚可。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "e5ee3a9c-c3b7-4a50-8839-9d8f067e7d96",
+          "usage": {
+            "prompt_tokens": 769,
+            "completion_tokens": 1063,
+            "total_tokens": 1832,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 641
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "df105056-affb-4c69-9dc6-d01357bd9e8b",
+          "usage": {
+            "prompt_tokens": 1938,
+            "completion_tokens": 106,
+            "total_tokens": 2044,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1810
+          }
+        }
+      ]
+    },
+    "ST22": {
+      "content": {
+        "intro": {
+          "text": "冬至是二十四节气之一，太阳黄经达到270°，公历日期在12月21日至23日之间。这一天北半球白昼最短、黑夜最长，此后白昼渐长，进入数九寒天。古人将冬至分为三候：一候蚯蚓结，二候麋角解，三候水泉动。冬至也是传统节日，有祭天祭祖、贺冬、九九消寒图、数九等习俗。食俗丰富，北方吃饺子，嘉兴吃赤豆糯米饭，姑苏饮冬酿酒，还有羊肉汤。杜甫《小至》写道：“天时人事日相催，冬至阳生春又来。”",
+          "cites": [
+            {
+              "ref": "ST22.term_rule",
+              "name": "冬至",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《冬至阳生春又来——二十四节气之冬至》",
+              "related_url": "https://www.ihchina.cn/solar_details/6982.html",
+              "quote": "太阳黄经 270°；公历 12 月 21—23 日"
+            },
+            {
+              "ref": "ST22.climate",
+              "name": "冬至",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《冬至阳生春又来——二十四节气之冬至》",
+              "url": "https://www.ihchina.cn/solar_details/6982.html",
+              "quote": "北半球白昼最短、黑夜最长，此后白昼渐长，进入数九寒天。"
+            },
+            {
+              "ref": "ST22.phenology",
+              "name": "冬至",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《冬至阳生春又来——二十四节气之冬至》",
+              "related_url": "https://www.ihchina.cn/solar_details/6982.html",
+              "quote": "一候蚯蚓结；二候麋角解；三候水泉动"
+            },
+            {
+              "ref": "ST22.custom",
+              "name": "冬至",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《冬至阳生春又来——二十四节气之冬至》",
+              "url": "https://www.ihchina.cn/solar_details/6982.html",
+              "quote": "祭天祭祖（三门祭冬）；贺冬；九九消寒图；数九"
+            },
+            {
+              "ref": "ST22.food",
+              "name": "冬至",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《冬至阳生春又来——二十四节气之冬至》",
+              "url": "https://www.ihchina.cn/solar_details/6982.html",
+              "quote": "北方饺子；赤豆糯米饭（嘉兴）；冬酿酒（姑苏）；羊肉汤"
+            },
+            {
+              "ref": "ST22.poem",
+              "name": "冬至",
+              "label": "诗词",
+              "source": "中国非物质文化遗产网《冬至阳生春又来——二十四节气之冬至》",
+              "url": "https://www.ihchina.cn/solar_details/6982.html",
+              "quote": "杜甫《小至》：天时人事日相催，冬至阳生春又来"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "冬至到了，太阳黄经270°，公历12月21到23日之间。这一天北半球白昼最短、黑夜最长，过了冬至，白昼渐长，进入数九寒天。冬至三候：一候蚯蚓结，二候麋角解，三候水泉动。冬至习俗有祭天祭祖、贺冬、画九九消寒图、数九。吃的方面，北方饺子，嘉兴赤豆糯米饭，姑苏冬酿酒，还有羊肉汤。杜甫说：“天时人事日相催，冬至阳生春又来。”",
+          "cites": [
+            {
+              "ref": "ST22.term_rule",
+              "name": "冬至",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《冬至阳生春又来——二十四节气之冬至》",
+              "related_url": "https://www.ihchina.cn/solar_details/6982.html",
+              "quote": "太阳黄经 270°；公历 12 月 21—23 日"
+            },
+            {
+              "ref": "ST22.climate",
+              "name": "冬至",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《冬至阳生春又来——二十四节气之冬至》",
+              "url": "https://www.ihchina.cn/solar_details/6982.html",
+              "quote": "北半球白昼最短、黑夜最长，此后白昼渐长，进入数九寒天。"
+            },
+            {
+              "ref": "ST22.phenology",
+              "name": "冬至",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《冬至阳生春又来——二十四节气之冬至》",
+              "related_url": "https://www.ihchina.cn/solar_details/6982.html",
+              "quote": "一候蚯蚓结；二候麋角解；三候水泉动"
+            },
+            {
+              "ref": "ST22.custom",
+              "name": "冬至",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《冬至阳生春又来——二十四节气之冬至》",
+              "url": "https://www.ihchina.cn/solar_details/6982.html",
+              "quote": "祭天祭祖（三门祭冬）；贺冬；九九消寒图；数九"
+            },
+            {
+              "ref": "ST22.food",
+              "name": "冬至",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《冬至阳生春又来——二十四节气之冬至》",
+              "url": "https://www.ihchina.cn/solar_details/6982.html",
+              "quote": "北方饺子；赤豆糯米饭（嘉兴）；冬酿酒（姑苏）；羊肉汤"
+            },
+            {
+              "ref": "ST22.poem",
+              "name": "冬至",
+              "label": "诗词",
+              "source": "中国非物质文化遗产网《冬至阳生春又来——二十四节气之冬至》",
+              "url": "https://www.ihchina.cn/solar_details/6982.html",
+              "quote": "杜甫《小至》：天时人事日相催，冬至阳生春又来"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "冬至的交节时间和气候特点是什么？",
+            "answer": {
+              "text": "冬至的交节规则是太阳黄经达到270°，公历日期在12月21日至23日之间。气候上，这一天北半球白昼最短、黑夜最长，此后白昼渐长，进入数九寒天。",
+              "cites": [
+                {
+                  "ref": "ST22.term_rule",
+                  "name": "冬至",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《冬至阳生春又来——二十四节气之冬至》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6982.html",
+                  "quote": "太阳黄经 270°；公历 12 月 21—23 日"
+                },
+                {
+                  "ref": "ST22.climate",
+                  "name": "冬至",
+                  "label": "气候",
+                  "source": "中国非物质文化遗产网《冬至阳生春又来——二十四节气之冬至》",
+                  "url": "https://www.ihchina.cn/solar_details/6982.html",
+                  "quote": "北半球白昼最短、黑夜最长，此后白昼渐长，进入数九寒天。"
+                }
+              ]
+            }
+          },
+          {
+            "question": "冬至的三候分别是什么？",
+            "answer": {
+              "text": "古人将冬至分为三候：一候蚯蚓结；二候麋角解；三候水泉动。这些物候现象记录了冬至时节的物候变化。",
+              "cites": [
+                {
+                  "ref": "ST22.phenology",
+                  "name": "冬至",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《冬至阳生春又来——二十四节气之冬至》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6982.html",
+                  "quote": "一候蚯蚓结；二候麋角解；三候水泉动"
+                }
+              ]
+            }
+          },
+          {
+            "question": "冬至有哪些传统习俗和食俗？",
+            "answer": {
+              "text": "冬至习俗包括祭天祭祖（三门祭冬）、贺冬、九九消寒图、数九。食俗方面，北方吃饺子，嘉兴吃赤豆糯米饭，姑苏饮冬酿酒，还有羊肉汤。这些习俗和食俗体现了冬至的文化内涵。",
+              "cites": [
+                {
+                  "ref": "ST22.custom",
+                  "name": "冬至",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《冬至阳生春又来——二十四节气之冬至》",
+                  "url": "https://www.ihchina.cn/solar_details/6982.html",
+                  "quote": "祭天祭祖（三门祭冬）；贺冬；九九消寒图；数九"
+                },
+                {
+                  "ref": "ST22.food",
+                  "name": "冬至",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《冬至阳生春又来——二十四节气之冬至》",
+                  "url": "https://www.ihchina.cn/solar_details/6982.html",
+                  "quote": "北方饺子；赤豆糯米饭（嘉兴）；冬酿酒（姑苏）；羊肉汤"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:01:07+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [
+          "稿件引文均与证据逐字一致，地名、数字、时间、诗句署名及覆盖范围均有据。",
+          "内容包含介绍、口播两种文体及三个不同问题，满足要求。",
+          "口播文本适合朗读，表达清晰。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "fa24a0a8-2a1f-41ca-b1c4-f6780c6f3f9a",
+          "usage": {
+            "prompt_tokens": 735,
+            "completion_tokens": 1162,
+            "total_tokens": 1897,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 607
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "939914cf-0361-408e-94f9-c59228a03550",
+          "usage": {
+            "prompt_tokens": 1856,
+            "completion_tokens": 73,
+            "total_tokens": 1929,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1728
+          }
+        }
+      ]
+    },
+    "ST23": {
+      "content": {
+        "intro": {
+          "text": "小寒是二十四节气之一，太阳黄经达到285°时交节，公历通常在1月5日至7日。此时进入一年中最寒冷的时段，北方“三九”严寒，南方湿冷，需防冻害。古人将小寒分为三候：一候雁北乡，二候鹊始巢，三候雉始雊。习俗上有探梅、冰嬉、写春联剪窗花备年；食俗方面，天津吃黄芽菜，南京吃菜饭，广州吃糯米饭。",
+          "cites": [
+            {
+              "ref": "ST23.term_rule",
+              "name": "小寒",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《雪里已知春信至——二十四节气之小寒》",
+              "related_url": "https://www.ihchina.cn/solar_details/6983.html",
+              "quote": "太阳黄经 285°；公历 1 月 5—7 日"
+            },
+            {
+              "ref": "ST23.climate",
+              "name": "小寒",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《雪里已知春信至——二十四节气之小寒》",
+              "url": "https://www.ihchina.cn/solar_details/6983.html",
+              "quote": "进入一年中最寒冷的时段，北方“三九”严寒，南方湿冷，需防冻害。"
+            },
+            {
+              "ref": "ST23.phenology",
+              "name": "小寒",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《雪里已知春信至——二十四节气之小寒》",
+              "related_url": "https://www.ihchina.cn/solar_details/6983.html",
+              "quote": "一候雁北乡；二候鹊始巢；三候雉始雊"
+            },
+            {
+              "ref": "ST23.custom",
+              "name": "小寒",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《雪里已知春信至——二十四节气之小寒》",
+              "url": "https://www.ihchina.cn/solar_details/6983.html",
+              "quote": "探梅；冰嬉；写春联剪窗花备年；吃黄芽菜（天津）；吃菜饭（南京）；吃糯米饭（广州）"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "小寒节气，太阳黄经285°，公历1月5日至7日交节。这是一年中最寒冷的时段，北方“三九”严寒，南方湿冷，需防冻害。小寒三候：一候雁北乡，二候鹊始巢，三候雉始雊。此时习俗有探梅、冰嬉、写春联剪窗花备年；食俗上，天津吃黄芽菜，南京吃菜饭，广州吃糯米饭，还有涮羊肉、糖炒栗子、烤白薯。传为元稹（署名有异）的诗写道：“小寒连大吕，欢鹊垒新巢。”",
+          "cites": [
+            {
+              "ref": "ST23.term_rule",
+              "name": "小寒",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《雪里已知春信至——二十四节气之小寒》",
+              "related_url": "https://www.ihchina.cn/solar_details/6983.html",
+              "quote": "太阳黄经 285°；公历 1 月 5—7 日"
+            },
+            {
+              "ref": "ST23.climate",
+              "name": "小寒",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《雪里已知春信至——二十四节气之小寒》",
+              "url": "https://www.ihchina.cn/solar_details/6983.html",
+              "quote": "进入一年中最寒冷的时段，北方“三九”严寒，南方湿冷，需防冻害。"
+            },
+            {
+              "ref": "ST23.phenology",
+              "name": "小寒",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《雪里已知春信至——二十四节气之小寒》",
+              "related_url": "https://www.ihchina.cn/solar_details/6983.html",
+              "quote": "一候雁北乡；二候鹊始巢；三候雉始雊"
+            },
+            {
+              "ref": "ST23.custom",
+              "name": "小寒",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《雪里已知春信至——二十四节气之小寒》",
+              "url": "https://www.ihchina.cn/solar_details/6983.html",
+              "quote": "探梅；冰嬉；写春联剪窗花备年；吃黄芽菜（天津）；吃菜饭（南京）；吃糯米饭（广州）"
+            },
+            {
+              "ref": "ST23.food",
+              "name": "小寒",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《雪里已知春信至——二十四节气之小寒》",
+              "url": "https://www.ihchina.cn/solar_details/6983.html",
+              "quote": "黄芽菜；南京菜饭；广州糯米饭；涮羊肉、糖炒栗子、烤白薯"
+            },
+            {
+              "ref": "ST23.poem",
+              "name": "小寒",
+              "label": "诗词",
+              "source": "诗词乐《咏廿四气诗》原文",
+              "url": "https://www.shicile.com/detail/8460184648575",
+              "quote": "小寒连大吕，欢鹊垒新巢。"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "小寒在什么时候交节？",
+            "answer": {
+              "text": "小寒在太阳黄经达到285°时交节，公历日期通常在1月5日至7日。",
+              "cites": [
+                {
+                  "ref": "ST23.term_rule",
+                  "name": "小寒",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《雪里已知春信至——二十四节气之小寒》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6983.html",
+                  "quote": "太阳黄经 285°；公历 1 月 5—7 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "小寒的三候分别是什么？",
+            "answer": {
+              "text": "小寒三候为：一候雁北乡；二候鹊始巢；三候雉始雊。",
+              "cites": [
+                {
+                  "ref": "ST23.phenology",
+                  "name": "小寒",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《雪里已知春信至——二十四节气之小寒》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6983.html",
+                  "quote": "一候雁北乡；二候鹊始巢；三候雉始雊"
+                }
+              ]
+            }
+          },
+          {
+            "question": "小寒时节有哪些饮食习俗？",
+            "answer": {
+              "text": "小寒食俗包括天津吃黄芽菜、南京吃菜饭、广州吃糯米饭，还有涮羊肉、糖炒栗子、烤白薯。",
+              "cites": [
+                {
+                  "ref": "ST23.custom",
+                  "name": "小寒",
+                  "label": "习俗",
+                  "source": "中国非物质文化遗产网《雪里已知春信至——二十四节气之小寒》",
+                  "url": "https://www.ihchina.cn/solar_details/6983.html",
+                  "quote": "吃黄芽菜（天津）；吃菜饭（南京）；吃糯米饭（广州）"
+                },
+                {
+                  "ref": "ST23.food",
+                  "name": "小寒",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《雪里已知春信至——二十四节气之小寒》",
+                  "url": "https://www.ihchina.cn/solar_details/6983.html",
+                  "quote": "黄芽菜；南京菜饭；广州糯米饭；涮羊肉、糖炒栗子、烤白薯"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:06:40+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [
+          "口播中涮羊肉、糖炒栗子、烤白薯有ST23.food支持，但未标注具体地域，未超出证据范围。",
+          "诗句署名已注明“传为元稹（署名有异）”，与ST23.poem及note一致。",
+          "内容包含intro、broadcast两种文体及三个不同问题，满足要求。",
+          "各引文均与evidence对应，地名、数字、时间、三候及食俗归属均有据。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "8dd82c80-8908-420d-90c5-2294972e2aef",
+          "usage": {
+            "prompt_tokens": 2836,
+            "completion_tokens": 968,
+            "total_tokens": 3804,
+            "prompt_tokens_details": {
+              "cached_tokens": 768
+            },
+            "prompt_cache_hit_tokens": 768,
+            "prompt_cache_miss_tokens": 2068
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "878f6312-17eb-495d-9d5c-84f8992f922b",
+          "usage": {
+            "prompt_tokens": 1793,
+            "completion_tokens": 123,
+            "total_tokens": 1916,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1665
+          }
+        }
+      ]
+    },
+    "ST24": {
+      "content": {
+        "intro": {
+          "text": "大寒是二十四节气中的最后一个节气，太阳到达黄经300°，公历1月20日至21日交节。此时寒潮频繁南下，大部分地区进入一年中最冷的时期，风大低温，积雪不化。古人将大寒分为三候：一候鸡乳，二候征鸟厉疾，三候水泽腹坚。大寒临近春节，民间有尾牙祭、腊八、除旧布新备年货等习俗，食俗则包括腊八粥、消寒糕、糯米饭、炸春卷、炖鸡汤等，各地不尽相同。",
+          "cites": [
+            {
+              "ref": "ST24.term_rule",
+              "name": "大寒",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《岁有大寒知——二十四节气之大寒》",
+              "related_url": "https://www.ihchina.cn/solar_details/6984.html",
+              "quote": "太阳黄经 300°；公历 1 月 20—21 日"
+            },
+            {
+              "ref": "ST24.climate",
+              "name": "大寒",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《岁有大寒知——二十四节气之大寒》",
+              "url": "https://www.ihchina.cn/solar_details/6984.html",
+              "quote": "寒潮频繁南下，是大部分地区一年中最冷的时期，风大低温，积雪不化。"
+            },
+            {
+              "ref": "ST24.phenology",
+              "name": "大寒",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《岁有大寒知——二十四节气之大寒》",
+              "related_url": "https://www.ihchina.cn/solar_details/6984.html",
+              "quote": "一候鸡乳；二候征鸟厉疾；三候水泽腹坚"
+            },
+            {
+              "ref": "ST24.custom",
+              "name": "大寒",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《岁有大寒知——二十四节气之大寒》",
+              "url": "https://www.ihchina.cn/solar_details/6984.html",
+              "quote": "尾牙祭（福建沿海、台湾）；腊八；除旧布新备年货；岭南捉田鼠"
+            },
+            {
+              "ref": "ST24.food",
+              "name": "大寒",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《岁有大寒知——二十四节气之大寒》",
+              "url": "https://www.ihchina.cn/solar_details/6984.html",
+              "quote": "腊八粥；消寒糕（北京年糕）；糯米饭（佛山）；炸春卷（安庆）；炖鸡汤（南京）"
+            }
+          ]
+        },
+        "broadcast": {
+          "text": "大寒节气，太阳黄经300°，公历1月20日至21日交节。寒潮频繁南下，大部分地区进入一年中最冷的时期，风大低温，积雪不化。古人观察物候，总结出大寒三候：一候鸡乳，二候征鸟厉疾，三候水泽腹坚。大寒时节，民间习俗丰富，有尾牙祭、腊八、除旧布新备年货等，岭南还有捉田鼠的旧俗。饮食上，各地食俗不同，腊八粥、北京消寒糕、佛山糯米饭、安庆炸春卷、南京炖鸡汤，都带着浓浓的年味。",
+          "cites": [
+            {
+              "ref": "ST24.term_rule",
+              "name": "大寒",
+              "label": "交节规则",
+              "source": "《中国天文年历》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《岁有大寒知——二十四节气之大寒》",
+              "related_url": "https://www.ihchina.cn/solar_details/6984.html",
+              "quote": "太阳黄经 300°；公历 1 月 20—21 日"
+            },
+            {
+              "ref": "ST24.climate",
+              "name": "大寒",
+              "label": "气候",
+              "source": "中国非物质文化遗产网《岁有大寒知——二十四节气之大寒》",
+              "url": "https://www.ihchina.cn/solar_details/6984.html",
+              "quote": "寒潮频繁南下，是大部分地区一年中最冷的时期，风大低温，积雪不化。"
+            },
+            {
+              "ref": "ST24.phenology",
+              "name": "大寒",
+              "label": "三候",
+              "source": "《月令七十二候集解》",
+              "url": null,
+              "related_source": "中国非物质文化遗产网《岁有大寒知——二十四节气之大寒》",
+              "related_url": "https://www.ihchina.cn/solar_details/6984.html",
+              "quote": "一候鸡乳；二候征鸟厉疾；三候水泽腹坚"
+            },
+            {
+              "ref": "ST24.custom",
+              "name": "大寒",
+              "label": "习俗",
+              "source": "中国非物质文化遗产网《岁有大寒知——二十四节气之大寒》",
+              "url": "https://www.ihchina.cn/solar_details/6984.html",
+              "quote": "尾牙祭（福建沿海、台湾）；腊八；除旧布新备年货；岭南捉田鼠"
+            },
+            {
+              "ref": "ST24.food",
+              "name": "大寒",
+              "label": "食俗",
+              "source": "中国非物质文化遗产网《岁有大寒知——二十四节气之大寒》",
+              "url": "https://www.ihchina.cn/solar_details/6984.html",
+              "quote": "腊八粥；消寒糕（北京年糕）；糯米饭（佛山）；炸春卷（安庆）；炖鸡汤（南京）"
+            }
+          ]
+        },
+        "qa": [
+          {
+            "question": "大寒节气在什么时间交节？",
+            "answer": {
+              "text": "大寒交节时，太阳到达黄经300°，公历日期在1月20日至21日之间。",
+              "cites": [
+                {
+                  "ref": "ST24.term_rule",
+                  "name": "大寒",
+                  "label": "交节规则",
+                  "source": "《中国天文年历》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《岁有大寒知——二十四节气之大寒》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6984.html",
+                  "quote": "太阳黄经 300°；公历 1 月 20—21 日"
+                }
+              ]
+            }
+          },
+          {
+            "question": "大寒的三候分别是什么？",
+            "answer": {
+              "text": "大寒三候为：一候鸡乳；二候征鸟厉疾；三候水泽腹坚。",
+              "cites": [
+                {
+                  "ref": "ST24.phenology",
+                  "name": "大寒",
+                  "label": "三候",
+                  "source": "《月令七十二候集解》",
+                  "url": null,
+                  "related_source": "中国非物质文化遗产网《岁有大寒知——二十四节气之大寒》",
+                  "related_url": "https://www.ihchina.cn/solar_details/6984.html",
+                  "quote": "一候鸡乳；二候征鸟厉疾；三候水泽腹坚"
+                }
+              ]
+            }
+          },
+          {
+            "question": "大寒时节各地有哪些食俗？",
+            "answer": {
+              "text": "大寒食俗因地域而异，包括腊八粥、北京的消寒糕（年糕）、佛山的糯米饭、安庆的炸春卷、南京的炖鸡汤等。",
+              "cites": [
+                {
+                  "ref": "ST24.food",
+                  "name": "大寒",
+                  "label": "食俗",
+                  "source": "中国非物质文化遗产网《岁有大寒知——二十四节气之大寒》",
+                  "url": "https://www.ihchina.cn/solar_details/6984.html",
+                  "quote": "腊八粥；消寒糕（北京年糕）；糯米饭（佛山）；炸春卷（安庆）；炖鸡汤（南京）"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "created": "2026-11-24T12:01:13+00:00",
+      "evaluation": {
+        "passed": true,
+        "scores": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "clarity": 5
+        },
+        "issues": [
+          "稿件引文均与证据逐字一致，地名、数字、时间及三候表述有据。",
+          "内容包含介绍、口播两种文体，问答含三个不同问题，口播语句适合朗读。",
+          "证据中诗词与地域条目未被稿件使用，不影响作答完整性。"
+        ],
+        "citation_check": true,
+        "attempt": 1
+      },
+      "calls": [
+        {
+          "stage": "generate",
+          "model": "deepseek-flash",
+          "id": "152a2b0f-cb7b-4e11-8967-a11e8ce1d597",
+          "usage": {
+            "prompt_tokens": 786,
+            "completion_tokens": 1011,
+            "total_tokens": 1797,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 658
+          }
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "id": "59b8b43d-c3b8-44b8-a1e3-7a6e93db053b",
+          "usage": {
+            "prompt_tokens": 1761,
+            "completion_tokens": 85,
+            "total_tokens": 1846,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "prompt_cache_hit_tokens": 128,
+            "prompt_cache_miss_tokens": 1633
+          }
+        }
+      ]
+    }
+  }
+}

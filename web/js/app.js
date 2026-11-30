@@ -5,7 +5,7 @@
    ============================================ */
 
 let store = {
-  terms: null, kg: null, termTimes: null,
+  terms: null, kg: null, termTimes: null, glossary: { customs: {}, foods: {} },
   problems: [], counts: { terms: 0, relations: 0, nodes: 0 }
 };
 
@@ -45,6 +45,14 @@ const MAP_CITIES = [
   ['上海', '上海', 121.47, 31.23], ['哈尔滨', '黑龙江哈尔滨', 126.53, 45.80],
   ['武汉', '湖北武汉', 114.30, 30.60], ['广州', '广东广州', 113.26, 23.13],
   ['漠河', '黑龙江漠河', 122.50, 53.40], ['台湾', '台湾', 120.90, 23.60]
+];
+
+/* 台湾暂无市级边界数据，用主要城市散点补足 */
+const TAIWAN_CITIES = [
+  ['台北', 121.56, 25.03], ['新北', 121.46, 25.01], ['台中', 120.68, 24.14],
+  ['台南', 120.21, 22.99], ['高雄', 120.31, 22.62], ['花莲', 121.60, 23.98],
+  ['台东', 121.15, 22.76], ['宜兰', 121.75, 24.75], ['南投', 120.68, 23.91],
+  ['屏东', 120.49, 22.67]
 ];
 
 /* 地区泛称（川西、皖南…）优先度低于具体城市，避免与气候描述错位 */
@@ -90,6 +98,24 @@ const MAP_SCENE_STYLE = {
   freeze:   { label: '零度分界', color: '#7d97ad', symbol: 'circle',   size: 10 },
   mild:     { label: '暖冬花开', color: '#e0b84f', symbol: 'circle',   size: 10 },
   coldwave: { label: '寒潮南下', color: '#5b6b7f', symbol: 'arrow',    size: 14 }
+};
+
+/* 每个物候意象对应独立图片，避免不同地点共用同一张图 */
+const SCENE_IMAGES = {
+  '江南春雨': 'spring-hangzhou-rain', '回南天': 'spring-guangzhou-huinan',
+  '婺源花海': 'spring-wuyuan-bloom', '林芝桃花': 'spring-nyingchi-peach',
+  '华北春旱': 'spring-beijing-drought', '东北迟春': 'spring-harbin-thaw',
+  '江淮梅雨': 'summer-nanjing-plum-rain', '火洲吐鲁番': 'summer-turpan-heat',
+  '高原清凉': 'summer-lhasa-cool', '台风登陆': 'summer-fuzhou-typhoon',
+  '华北雨季': 'summer-beijing-rain', '呼伦贝尔草原': 'summer-hulunbuir-grass',
+  '喀纳斯秋色': 'autumn-kanas-gold', '九寨沟彩林': 'autumn-jiuzhaigou',
+  '华西秋雨': 'autumn-chengdu-rain', '秋高气爽': 'autumn-beijing-clear',
+  '初霜': 'autumn-urumqi-frost', '寒露风': 'autumn-changsha-wind',
+  '秋老虎': 'autumn-guangzhou-tiger',
+  '漠河极寒': 'winter-mohe-extreme', '哈尔滨冰雪': 'winter-harbin-ice',
+  '坝上雪原': 'winter-bashang-snow', '零度分界': 'winter-bengbu-freeze',
+  '西湖探梅': 'winter-hangzhou-plum', '昆明暖冬': 'winter-kunming-warm',
+  '海南避寒': 'winter-sanya-coast', '寒潮南下': 'winter-wuhan-coldwave'
 };
 
 const MAP_SEASONS = {
@@ -176,8 +202,8 @@ const MAP_SEASONS = {
       { label: '温暖 · 常绿花开', color: '#c3c9ad', height: 3.6, provinces: ['广东', '广西', '海南', '福建', '台湾', '香港', '澳门', '云南'] }
     ],
     lines: [
-      { label: '秦岭—淮河零度线', color: '#a9432f', coords: [[94.5, 29.6], [101.0, 28.0], [104.5, 30.5], [108.9, 33.6], [113.6, 33.0], [117.2, 32.7], [120.0, 33.3]] },
-      { label: '寒潮南下路径', color: '#5b6b7f', coords: [[110.0, 49.0], [111.7, 42.0], [114.5, 38.0], [116.4, 35.0], [113.3, 30.6], [113.3, 23.1]] }
+      { label: '秦岭—淮河零度线', color: '#a9432f', desc: '一月 0℃ 等温线，大致沿秦岭—淮河一线，是中国南北气候的分界。', coords: [[94.5, 29.6], [101.0, 28.0], [104.5, 30.5], [108.9, 33.6], [113.6, 33.0], [117.2, 32.7], [120.0, 33.3]] },
+      { label: '寒潮南下路径', color: '#5b6b7f', dash: true, desc: '冷空气自北向南推进的典型通道，寒潮过境常带来大风与明显降温。', coords: [[110.0, 49.0], [111.7, 42.0], [114.5, 38.0], [116.4, 35.0], [113.3, 30.6], [113.3, 23.1]] }
     ],
     marks: [
       { name: '漠河极寒', place: '黑龙江漠河', lng: 122.50, lat: 53.40, scene: 'snow', desc: '严冬降临北方，河流封冻，林间深雪覆盖大地，呈现漫长冬季的静谧。' },
@@ -192,12 +218,70 @@ const MAP_SEASONS = {
   }
 };
 
+const MAP_ALL_PROVINCES = [...new Set(
+  SEASONS.flatMap(s => MAP_SEASONS[s.key].bands.flatMap(b => b.provinces))
+)].sort((a, b) => b.length - a.length);
+
 /* ---------- 基础工具 ---------- */
 
 function esc(s) {
   return String(s ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+/** “名称：释义”拆成可悬停的标签与注释 */
+function splitGloss(text) {
+  const value = String(text ?? '');
+  const i = value.search(/[：:]/);
+  if (i <= 0) return { label: value, note: '' };
+  return { label: value.slice(0, i), note: value.slice(i + 1).trim() };
+}
+
+const CUSTOM_KEYS = ['鞭春牛', '打春牛', '贴春联', '守岁', '祭灶', '扫尘', '咬春', '迎春', '说春',
+  '戴春鸡', '佩燕子', '踏青', '插柳', '放风筝', '荡秋千', '斗草', '赛龙舟', '挂艾草', '佩香囊',
+  '饮雄黄酒', '贴秋膘', '啃秋', '晒秋', '登高', '赏菊', '饮菊花酒', '祭月', '拜月', '吃月饼',
+  '观潮', '腌腊肉', '打糍粑', '吃腊八粥', '舞龙舞狮', '逛庙会', '赏灯', '猜灯谜', '吃元宵',
+  '祭祖', '春耕', '祈丰收', '尝新', '晒书', '制酱', '酿米酒', '祭海', '祭蚕神', '开秧门',
+  '祭田', '送灶', '接财神'];
+
+/** 习俗长句取一个可读的短标签，悬停再给完整说明 */
+function customLabel(text) {
+  const value = String(text || '').trim();
+  const key = CUSTOM_KEYS.find(k => value.includes(k));
+  if (key) return key;
+  const { label } = splitGloss(value);
+  const short = label.split(/[，。、；]/)[0].trim();
+  return short.length > 10 ? short.slice(0, 10) + '…' : short;
+}
+
+function foodLabel(text) {
+  const value = String(text || '').trim();
+  const { label } = splitGloss(value);
+  const short = label.split(/[、，。；]/)[0].trim();
+  return short.length > 12 ? short.slice(0, 12) + '…' : short;
+}
+
+/** 从本地词表查完整释义，依次尝试全称、短标签、去括注名称 */
+function glossaryNote(className, full, short) {
+  const dict = className === 'food-label'
+    ? (store.glossary && store.glossary.foods)
+    : (store.glossary && store.glossary.customs);
+  if (!dict) return '';
+  const strip = s => String(s || '').replace(/…$/, '').replace(/[（(][^）)]*[）)]/g, '').trim();
+  const keys = [full, short, strip(full), strip(short)];
+  for (const key of keys) if (key && dict[key]) return dict[key];
+  return '';
+}
+
+function noteHtml(text, className, label) {
+  const full = String(text || '').trim();
+  if (!full) return '';
+  const short = label || customLabel(full);
+  const note = glossaryNote(className, full, short) ||
+    (full !== short ? (full.startsWith(short) ? full.slice(short.length).replace(/^[：:、，,\s]+/, '') : full) : '');
+  if (!note) return `<span class="${className}">${esc(short)}</span>`;
+  return `<span class="${className} has-gloss" tabindex="0" data-note="${esc(note)}">${esc(short)}</span>`;
 }
 
 function pad2(n) {
@@ -440,18 +524,32 @@ function sectionData() {
     t.relations.food.length || t.relations.poem.length
   ).length;
 
+  const stats = [
+    { value: `${cnNum(terms.length)}`, label: '节气记录' },
+    { value: kg ? cnNum(kg.stats.nodes) : '—', label: '知识节点' },
+    { value: kg ? cnNum(kg.stats.relations) : '—', label: '关系条目' },
+    { value: `${cnNum(covered)}<em>／${cnNum(terms.length)}</em>`, label: '关系覆盖' }
+  ];
+
+  const cards = `
+    ${stats.map(s => `
+      <div class="data-stat"><strong>${s.value}</strong><span>${s.label}</span></div>`).join('')}
+    <div class="data-source-card">
+      <span class="dsc-k">资料来源</span>
+      <p class="dsc-text">基础资料包含交节规则、气候、三候、习俗、食俗、诗词、地域与出处；知识关系统一记录来源字段与资料页，可逐条回溯。资料未覆盖的内容在页面中如实标注，不做补写。今日节气的交节时刻据<a href="https://www.hko.gov.hk/en/gts/astronomy/Solar_Term.htm" target="_blank" rel="noopener">香港天文台逐年节气表</a>。</p>
+    </div>`;
+
   return `
     <section class="panel panel-data" data-season="" data-title="数据">
       <div class="data-inner">
         <p class="eyebrow anim-item" style="--i:0">DATA &amp; SOURCES</p>
         <h2 class="data-title anim-item" style="--i:1">数据与来源</h2>
-        <div class="data-stats anim-item" style="--i:2">
-          <div class="data-stat"><strong>${cnNum(terms.length)}</strong><span>节气记录</span></div>
-          <div class="data-stat"><strong>${kg ? cnNum(kg.stats.nodes) : '—'}</strong><span>知识节点</span></div>
-          <div class="data-stat"><strong>${kg ? cnNum(kg.stats.relations) : '—'}</strong><span>关系条目</span></div>
-          <div class="data-stat"><strong>${cnNum(covered)}<em>／${cnNum(terms.length)}</em></strong><span>关系覆盖</span></div>
+      </div>
+      <div class="data-marquee anim-item" style="--i:2">
+        <div class="data-track">
+          <div class="data-group">${cards}</div>
+          <div class="data-group" aria-hidden="true">${cards}</div>
         </div>
-        <p class="data-note anim-item" style="--i:3">基础资料包含交节规则、气候、三候、习俗、食俗、诗词、地域与出处；知识关系统一记录来源字段与资料页，可逐条回溯。资料未覆盖的内容在页面中如实标注，不做补写。今日节气的交节时刻据<a href="https://www.hko.gov.hk/en/gts/astronomy/Solar_Term.htm" target="_blank" rel="noopener">香港天文台逐年节气表</a>。</p>
       </div>
     </section>`;
 }
@@ -491,6 +589,47 @@ function shortProvince(name) {
   return String(name).replace(/(壮族自治区|回族自治区|维吾尔自治区|自治区|特别行政区|省|市)$/, '');
 }
 
+/** 从“浙江杭州”“内蒙古呼伦贝尔”这类地点名里认出省级行政区 */
+function provinceOfPlace(place) {
+  const text = String(place || '');
+  return MAP_ALL_PROVINCES.find(name => text.startsWith(name)) || '';
+}
+
+/** 每季地形高度：把原色带高度收敛到可视范围，点位随之贴地 */
+function seasonProvinceHeights(key) {
+  const heights = new Map();
+  MAP_SEASONS[key].bands.forEach(band => {
+    band.provinces.forEach(province => heights.set(province, +(band.height * .55).toFixed(2)));
+  });
+  return heights;
+}
+
+function surfaceHeight(key, place) {
+  const heights = seasonProvinceHeights(key);
+  return (heights.get(provinceOfPlace(place)) ?? 2.2) + .04;
+}
+
+/** 地级市名称去掉行政后缀，地图上更好排布 */
+function shortCity(name) {
+  return String(name || '')
+    .replace(/(自治州|地区|盟|特别行政区|市)$/, '')
+    .replace(/(蒙古|哈萨克|柯尔克孜|藏|彝|苗|侗|布依|傣|白|哈尼|壮|回|朝鲜|土家|傈僳|景颇|羌|纳西|拉祜|佤|瑶|畲)$/, '');
+}
+
+/** 城市旅游建议：优先城市词条，退到省内推荐 */
+function cityTipFor(adcode, cityName) {
+  const city = cityTips.cities[cityName];
+  if (city) return { text: city, more: '' };
+  const province = cityTips.provinces[adcode];
+  if (province) {
+    return {
+      text: province.note || '这一带山水与古城相间，适合按节气慢行。',
+      more: (province.cities || []).join(' · ')
+    };
+  }
+  return { text: '这一带四时分明，适合循着节气看山水与街巷。', more: '' };
+}
+
 function mapLegendHtml(key) {
   const s = MAP_SEASONS[key];
   return `<span class="map-legend-label">季候分布示意</span>${s.bands.map(b =>
@@ -514,8 +653,9 @@ function mapScenePicker(key, selected) {
 
 function mapSceneDetail(key, index) {
   const scene = MAP_SEASONS[key].marks[index];
+  const image = SCENE_IMAGES[scene.name] || scene.scene;
   return `<figure class="map-scene-figure">
-      <img class="map-scene-image" src="img/scenes/${scene.scene}.jpg" alt="${esc(MAP_SCENE_STYLE[scene.scene].label)}水彩意象"
+      <img class="map-scene-image" src="img/scenes/${image}.jpg" alt="${esc(MAP_SCENE_STYLE[scene.scene].label)}水彩意象"
         width="640" height="400" loading="lazy">
       <figcaption>季节意象</figcaption>
     </figure>
@@ -554,11 +694,19 @@ function sectionMap() {
             </div>
             <button class="map-reset" type="button" data-map-reset disabled aria-label="复位地图视角">复位视角 ↗</button>
           </div>
-          <div class="map-canvas" id="map-canvas" aria-label="可拖动旋转的中国立体物候地图">
-            <p class="map-loading">正在展开山河……</p>
+          <div class="map-canvas-wrap">
+            <div class="map-drill-bar" id="map-drill-bar" hidden>
+              <button class="map-back" type="button" data-map-back>← 返回全国</button>
+              <p class="map-drill-title"><strong id="map-drill-title"></strong><span>点击城市看旅游建议</span></p>
+            </div>
+            <div class="map-canvas" id="map-canvas" aria-label="可拖动旋转的中国立体物候地图">
+              <p class="map-loading">正在展开山河……</p>
+            </div>
+            <canvas class="map-weather" aria-hidden="true"></canvas>
+            <aside class="map-city-tip" id="map-city-tip" hidden aria-live="polite"></aside>
           </div>
           <div class="map-legend" id="map-legend">${mapLegendHtml(key)}</div>
-          <p class="map-hint">拖动旋转 · 滚轮缩放 · 点选地点看物候</p>
+          <p class="map-hint">悬停地名 · 拖动旋转 · 滚轮缩放 · 点选地点看物候</p>
         </div>
         <aside class="map-aside" id="map-season-content" role="tabpanel" aria-labelledby="map-tab-${key}">
           <img class="atlas-season-image" src="img/season-${key}.jpg" alt="" aria-hidden="true" loading="lazy">
@@ -573,9 +721,12 @@ function sectionMap() {
 
 let mapChart = null;
 let mapResizeObserver = null;
+let mapWeatherCleanup = null;
 let chinaGeoPromise = null;
 
 function disposeMapPanel() {
+  mapWeatherCleanup?.();
+  mapWeatherCleanup = null;
   mapResizeObserver?.disconnect();
   mapResizeObserver = null;
   mapChart?.dispose();
@@ -593,6 +744,189 @@ function loadChinaGeo() {
     });
   }
   return chinaGeoPromise;
+}
+
+const provinceGeoCache = new Map();
+function loadProvinceGeo(adcode) {
+  if (!provinceGeoCache.has(adcode)) {
+    provinceGeoCache.set(adcode, fetch(`data/provinces/${adcode}.json`).then(res => {
+      if (!res.ok) throw new Error(`provinces/${adcode}.json ` + res.status);
+      return res.json();
+    }).catch(error => {
+      provinceGeoCache.delete(adcode);
+      throw error;
+    }));
+  }
+  return provinceGeoCache.get(adcode);
+}
+
+let cityTipsPromise = null;
+let cityTips = { cities: {}, provinces: {} };
+function loadCityTips() {
+  if (!cityTipsPromise) {
+    cityTipsPromise = fetch('data/city-tips.json').then(res => {
+      if (!res.ok) throw new Error('city-tips.json ' + res.status);
+      return res.json();
+    }).then(data => {
+      cityTips = { cities: data.cities || {}, provinces: data.provinces || {} };
+      return cityTips;
+    }).catch(error => {
+      cityTipsPromise = null;
+      throw error;
+    });
+  }
+  return cityTipsPromise;
+}
+
+/** 地图上的季节天气：春雨、夏雨疾风、秋叶风起、冬雪 */
+function startMapWeather(panel, getSeason) {
+  const canvas = panel.querySelector('.map-weather');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const noop = { setSeason() {}, destroy() {} };
+  if (!canvas || reduced) return noop;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return noop;
+
+  const MODES = {
+    spring: { rain: 24, petal: 18, leaf: 0, snow: 0, wind: 4 },
+    summer: { rain: 54, petal: 0, leaf: 0, snow: 0, wind: 10 },
+    autumn: { rain: 0, petal: 0, leaf: 26, snow: 0, wind: 12 },
+    winter: { rain: 0, petal: 0, leaf: 0, snow: 58, wind: 6 }
+  };
+  const rand = (a, b) => a + Math.random() * (b - a);
+  let width = 0;
+  let height = 0;
+  let raf = 0;
+  let last = 0;
+  let particles = [];
+  let season = getSeason();
+
+  function make(type, initial) {
+    const p = {
+      type,
+      x: rand(-40, width + 40),
+      y: initial ? rand(-height * .3, -8) : rand(0, height),
+      phase: rand(0, Math.PI * 2)
+    };
+    if (type === 'rain') {
+      p.vx = rand(-1.1, -.4);
+      p.vy = rand(5.5, 9);
+      p.len = rand(7, 15);
+      p.alpha = rand(.14, .3);
+    } else if (type === 'wind') {
+      p.x = rand(-width, width);
+      p.y = rand(height * .15, height * .95);
+      p.vx = rand(1.1, 2.6);
+      p.vy = rand(-.12, .12);
+      p.len = rand(24, 70);
+      p.alpha = rand(.04, .12);
+    } else {
+      p.vx = type === 'leaf' ? rand(-1.5, -.7) : rand(-.55, -.12);
+      p.vy = type === 'snow' ? rand(.45, 1.15) : rand(.45, 1.0);
+      p.size = type === 'leaf' ? rand(3, 6) : type === 'petal' ? rand(2, 3.6) : rand(1.2, 2.8);
+      p.rot = rand(0, Math.PI * 2);
+      p.vr = rand(-.03, .03);
+      p.alpha = type === 'snow' ? rand(.35, .7) : rand(.3, .58);
+    }
+    return p;
+  }
+
+  function seed() {
+    const mode = MODES[season] || MODES.spring;
+    particles = [];
+    Object.keys(mode).forEach(type => {
+      for (let i = 0; i < mode[type]; i += 1) particles.push(make(type, false));
+    });
+  }
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    width = rect.width;
+    height = rect.height;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed();
+  }
+
+  const COLORS = {
+    rain: 'rgba(73, 118, 136,',
+    petal: 'rgba(206, 143, 155,',
+    leaf: 'rgba(176, 118, 58,',
+    snow: 'rgba(255, 255, 255,',
+    wind: 'rgba(92, 118, 112,'
+  };
+
+  function paint(dt) {
+    ctx.clearRect(0, 0, width, height);
+    for (const p of particles) {
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.phase += .02 * dt;
+      if (p.type === 'rain') {
+        ctx.strokeStyle = COLORS.rain + p.alpha + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x - p.vx * 2.2, p.y - p.len);
+        ctx.stroke();
+        if (p.y > height + 20) Object.assign(p, make('rain', true));
+      } else if (p.type === 'wind') {
+        ctx.strokeStyle = COLORS.wind + p.alpha + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.quadraticCurveTo(p.x + p.len * .5, p.y - 3, p.x + p.len, p.y);
+        ctx.stroke();
+        if (p.x > width + p.len) Object.assign(p, make('wind', false));
+      } else if (p.type === 'snow') {
+        ctx.fillStyle = COLORS.snow + p.alpha + ')';
+        ctx.beginPath();
+        ctx.arc(p.x + Math.sin(p.phase) * 6, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        if (p.y > height + 8) Object.assign(p, make('snow', true));
+      } else {
+        ctx.save();
+        ctx.translate(p.x + Math.sin(p.phase) * 8, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = COLORS[p.type] + p.alpha + ')';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.size, p.size * .45, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        p.rot += p.vr * dt;
+        if (p.y > height + 10 || p.x < -20) Object.assign(p, make(p.type, true));
+      }
+    }
+  }
+
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    if (document.hidden) { last = now; return; }
+    const dt = Math.min(2.4, (now - last) / 16.67) || 1;
+    last = now;
+    if (width && height) paint(dt);
+  }
+
+  const ro = new ResizeObserver(resize);
+  ro.observe(canvas);
+  resize();
+  raf = requestAnimationFrame(frame);
+
+  return {
+    setSeason(key) {
+      if (key === season) return;
+      season = key;
+      seed();
+    },
+    destroy() {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      ctx.clearRect(0, 0, width, height);
+    }
+  };
 }
 
 function hasWebGL() {
@@ -619,6 +953,18 @@ async function setupMapPanel(container) {
   let chart = null;
   let points = buildMapPoints(seasonKey);
   let geo;
+  let provinceAdcode = new Map();
+  let provinceOpen = null;
+  let provinceLoading = false;
+  const drillBar = panel.querySelector('#map-drill-bar');
+  const drillTitle = panel.querySelector('#map-drill-title');
+  const cityTip = panel.querySelector('#map-city-tip');
+  const hint = panel.querySelector('.map-hint');
+  const HINT_NATIONAL = '悬停地名 · 拖动旋转 · 滚轮缩放 · 点选省份进入市级地图';
+  const HINT_PROVINCE = '悬停城市 · 拖动缩放 · 点击城市看旅游建议 · 返回全国可换省份';
+  if (hint) hint.textContent = HINT_NATIONAL;
+  const weather = startMapWeather(panel, () => seasonKey);
+  mapWeatherCleanup = () => weather.destroy();
   function homeView() {
     return { alpha: 53, beta: 0, distance: el.clientWidth < 520 ? 130 : 90, center: [0, 0, 0] };
   }
@@ -626,7 +972,7 @@ async function setupMapPanel(container) {
   // ECharts GL clips picking to the point-center bounding box. Invisible bounds
   // keep the full circles/diamonds clickable, including each layer's outermost point.
   function mapLayerBounds() {
-    return [[70, 15, 0], [140, 60, 3]].map(value => ({
+    return [[70, 15, 0], [140, 60, 3.4]].map(value => ({
       value, symbolSize: 0, itemStyle: { opacity: 0 }, label: { show: false }
     }));
   }
@@ -634,12 +980,60 @@ async function setupMapPanel(container) {
   function sceneData() {
     return MAP_SEASONS[seasonKey].marks.map((mark, index) => ({
       name: mark.name,
-      value: [mark.lng, mark.lat, 2.8],
+      value: [mark.lng, mark.lat, surfaceHeight(seasonKey, mark.place)],
       symbolSize: index === selectedScene ? 16 : 10,
       itemStyle: { color: index === selectedScene ? '#a85138' : '#446f65', opacity: 1, borderColor: '#fffdf6', borderWidth: 2 },
       label: { show: index === selectedScene, formatter: mark.name, distance: 9,
-        textStyle: { color: '#273f39', fontSize: 13, fontFamily: 'Microsoft YaHei', backgroundColor: 'rgba(252,249,241,.92)', padding: [4, 7] } }
+        textStyle: { color: '#273f39', fontSize: 13, fontFamily: 'Microsoft YaHei', backgroundColor: 'rgba(252,249,241,.92)', padding: [4, 7] } },
+      emphasis: { label: { show: true } }
     })).concat(mapLayerBounds());
+  }
+
+  /** 把折线切成虚线小段，用于寒潮路径等需要与实线区分的界线 */
+  function splitDashes(coords, dash = .9, gap = .65) {
+    const pieces = [];
+    let current = [coords[0]];
+    let drawing = true;
+    let acc = 0;
+    const span = () => (drawing ? dash : gap);
+    for (let i = 1; i < coords.length; i++) {
+      const [x0, y0] = coords[i - 1];
+      const [x1, y1] = coords[i];
+      const len = Math.hypot(x1 - x0, y1 - y0);
+      if (!len) continue;
+      let t = 0;
+      while (t < len - 1e-9) {
+        const step = Math.min(len - t, span() - acc);
+        const point = [x0 + (x1 - x0) * (t + step) / len, y0 + (y1 - y0) * (t + step) / len];
+        if (drawing) current.push(point);
+        acc += step;
+        if (acc >= span() - 1e-9) {
+          if (drawing) { pieces.push(current); current = [point]; }
+          drawing = !drawing;
+          acc = 0;
+        }
+        t += step;
+      }
+    }
+    if (drawing && current.length > 1) pieces.push(current);
+    return pieces;
+  }
+
+  /** 沿折线等距取点，作为线条的悬停热区 */
+  function sampleLine(coords, step = 1.1) {
+    const result = [];
+    for (let i = 1; i < coords.length; i++) {
+      const [x0, y0] = coords[i - 1];
+      const [x1, y1] = coords[i];
+      const len = Math.hypot(x1 - x0, y1 - y0);
+      const count = Math.max(1, Math.round(len / step));
+      for (let k = 0; k < count; k++) {
+        result.push([x0 + (x1 - x0) * k / count, y0 + (y1 - y0) * k / count]);
+      }
+    }
+    const last = coords[coords.length - 1];
+    if (last) result.push(last);
+    return result;
   }
 
   function selectScene(index) {
@@ -655,10 +1049,12 @@ async function setupMapPanel(container) {
   }
 
   function paintSeason(key) {
+    if (provinceOpen) closeProvince();
     seasonKey = key;
     selectedScene = 0;
     points = buildMapPoints(key);
     panel.dataset.mapSeason = key;
+    weather.setSeason(key);
     tabs.forEach(tab => {
       const selected = tab.dataset.seasonKey === key;
       tab.classList.toggle('active', selected);
@@ -695,23 +1091,241 @@ async function setupMapPanel(container) {
     const button = event.target.closest('[data-scene-index]');
     if (button) selectScene(+button.dataset.sceneIndex);
   });
+  drillBar?.querySelector('[data-map-back]')?.addEventListener('click', closeProvince);
   reset.addEventListener('click', () => {
     if (chart) chart.setOption({ geo3D: { viewControl: homeView() } });
   });
 
+  // geo3D 的省份合并成一个网格，不会产生 chart 级 click；直接从 GL 拾取结果反查区域名
+  function geoBuilder() {
+    try {
+      const model = chart.getModel().getComponent('geo3D');
+      const view = model && chart.getViewOfComponentModel(model);
+      return view && view._geo3DBuilder;
+    } catch {
+      return null;
+    }
+  }
+
+  function regionNameOfHit(target, hit, builder) {
+    if (!target || !builder || !builder._data || !builder.rootNode) return '';
+    let node = target;
+    while (node && node !== builder.rootNode) node = node._parent;
+    if (node !== builder.rootNode) return '';
+    const indices = target.geometry && target.geometry.indices;
+    const tri = hit.triangleIndex;
+    if (indices == null || tri == null) return '';
+    const dataIndex = builder._dataIndexOfVertex && builder._dataIndexOfVertex[indices[tri * 3]];
+    return dataIndex == null ? '' : (builder._data._nameList?.[dataIndex] || '');
+  }
+
+  function pickRegionName(event) {
+    const zr = chart && chart.getZr();
+    const layers = zr && zr.__egl && zr.__egl._layers;
+    if (!layers) return '';
+    const rect = el.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    const builder = geoBuilder();
+    const hits = [];
+    Object.keys(layers).forEach(key => {
+      const layer = layers[key];
+      if (!layer || typeof layer.pickObject !== 'function') return;
+      try {
+        const hit = layer.pickObject(x, y);
+        if (hit) hits.push(hit);
+      } catch { /* 忽略内部拾取异常 */ }
+    });
+    hits.sort((a, b) => (a.distance || 0) - (b.distance || 0));
+    for (const hit of hits) {
+      const name = regionNameOfHit(hit.target, hit, builder);
+      if (name && provinceAdcode.has(shortProvince(name))) return name;
+    }
+    return '';
+  }
+
+  let downPoint = null;
+  el.addEventListener('pointerdown', event => {
+    downPoint = { x: event.clientX, y: event.clientY };
+  });
+  el.addEventListener('click', event => {
+    if (provinceOpen || !chart) return;
+    if (downPoint && Math.hypot(event.clientX - downPoint.x, event.clientY - downPoint.y) > 8) return;
+    const name = pickRegionName(event);
+    if (name) openProvince(name);
+  });
+
+  function showCityTip(cityName) {
+    if (!cityTip) return;
+    const adcode = provinceOpen ? provinceOpen.adcode : '';
+    const tip = cityTipFor(adcode, cityName);
+    const more = tip.more ? `<p class="mct-more">省内推荐：${esc(tip.more)}</p>` : '';
+    cityTip.innerHTML = `<p class="mct-name">${esc(String(cityName).replace(/市$/, ''))}</p>
+      <p class="mct-text">${esc(tip.text)}</p>${more}`;
+    cityTip.hidden = false;
+  }
+
+  function provinceOption(adcode, shortName, provinceGeo) {
+    const season = MAP_SEASONS[seasonKey];
+    const colors = new Map();
+    season.bands.forEach(band => band.provinces.forEach(province => colors.set(province, band.color)));
+    const areaColor = colors.get(shortName) || '#dfe1cc';
+    const tooltip = {
+      appendToBody: true,
+      backgroundColor: 'rgba(252,249,241,.98)',
+      borderColor: '#d5d6c7',
+      textStyle: { color: '#263c35', fontSize: 12 },
+      extraCssText: 'max-width:240px;white-space:normal;line-height:1.8;box-shadow:0 10px 32px rgba(26,50,40,.1)',
+      formatter: params => params.name
+        ? `<strong>${esc(shortCity(params.name))}</strong><br>点击看旅游建议`
+        : ''
+    };
+    // 个别地区只有省级边界（如台湾），改用散点标出主要城市
+    if ((provinceGeo.features || []).length < 3) {
+      return {
+        backgroundColor: 'transparent',
+        animation: !reducedMotion,
+        tooltip,
+        geo: {
+          map: 'province-' + adcode, roam: true, zoom: 1.04,
+          layoutCenter: ['50%', '50%'], layoutSize: '86%',
+          itemStyle: { areaColor, borderColor: 'rgba(255,250,238,.95)', borderWidth: .8 },
+          label: { show: false },
+          emphasis: { itemStyle: { areaColor: '#e7cf9e' }, label: { show: false } }
+        },
+        series: [{
+          type: 'scatter', coordinateSystem: 'geo', symbolSize: 7,
+          itemStyle: { color: '#a85138', borderColor: '#fffdf6', borderWidth: 2 },
+          label: { show: true, position: 'right', formatter: '{b}', color: '#2d443b', fontSize: 10 },
+          emphasis: { label: { show: true, color: '#7a3b26', fontSize: 12, fontWeight: 'bold' } },
+          data: TAIWAN_CITIES.map(([name, lng, lat]) => ({ name, value: [lng, lat] }))
+        }]
+      };
+    }
+    return {
+      backgroundColor: 'transparent',
+      animation: !reducedMotion,
+      animationDuration: 450,
+      tooltip,
+      series: [{
+        type: 'map',
+        map: 'province-' + adcode,
+        roam: true,
+        zoom: 1.02,
+        layoutCenter: ['50%', '49%'],
+        layoutSize: '88%',
+        selectedMode: 'single',
+        label: { show: true, color: '#2d443b', fontSize: 10, formatter: params => shortCity(params.name) },
+        itemStyle: { areaColor, borderColor: 'rgba(255,250,238,.95)', borderWidth: .8 },
+        emphasis: {
+          label: { show: true, color: '#263c35', fontSize: 12, fontWeight: 'bold' },
+          itemStyle: { areaColor: '#e7cf9e' }
+        },
+        select: {
+          label: { show: true, color: '#7a3b26', fontSize: 12, fontWeight: 'bold' },
+          itemStyle: { areaColor: '#e2c58c' }
+        },
+        data: []
+      }]
+    };
+  }
+
+  function bind3DClick() {
+    if (!chart) return;
+    chart.on('click', params => {
+      if (params.seriesId === 'atlas-line-tags') return;
+      if (params.seriesId === 'atlas-scenes') { selectScene(params.dataIndex); return; }
+      if (params.seriesId === 'atlas-terms') {
+        const term = points[params.dataIndex]?.term;
+        if (term) location.hash = '#/term/' + term.id;
+        return;
+      }
+      const regionName = params.name || params.region?.name;
+      if (regionName) openProvince(regionName);
+    });
+  }
+
+  async function openProvince(rawName) {
+    const short = shortProvince(rawName);
+    const adcode = provinceAdcode.get(short);
+    if (!adcode || provinceLoading) return;
+    if (provinceOpen && provinceOpen.adcode === adcode) return;
+    provinceLoading = true;
+    let provinceGeo;
+    try {
+      [provinceGeo] = await Promise.all([loadProvinceGeo(adcode), loadCityTips().catch(() => null)]);
+    } catch {
+      if (cityTip) {
+        cityTip.innerHTML = `<p class="mct-text">${esc(short)}地图暂时无法加载，请稍后再试。</p>`;
+        cityTip.hidden = false;
+      }
+      return;
+    } finally {
+      provinceLoading = false;
+    }
+    if (!panel.isConnected) return;
+    provinceOpen = { short, adcode };
+    weather.setSeason(seasonKey);
+    if (chart) { chart.dispose(); chart = null; mapChart = null; }
+    el.innerHTML = '';
+    echarts.registerMap('province-' + adcode, provinceGeo);
+    chart = echarts.init(el);
+    mapChart = chart;
+    chart.setOption(provinceOption(adcode, short, provinceGeo));
+    chart.on('click', params => { if (params.name) showCityTip(params.name); });
+    drillBar.hidden = false;
+    cityTip.hidden = true;
+    drillTitle.textContent = short;
+    reset.hidden = true;
+    hint.textContent = HINT_PROVINCE;
+  }
+
+  function closeProvince() {
+    if (!provinceOpen) return;
+    provinceOpen = null;
+    if (drillBar) drillBar.hidden = true;
+    if (cityTip) cityTip.hidden = true;
+    reset.hidden = false;
+    hint.textContent = HINT_NATIONAL;
+    if (chart) { chart.dispose(); chart = null; mapChart = null; }
+    el.innerHTML = '';
+    chart = echarts.init(el);
+    mapChart = chart;
+    chart.setOption(buildOption());
+    bind3DClick();
+    reset.disabled = false;
+  }
+
   function buildOption() {
     const season = MAP_SEASONS[seasonKey];
+    const heights = seasonProvinceHeights(seasonKey);
+    const maxHeight = Math.max(2.2, ...heights.values());
     const colors = new Map();
     season.bands.forEach(band => band.provinces.forEach(province => colors.set(province, band.color)));
     const regions = geo.features.map(feature => {
       const name = feature.properties?.name || '';
       return {
         name,
-        height: name ? (name === '海南省' ? .3 : 2.2) : 0,
+        height: name ? (heights.get(shortProvince(name)) ?? 2.2) : 0,
         itemStyle: { color: colors.get(shortProvince(name)) || '#d7d3bf',
           opacity: 1, borderWidth: name ? .7 : 0, borderColor: 'rgba(255,251,235,.78)' }
       };
     });
+    const lines = season.lines || [];
+    const solidLines = lines.filter(line => !line.dash);
+    const dashedLines = lines.filter(line => line.dash);
+    const solidData = solidLines.map(line => ({
+      coords: line.coords.map(([lng, lat]) => [lng, lat, maxHeight + .12]),
+      lineStyle: { color: line.color }
+    }));
+    const dashedData = dashedLines.flatMap(line =>
+      splitDashes(line.coords).filter(piece => piece.length > 1).map(piece => ({
+        coords: piece.map(([lng, lat]) => [lng, lat, maxHeight + .12]),
+        lineStyle: { color: line.color }
+      })));
+    const lineTags = lines.flatMap(line => sampleLine(line.coords).map(([lng, lat]) => ({
+      name: line.label, desc: line.desc || '', value: [lng, lat, maxHeight + .2]
+    })));
     return {
       backgroundColor: 'transparent',
       animation: !reducedMotion,
@@ -724,6 +1338,10 @@ async function setupMapPanel(container) {
         textStyle: { color: '#263c35', fontSize: 12 },
         extraCssText: 'max-width:240px;white-space:normal;line-height:1.8;box-shadow:0 10px 32px rgba(26,50,40,.1)',
         formatter: params => {
+          if (params.seriesId === 'atlas-line-tags') {
+            const line = lines.find(item => item.label === params.name);
+            return `<strong>${esc(params.name)}</strong>${line?.desc ? `<br>${esc(line.desc)}` : ''}`;
+          }
           if (params.seriesId === 'atlas-scenes') {
             const mark = season.marks[params.dataIndex];
             return `<strong>${esc(mark.name)}</strong><br>${esc(mark.place)}<br>点选查看物候`;
@@ -732,7 +1350,7 @@ async function setupMapPanel(container) {
             const point = points[params.dataIndex];
             return point ? `<strong>${esc(point.term.name)}</strong> · ${esc(point.place.label)}<br>查看节气资料 →` : '';
           }
-          return '';
+          return params.name ? `<strong>${esc(shortProvince(params.name))}</strong>` : '';
         }
       },
       geo3D: {
@@ -740,7 +1358,8 @@ async function setupMapPanel(container) {
         itemStyle: { color: '#c5cfb9', borderWidth: .7, borderColor: 'rgba(255,251,235,.78)' },
         regions,
         label: { show: false, formatter: p => shortProvince(p.name) },
-        emphasis: { itemStyle: { color: '#e7cf9e' }, label: { show: false } },
+        emphasis: { itemStyle: { color: '#e7cf9e' }, label: { show: true, formatter: p => shortProvince(p.name),
+          textStyle: { color: '#273f39', fontSize: 12, backgroundColor: 'rgba(252,249,241,.9)', padding: [3, 6] } } },
         shading: 'lambert',
         light: { main: { color: season.light.main.color, intensity: .85, shadow: false, alpha: 50, beta: 18 },
           ambient: { intensity: .35 } },
@@ -750,17 +1369,27 @@ async function setupMapPanel(container) {
         temporalSuperSampling: { enable: true }
       },
       series: [
-        { id: 'atlas-lines', name: '季候示意', type: 'lines3D', coordinateSystem: 'geo3D',
-          polyline: true, silent: true, lineStyle: { width: 1.6, opacity: .48 },
-          data: season.lines.map(line => ({ coords: line.coords.map(([lng, lat]) => [lng, lat, .2]),
-            lineStyle: { color: line.color } })) },
+        solidData.length ? { id: 'atlas-line-solid', name: '气候界线', type: 'lines3D', coordinateSystem: 'geo3D',
+          polyline: true, silent: true, lineStyle: { width: 1.6, opacity: .55 }, data: solidData } : null,
+        dashedData.length ? { id: 'atlas-line-dash', name: '季风路径', type: 'lines3D', coordinateSystem: 'geo3D',
+          polyline: true, silent: true, lineStyle: { width: 1.5, opacity: .7 },
+          effect: { show: true, period: 4.2, trailLength: .12, symbol: 'arrow', symbolSize: 3.6, color: dashedLines[0].color },
+          data: dashedData } : null,
+        { id: 'atlas-line-tags', name: '界线名称', type: 'scatter3D', coordinateSystem: 'geo3D',
+          symbol: 'circle', symbolSize: 16,
+          itemStyle: { color: '#5b6b7f', opacity: .001 },
+          label: { show: false },
+          emphasis: { itemStyle: { opacity: .001 }, label: { show: false } },
+          data: lineTags },
         { id: 'atlas-scenes', name: '物候地点', type: 'scatter3D', coordinateSystem: 'geo3D',
           symbol: 'circle', itemStyle: { opacity: 1 }, label: { show: false },
           data: sceneData() },
         { id: 'atlas-terms', name: '节气资料', type: 'scatter3D', coordinateSystem: 'geo3D',
           symbol: 'diamond', symbolSize: 7, label: { show: false },
           itemStyle: { color: '#b38b48', borderWidth: 1, borderColor: '#fff8e6', opacity: .95 },
-          data: points.map(point => ({ name: point.term.name, value: [point.place.lng, point.place.lat, .5],
+          emphasis: { label: { show: true, formatter: p => p.name, textStyle: { color: '#273f39', fontSize: 12,
+            backgroundColor: 'rgba(252,249,241,.9)', padding: [3, 6] } } },
+          data: points.map(point => ({ name: point.term.name, value: [point.place.lng, point.place.lat, surfaceHeight(seasonKey, point.place.label)],
             termId: point.term.id })).concat(mapLayerBounds()) }
       ]
     };
@@ -774,22 +1403,20 @@ async function setupMapPanel(container) {
     geo = await loadChinaGeo();
     if (!el.isConnected) return;
     echarts.registerMap('china', geo);
+    provinceAdcode = new Map((geo.features || [])
+      .filter(feature => feature.properties?.name)
+      .map(feature => [shortProvince(feature.properties.name), String(feature.properties.adcode)]));
     el.innerHTML = '';
     chart = echarts.init(el);
     mapChart = chart;
     chart.setOption(buildOption());
     reset.disabled = false;
-    chart.on('click', params => {
-      if (params.seriesId === 'atlas-scenes') selectScene(params.dataIndex);
-      if (params.seriesId === 'atlas-terms') {
-        const term = points[params.dataIndex]?.term;
-        if (term) location.hash = '#/term/' + term.id;
-      }
-    });
+    bind3DClick();
     let compact = el.clientWidth < 520;
     mapResizeObserver = new ResizeObserver(() => {
-      if (chart.isDisposed()) return;
+      if (!chart || chart.isDisposed()) return;
       chart.resize();
+      if (provinceOpen) return;
       const nextCompact = el.clientWidth < 520;
       if (nextCompact !== compact) {
         compact = nextCompact;
@@ -894,16 +1521,11 @@ function renderTermDetail(termId) {
     </div>`).join('');
 
   const customs = t.customs.length
-    ? `<div class="tag-list">${t.customs.map(c => `<span class="tag">${esc(c)}</span>`).join('')}</div>`
+    ? `<div class="tag-list">${t.customs.map(c => noteHtml(c, 'tag', customLabel(c))).join('')}</div>`
     : `<p class="muted">资料未覆盖</p>`;
 
   const foods = t.foods.length
-    ? `<ul class="food-list">${t.foods.map(f => {
-        const i = f.search(/[：:]/);
-        return i > 0
-          ? `<li><span class="food-label">${esc(f.slice(0, i))}</span>${esc(f.slice(i + 1))}</li>`
-          : `<li>${esc(f)}</li>`;
-      }).join('')}</ul>`
+    ? `<ul class="food-list">${t.foods.map(f => `<li>${noteHtml(f, 'food-label', foodLabel(f))}</li>`).join('')}</ul>`
     : `<p class="muted">资料未覆盖</p>`;
 
   const regions = t.regions.length
@@ -957,8 +1579,8 @@ function renderTermDetail(termId) {
             ${hou ? `<div class="hou-row">${hou}</div>` : '<p class="muted">资料未覆盖</p>'}
           </section>
 
-          <section class="d-card"><h3>习俗</h3>${customs}</section>
-          <section class="d-card"><h3>食俗</h3>${foods}</section>
+          <section class="d-card"><h3>习俗<small class="gloss-hint">悬停看释义</small></h3>${customs}</section>
+          <section class="d-card"><h3>食俗<small class="gloss-hint">悬停看释义</small></h3>${foods}</section>
 
           ${poem}
 
@@ -980,15 +1602,102 @@ function renderTermDetail(termId) {
 /* ---------- 关系图谱 ---------- */
 
 const KG_CATEGORY = {
-  phenology: { color: '#6f8b57', angle: -50 },
-  custom:    { color: '#a9432f', angle: 50 },
-  food:      { color: '#b06e39', angle: 130 },
-  poem:      { color: '#3e7c99', angle: 230 }
+  phenology: { color: '#6f8b57', angle: -90 },
+  custom:    { color: '#a9432f', angle: -18 },
+  food:      { color: '#b06e39', angle: 54 },
+  poem:      { color: '#3e7c99', angle: 126 },
+  region:    { color: '#7a6a53', angle: 198 }
 };
 
 function shortText(text, max = 8) {
   const s = String(text || '');
   return s.length > max ? s.slice(0, max) + '…' : s;
+}
+
+/* ---------- 地域索引：按资料 region 原文归并到省域 ----------
+   只认原文里出现过的地名，不改写、不外推；跨省泛称单独成组。 */
+
+const REGION_PLACES = [
+  ['衢州', '浙江'], ['宁波', '浙江'], ['湖州', '浙江'], ['嘉兴', '浙江'],
+  ['海宁', '浙江'], ['台州', '浙江'], ['象山', '浙江'], ['舟山', '浙江'],
+  ['绍兴', '浙江'], ['杭州', '浙江'], ['三门', '浙江'],
+  ['南京', '江苏'], ['苏州', '江苏'], ['常熟', '江苏'], ['无锡', '江苏'],
+  ['太湖', '江苏'], ['姑苏', '江苏'], ['苏南', '江苏'], ['苏北', '江苏'],
+  ['荣成', '山东'], ['临沂', '山东'], ['烟台', '山东'], ['即墨', '山东'],
+  ['莱阳', '山东'], ['鲁南', '山东'],
+  ['石阡', '贵州'], ['肇兴', '贵州'],
+  ['铜川', '陕西'], ['渭南', '陕西'], ['白水', '陕西'], ['晋南', '山西'],
+  ['内乡', '河南'], ['漠河', '黑龙江'], ['哈尔滨', '黑龙江'],
+  ['武汉', '湖北'], ['高明', '广东'], ['佛山', '广东'], ['潮汕', '广东'],
+  ['广州', '广东'], ['粤东南', '广东'],
+  ['安庆', '安徽'], ['皖南', '安徽'], ['资兴', '湖南'], ['湘中湘北', '湖南'],
+  ['莆田', '福建'], ['闽南', '福建'], ['闽西', '福建'],
+  ['川西', '四川'], ['台湾中南部', '台湾'], ['台湾西部沿海', '台湾']
+];
+
+const REGION_ZONES = [
+  ['黄河流域', '黄河流域'], ['黄河以北', '黄河以北'],
+  ['江南', '江南'], ['岭南', '岭南'], ['江浙', '江浙'],
+  ['客家地区', '客家地区'], ['土家族地区', '土家族地区'],
+  ['北方', '北方'], ['南方', '南方']
+];
+
+const PROVINCE_NAMES = ['北京', '天津', '上海', '重庆', '河北', '山西', '内蒙古',
+  '辽宁', '吉林', '黑龙江', '江苏', '浙江', '安徽', '福建', '江西', '山东',
+  '河南', '湖北', '湖南', '广东', '广西', '海南', '四川', '贵州', '云南',
+  '西藏', '陕西', '甘肃', '青海', '宁夏', '新疆', '台湾', '香港', '澳门'];
+
+const REGION_DICT = [
+  ...REGION_ZONES.map(([word, label]) => ({ word, label, kind: 'zone', generic: false })),
+  ...REGION_PLACES.map(([word, label]) => ({ word, label, kind: 'province', generic: false })),
+  ...PROVINCE_NAMES.map(name => ({ word: name, label: name, kind: 'province', generic: true }))
+];
+
+/** 从一段地域原文里认出归属；同一省域若出现具体地名，就不再记省名 */
+function matchRegionHits(text) {
+  const found = new Map();
+  REGION_DICT.forEach(item => {
+    if (!text.includes(item.word)) return;
+    const g = found.get(item.label) || { label: item.label, kind: item.kind, places: [] };
+    if (!item.generic && !g.places.includes(item.word)) g.places.push(item.word);
+    found.set(item.label, g);
+  });
+  return [...found.values()].map(g => ({
+    label: g.label,
+    kind: g.kind,
+    places: g.places.length ? g.places : [g.label]
+  }));
+}
+
+/** 建立地区索引：条目保留资料原文，多个地区共享同一段原文时各记一份 */
+function buildRegionIndex(terms) {
+  const groups = new Map();
+  terms.forEach(term => {
+    (term.regions || []).forEach(text => {
+      matchRegionHits(text).forEach(hit => {
+        let group = groups.get(hit.label);
+        if (!group) {
+          group = { label: hit.label, kind: hit.kind, entries: [], places: [] };
+          groups.set(hit.label, group);
+        }
+        let entry = group.entries.find(e => e.term.id === term.id && e.text === text);
+        if (!entry) {
+          entry = { term, text, places: [] };
+          group.entries.push(entry);
+        }
+        hit.places.forEach(place => {
+          if (!entry.places.includes(place)) entry.places.push(place);
+          if (!group.places.includes(place)) group.places.push(place);
+        });
+      });
+    });
+  });
+  return [...groups.values()]
+    .sort((a, b) => b.entries.length - a.entries.length || a.label.localeCompare(b.label, 'zh'));
+}
+
+function kgItemLabel(it) {
+  return (it.relation && it.relation.display_text) || (it.node && it.node.name) || it.text || '';
 }
 
 /** 以当前节气为中心、四类关系为分支的径向关系图 */
@@ -1004,6 +1713,13 @@ function buildKgGraph(cur) {
     angle: KG_CATEGORY[g.key].angle,
     items: uniqueRelationItems(cur.relations[g.key])
   }));
+  branches.push({
+    key: 'region',
+    label: '地域',
+    color: KG_CATEGORY.region.color,
+    angle: KG_CATEGORY.region.angle,
+    items: (cur.regions || []).map(text => ({ text }))
+  });
 
   branches.forEach(b => {
     const rad = b.angle * Math.PI / 180;
@@ -1024,7 +1740,7 @@ function buildKgGraph(cur) {
     }
 
     const n = b.items.length;
-    const span = n === 1 ? 0 : Math.min(74, 17 * n);
+    const span = n === 1 ? 0 : Math.min(56, 15 * n);
 
     b.items.forEach((it, i) => {
       const t = n === 1 ? 0 : i / (n - 1) - 0.5;
@@ -1032,7 +1748,7 @@ function buildKgGraph(cur) {
       const r = LEAF_R + (i % 3) * 22;
       const x = CX + r * Math.cos(a);
       const y = CY + r * Math.sin(a);
-      const label = it.relation.display_text || it.node.name;
+      const label = kgItemLabel(it);
       const cos = Math.cos(a), sin = Math.sin(a);
       const anchor = cos > .28 ? 'start' : cos < -.28 ? 'end' : 'middle';
       const dx = anchor === 'start' ? 10 : anchor === 'end' ? -10 : 0;
@@ -1072,6 +1788,141 @@ function buildKgGraph(cur) {
     </div>`;
 }
 
+/** 以地区为中心、节气为中环、具体地点为外环的径向关系图 */
+function buildRegionKgGraph(region) {
+  const W = 1000, H = 640, CX = 500, CY = 320;
+  const TERM_R = 176, PLACE_R = 262;
+  const color = KG_CATEGORY.region.color;
+  const edges = [], termNodes = [], placeNodes = [];
+  const termPos = new Map();
+
+  const byTerm = new Map();
+  region.entries.forEach(entry => {
+    if (!byTerm.has(entry.term.id)) byTerm.set(entry.term.id, { term: entry.term, places: [] });
+    const node = byTerm.get(entry.term.id);
+    entry.places.forEach(place => {
+      if (!node.places.includes(place)) node.places.push(place);
+    });
+  });
+  const nodes = [...byTerm.values()].sort((a, b) => a.term.index - b.term.index);
+  const n = nodes.length;
+
+  nodes.forEach((node, i) => {
+    const a = (n === 1 ? -90 : -90 + i * 360 / n) * Math.PI / 180;
+    const x = CX + TERM_R * Math.cos(a);
+    const y = CY + TERM_R * Math.sin(a);
+    termPos.set(node.term.id, { x, y });
+    edges.push(`<line class="kg-edge" x1="${CX}" y1="${CY}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" style="--c:${color}"/>`);
+    termNodes.push(`<g class="kg-leaf kg-region-term-node" style="--c:${color}" data-term="${esc(node.term.id)}">
+      <title>${esc(node.term.name)} · ${esc(node.term.seasonCn)}</title>
+      <circle class="kg-hit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16"/>
+      <circle class="kg-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/>
+      <text x="${x.toFixed(1)}" y="${(y + (Math.sin(a) < 0 ? -12 : 18)).toFixed(1)}" text-anchor="middle">${esc(node.term.name)}</text>
+    </g>`);
+  });
+
+  /* 同一地点可能出现在多条资料里，地点环只保留一次，挂到最早关联的节气 */
+  const placeMap = new Map();
+  nodes.forEach(node => node.places.forEach(name => {
+    if (name !== region.label && !placeMap.has(name)) placeMap.set(name, { name, termId: node.term.id });
+  }));
+  const places = [...placeMap.values()];
+  places.forEach((place, j) => {
+    const a = (places.length === 1 ? -90 : -90 + j * 360 / places.length) * Math.PI / 180;
+    const x = CX + PLACE_R * Math.cos(a);
+    const y = CY + PLACE_R * Math.sin(a);
+    const from = termPos.get(place.termId);
+    const cos = Math.cos(a);
+    const anchor = cos > .28 ? 'start' : cos < -.28 ? 'end' : 'middle';
+    const dx = anchor === 'start' ? 9 : anchor === 'end' ? -9 : 0;
+    const dy = anchor === 'middle' ? (Math.sin(a) < 0 ? -10 : 16) : 4;
+    if (from) {
+      edges.push(`<line class="kg-edge thin" x1="${from.x.toFixed(1)}" y1="${from.y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" style="--c:${color}"/>`);
+    }
+    placeNodes.push(`<g class="kg-leaf kg-region-place" style="--c:${color}" data-term="${esc(place.termId)}">
+      <title>${esc(place.name)}</title>
+      <circle class="kg-hit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11"/>
+      <circle class="kg-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2"/>
+      <text x="${(x + dx).toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anchor}">${esc(place.name)}</text>
+    </g>`);
+  });
+
+  const nameSize = region.label.length >= 4 ? 24 : 30;
+
+  return `
+    <div class="kg-graph-card">
+      <div class="kg-graph-cap">
+        <span>地区关系 · ${esc(region.label)}</span>
+        <span class="kg-graph-hint">点击节气或地点节点，可在下方定位资料原文</span>
+      </div>
+      <div class="kg-graph-scroll">
+        <svg class="kg-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(region.label)}地区关系图谱">
+          <circle class="kg-ring" cx="${CX}" cy="${CY}" r="258"/>
+          <circle class="kg-ring subtle" cx="${CX}" cy="${CY}" r="202"/>
+          <g>${edges.join('')}</g>
+          <g>${termNodes.join('')}</g>
+          <g>${placeNodes.join('')}</g>
+          <g class="kg-center">
+            <circle class="kg-center-halo" cx="${CX}" cy="${CY}" r="94"/>
+            <circle class="kg-center-ring" cx="${CX}" cy="${CY}" r="72"/>
+            <text class="kg-center-name" style="font-size:${nameSize}px" x="${CX}" y="${CY - 2}" text-anchor="middle">${esc(region.label)}</text>
+            <text class="kg-center-sub" x="${CX}" y="${CY + 22}" text-anchor="middle">${cnNum(n)}个节气 · ${cnNum(places.length)}处地点</text>
+          </g>
+        </svg>
+      </div>
+    </div>`;
+}
+
+function regionPickerHtml(regions, activeLabel) {
+  const block = (title, list) => {
+    if (!list.length) return '';
+    return `
+      <div class="kg-term-group">
+        <p class="kg-term-group-label">${title}</p>
+        <div class="kg-term-buttons">
+          ${list.map(r => `<button type="button" class="kg-term-btn kg-region-btn${r.label === activeLabel ? ' active' : ''}" data-region="${esc(r.label)}">${esc(r.label)}<span>${cnNum(r.entries.length)}</span></button>`).join('')}
+        </div>
+      </div>`;
+  };
+  return block('省域', regions.filter(r => r.kind === 'province')) +
+    block('泛称区域', regions.filter(r => r.kind === 'zone'));
+}
+
+function regionDetailHtml(region) {
+  const byTerm = new Map();
+  region.entries.forEach(entry => {
+    if (!byTerm.has(entry.term.id)) byTerm.set(entry.term.id, { term: entry.term, entries: [] });
+    byTerm.get(entry.term.id).entries.push(entry);
+  });
+  const list = [...byTerm.values()].sort((a, b) => a.term.index - b.term.index);
+
+  return `
+    <div class="kg-detail-head">
+      <div>
+        <h3>${esc(region.label)}</h3>
+        <p class="kg-detail-meta">${cnNum(list.length)} 个节气 · ${cnNum(region.places.length)} 处地点 · ${cnNum(region.entries.length)} 条资料原文</p>
+      </div>
+    </div>
+    <div class="kg-region-list">
+      ${list.map(({ term, entries }) => {
+        const places = [...new Set(entries.flatMap(e => e.places))];
+        return `
+          <section class="kg-region-item" data-term="${esc(term.id)}">
+            <div class="kg-region-item-head">
+              <a class="kg-region-term" href="#/relations/${esc(term.id)}">${esc(term.name)}</a>
+              <span class="kg-region-term-meta">第${cnNum(term.index + 1)}节气 · ${esc(term.seasonCn)}</span>
+              <a class="text-link" href="#/term/${esc(term.id)}">节气资料 →</a>
+            </div>
+            ${entries.map(e => `<p class="kg-region-text">${esc(e.text)}</p>`).join('')}
+            ${places.length ? `<div class="kg-region-places">${places.map(p => `<span>${esc(p)}</span>`).join('')}</div>` : ''}
+          </section>`;
+      }).join('')}
+    </div>`;
+}
+
+let relationsMode = 'term';
+let selectedRegion = null;
+
 function renderRelations(selectedId) {
   const container = document.getElementById('scroll-container');
   const kg = store.kg;
@@ -1087,6 +1938,11 @@ function renderRelations(selectedId) {
 
   const cur = terms.find(t => t.id === selectedId) ||
     getCurrentTerm(terms) || terms[0];
+
+  const regionIndex = buildRegionIndex(terms);
+  if (!regionIndex.some(r => r.label === selectedRegion)) {
+    selectedRegion = regionIndex.length ? regionIndex[0].label : null;
+  }
 
   const termPicker = SEASONS.map(s => {
     const list = terms.filter(t => t.season === s.key);
@@ -1118,6 +1974,39 @@ function renderRelations(selectedId) {
       </section>`;
   }).join('');
 
+  const regionGroup = `
+    <section class="kg-group" data-group="region">
+      <h4>地域<span>${cnNum(cur.regions.length)}</span></h4>
+      ${cur.regions.length
+        ? `<div class="kg-chips">${cur.regions.map(r => `<span class="kg-chip" data-key="${esc(r)}" title="${esc(r)}">${esc(r)}</span>`).join('')}</div>`
+        : '<p class="muted">资料未覆盖</p>'}
+    </section>`;
+
+  const regionMode = relationsMode === 'region' && regionIndex.length > 0;
+  const region = regionMode
+    ? (regionIndex.find(r => r.label === selectedRegion) || regionIndex[0])
+    : null;
+
+  const layout = regionMode
+    ? `<div class="kg-layout">
+        <aside class="kg-terms">${regionPickerHtml(regionIndex, region.label)}</aside>
+        <div class="kg-detail">${regionDetailHtml(region)}</div>
+      </div>`
+    : `<div class="kg-layout">
+        <aside class="kg-terms">${termPicker}</aside>
+        <div class="kg-detail">
+          <div class="kg-detail-head">
+            <div>
+              <h3>${esc(cur.name)}</h3>
+              <p class="kg-detail-meta">${esc(cnDate(cur))} · 共${cnNum(total)}条关系 · ${cnNum(cur.regions.length)}处地域</p>
+            </div>
+            <a class="text-link" href="#/term/${esc(cur.id)}">查看节气资料 →</a>
+          </div>
+          ${groups}
+          ${regionGroup}
+        </div>
+      </div>`;
+
   container.innerHTML = `
     <section class="panel subpage-panel">
       <div class="subpage relations">
@@ -1126,36 +2015,67 @@ function renderRelations(selectedId) {
         <div class="subpage-head">
           <p class="eyebrow">KNOWLEDGE GRAPH</p>
           <h2 class="subpage-title">关系图谱</h2>
-          <p class="subpage-desc">二十四节气节点与物候、习俗、食俗、诗词相连，每条关系都保留源字段与资料页，可逐条回溯。</p>
+          <p class="subpage-desc">二十四节气节点与物候、习俗、食俗、诗词相连，并按资料原文归到具体地区，每条关系都保留源字段与资料页，可逐条回溯。</p>
           <div class="subpage-stats">
             <div><strong>${cnNum(terms.length)}</strong><span>节气</span></div>
             <div><strong>${cnNum(kg.stats.nodes)}</strong><span>节点</span></div>
             <div><strong>${cnNum(kg.stats.relations)}</strong><span>关系</span></div>
+            <div><strong>${cnNum(regionIndex.length)}</strong><span>地区</span></div>
             <div><strong>${cnNum(kg.stats.typeCounts.phenology || 0)}</strong><span>物候</span></div>
             <div><strong>${cnNum(kg.stats.typeCounts.custom || 0)}</strong><span>习俗</span></div>
             <div><strong>${cnNum(kg.stats.typeCounts.food || 0)}</strong><span>食俗</span></div>
           </div>
-        </div>
-
-        ${buildKgGraph(cur)}
-
-        <div class="kg-layout">
-          <aside class="kg-terms">${termPicker}</aside>
-          <div class="kg-detail">
-            <div class="kg-detail-head">
-              <div>
-                <h3>${esc(cur.name)}</h3>
-                <p class="kg-detail-meta">${esc(cnDate(cur))} · 共${cnNum(total)}条关系</p>
-              </div>
-              <a class="text-link" href="#/term/${esc(cur.id)}">查看节气资料 →</a>
-            </div>
-            ${groups}
+          <div class="kg-tabs" role="group" aria-label="图谱视角">
+            <button type="button" class="kg-tab${regionMode ? '' : ' is-active'}" data-kg-mode="term">按节气</button>
+            <button type="button" class="kg-tab${regionMode ? ' is-active' : ''}" data-kg-mode="region">按地区</button>
           </div>
         </div>
+
+        ${regionMode ? buildRegionKgGraph(region) : buildKgGraph(cur)}
+
+        ${layout}
       </div>
     </section>`;
 
-  bindKgGraph(container);
+  bindKgTabs(container, cur.id);
+  bindRegionChips(container, cur.id);
+  if (regionMode) bindRegionGraph(container);
+  else bindKgGraph(container);
+}
+
+function bindKgTabs(container, termId) {
+  container.querySelectorAll('[data-kg-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (relationsMode === btn.dataset.kgMode) return;
+      relationsMode = btn.dataset.kgMode;
+      renderRelations(termId);
+    });
+  });
+}
+
+function bindRegionChips(container, termId) {
+  container.querySelectorAll('[data-region]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedRegion = btn.dataset.region;
+      renderRelations(termId);
+    });
+  });
+}
+
+function bindRegionGraph(container) {
+  container.querySelectorAll('.kg-region-term-node, .kg-region-place').forEach(node => {
+    node.addEventListener('click', () => {
+      const id = node.dataset.term;
+      const target = [...container.querySelectorAll('.kg-region-item')]
+        .find(el => el.dataset.term === id);
+      if (!target) return;
+      target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      target.classList.remove('is-flash');
+      void target.offsetWidth;
+      target.classList.add('is-flash');
+      setTimeout(() => target.classList.remove('is-flash'), 1600);
+    });
+  });
 }
 
 /** 点击图谱叶节点，定位并高亮下方对应条目 */

@@ -41,6 +41,27 @@
 .atlas-panel button:focus-visible, .atlas-panel a:focus-visible { outline: 2px solid var(--atlas-accent); outline-offset: 3px; }
 .atlas-panel [data-map-reset] { padding: 8px 10px; border: 0; border-bottom: 1px solid var(--atlas-line); background: transparent; color: var(--atlas-accent); font: inherit; font-size: 11px; cursor: pointer; white-space: nowrap; }
 .atlas-panel .map-canvas { height: clamp(380px, 43vh, 560px); min-height: 0; touch-action: pan-y; }
+.atlas-panel .map-canvas-wrap { position: relative; }
+.atlas-panel .map-weather { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.atlas-panel .map-drill-bar { position: absolute; top: 14px; left: 14px; z-index: 4; display: flex; align-items: center; gap: 12px;
+  max-width: calc(100% - 28px); padding: 8px 12px; background: rgba(252,249,241,.94);
+  border: 1px solid rgba(80,93,78,.18); border-radius: 3px;
+  box-shadow: 0 8px 24px rgba(26,50,40,.08); backdrop-filter: blur(6px); }
+.atlas-panel .map-drill-bar[hidden] { display: none; }
+.atlas-panel .map-back { border: 0; background: transparent; color: var(--atlas-accent); font: inherit; font-size: 11px;
+  cursor: pointer; letter-spacing: .04em; padding: 2px 0; white-space: nowrap; }
+.atlas-panel .map-back:hover { text-decoration: underline; }
+.atlas-panel .map-drill-title { margin: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.atlas-panel .map-drill-title strong { font-size: 13px; letter-spacing: .08em; color: var(--ink-2); }
+.atlas-panel .map-drill-title span { font-size: 10px; color: var(--ink-3); }
+.atlas-panel .map-city-tip { position: absolute; left: 16px; bottom: 16px; z-index: 4; width: min(280px, calc(100% - 32px));
+  padding: 12px 14px; background: rgba(252,249,241,.96); border: 1px solid rgba(80,93,78,.2);
+  border-left: 3px solid var(--atlas-accent); border-radius: 2px; box-shadow: 0 10px 30px rgba(26,50,40,.12); }
+.atlas-panel .map-city-tip[hidden] { display: none; }
+.atlas-panel .map-city-tip .mct-name { margin: 0 0 5px; font-size: 15px; letter-spacing: .08em; color: var(--atlas-accent); }
+.atlas-panel .map-city-tip .mct-text { margin: 0; font-size: 11px; line-height: 1.75; color: var(--ink-2); }
+.atlas-panel .map-city-tip .mct-more { margin: 7px 0 0; padding-top: 6px; border-top: 1px dashed rgba(80,93,78,.2);
+  font-size: 10px; color: var(--ink-3); }
 .atlas-panel .map-hint { display: block; margin: 0; padding: 10px 22px 18px; text-align: left; font-size: 10px; color: #727b73; }
 .atlas-panel .map-legend { margin: 0; padding: 13px 20px; gap: 5px 17px; border-top: 1px solid rgba(80,93,78,.1); font-size: 10px; letter-spacing: .02em; }
 .atlas-panel .map-legend > span { display: inline-flex; align-items: center; }

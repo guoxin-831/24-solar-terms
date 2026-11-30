@@ -8,7 +8,8 @@
 const DATA_PATHS = {
   terms: '/api/knowledge/terms',
   relations: '/api/knowledge/graph',
-  termTimes: 'data/solar-term-times.json'
+  termTimes: 'data/solar-term-times.json',
+  glossary: 'data/glossary.json'
 };
 
 /* 交付数据用中文季节，前端内部用英文键驱动配色 */
@@ -205,15 +206,16 @@ function validateTerms(terms, rawList) {
 }
 
 async function loadAllData() {
-  const [termsRes, relRes, timesRes] = await Promise.all([
-    fetchJson('terms'), fetchJson('relations'), fetchJson('termTimes')
+  const [termsRes, relRes, timesRes, glossRes] = await Promise.all([
+    fetchJson('terms'), fetchJson('relations'), fetchJson('termTimes'), fetchJson('glossary')
   ]);
   const problems = [termsRes.error, relRes.error, timesRes.error].filter(Boolean);
   const kg = buildKg(relRes.data);
+  const glossary = glossRes.data && typeof glossRes.data === 'object' ? glossRes.data : {};
   const terms = Array.isArray(termsRes.data)
     ? termsRes.data.map((row, i) => normalizeTerm(row, i, kg)) : null;
   if (terms) problems.push(...validateTerms(terms, termsRes.data));
-  return { terms, kg, termTimes: timesRes.data, problems, counts: { terms: terms?.length || 0,
+  return { terms, kg, termTimes: timesRes.data, glossary, problems, counts: { terms: terms?.length || 0,
     nodes: kg?.stats.nodes || 0, relations: kg?.stats.relations || 0 } };
 }
 

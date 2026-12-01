@@ -84,27 +84,62 @@ function termOptions(selected) {
 
 function turnHtml(turn) {
   const a = turn.answer;
-  return `<article class="chat-turn"><h3>${esc(turn.question)}</h3>
-    <div class="answer-text">${esc(a.text)}</div>${renderEvidence(a.cites)}
-    <small>${a.kind === 'memory' ? '个人记忆' : esc(a.model || '')}</small></article>`;
+  const tag = a.kind === 'memory' ? '个人记忆'
+    : [a.kind === 'general' ? 'AI 通识回答' : '', a.model].filter(Boolean).join(' · ');
+  return `<article class="chat-turn is-user"><div class="chat-bubble">${esc(turn.question)}</div></article>
+    <article class="chat-turn is-ai"><span class="chat-avatar" aria-hidden="true">节</span>
+      <div class="chat-body"><div class="answer-text">${esc(a.text)}</div>${renderEvidence(a.cites)}
+      <small class="chat-meta">${esc(tag)}</small></div></article>`;
 }
 
 async function renderQa(term) {
-  const page = aiPage('节气问答', `<div class="ai-toolbar">
-    <label>对话 <select id="chat-select" aria-label="对话"></select></label>
-    <button type="button" class="ai-action" id="new-chat">新对话</button>
-    <button type="button" class="ai-action" id="delete-chat">删除此对话</button></div>
-    <details class="ai-memory"><summary>个人记忆</summary>
-    <label for="preference">希望 AI 记住哪些表达偏好？同一浏览器的新对话也会使用这些偏好。</label>
-    <textarea id="preference" maxlength="600" rows="2" placeholder="例如：用适合小学生的短句回答"></textarea>
-    <button type="button" class="ai-action" id="save-memory">保存偏好</button>
-    <button type="button" class="ai-action" id="clear-memory">清除偏好</button>
-    <span id="memory-status" role="status"></span></details>
-    <div id="chat-log" aria-label="对话记录"></div>
-    <label class="qa-context">当前节气 <select id="chat-term"><option value="">跟随对话</option>${termOptions(term)}</select></label>
-    <form class="qa-form" id="chat-form"><input class="qa-input" id="question" aria-label="问题" required maxlength="1400"
-      placeholder="比如：冬至有什么食俗？" autocomplete="off"><button class="qa-submit">发送</button></form>
-    <p class="ai-status" id="chat-status" role="status">正在连接本地服务……</p>`);
+  const suggestions = [
+    '立春为什么要“咬春”？',
+    '夏至是一年里最热的一天吗？',
+    '霜降的名字是怎么来的？',
+    '冬至为什么要吃饺子？',
+    '二十四节气是怎么定出来的？',
+    '小满为什么没有“大满”？'
+  ];
+  const emptyState = () => `<div class="qa-empty">
+    <span class="qa-empty-glyph" aria-hidden="true">问</span>
+    <p class="qa-empty-title">四时有问，皆可作答</p>
+    <p class="qa-empty-desc">节气、物候、食俗、农事，或者任何你想知道的时令问题。</p>
+    <div class="qa-suggest">${suggestions.map(q=>
+      `<button type="button" class="qa-chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`;
+  const page = aiPage('节气问答', `<div class="qa-intro">
+      <div>
+        <p class="qa-kicker">ASK THE SEASONS</p>
+        <p class="qa-lead">春生夏长，秋收冬藏。关于节气与时令的问题，想到什么都可以直接问。</p>
+      </div>
+      <span class="qa-seal" aria-hidden="true">问四时</span>
+    </div>
+    <section class="qa-stage">
+      <div class="qa-topbar">
+        <label class="qa-session">对话 <select id="chat-select" aria-label="对话"></select></label>
+        <div class="qa-toolset">
+          <button type="button" class="qa-ghost" id="new-chat">新对话</button>
+          <button type="button" class="qa-ghost" id="delete-chat">删除此对话</button>
+        </div>
+      </div>
+      <details class="ai-memory qa-memory"><summary>个人记忆 · 让 AI 记住你的表达偏好</summary>
+        <label for="preference">同一浏览器的新对话也会使用这些偏好。</label>
+        <textarea id="preference" maxlength="600" rows="2" placeholder="例如：用适合小学生的短句回答"></textarea>
+        <div class="qa-memory-actions">
+          <button type="button" class="qa-ghost" id="save-memory">保存偏好</button>
+          <button type="button" class="qa-ghost" id="clear-memory">清除偏好</button>
+          <span id="memory-status" role="status"></span>
+        </div></details>
+      <div class="qa-feed" id="chat-log" aria-label="对话记录"></div>
+      <div class="qa-compose">
+        <div class="qa-context"><label for="chat-term">当前节气</label>
+          <select id="chat-term"><option value="">跟随对话</option>${termOptions(term)}</select></div>
+        <form class="qa-form" id="chat-form"><input class="qa-input" id="question" aria-label="问题" required maxlength="1400"
+          placeholder="输入你的问题，按回车发送" autocomplete="off"><button class="qa-submit" aria-label="发送">问</button></form>
+        <p class="ai-status" id="chat-status" role="status">正在连接本地服务……</p>
+      </div>
+    </section>`);
+  page.classList.add('qa-page');
   const $ = s=>page.querySelector(s);
   let sid = '', sessions = [], pending = false, retry = null, navigation = 0;
   function enabled(value) {
@@ -122,13 +157,13 @@ async function renderQa(term) {
     const revision = ++navigation;
     const turns = sid ? (await solarApi('sessions/' + sid)).turns : [];
     if (revision !== navigation) return;
-    $('#chat-log').innerHTML = turns.map(turnHtml).join('');
+    $('#chat-log').innerHTML = turns.length ? turns.map(turnHtml).join('') : emptyState();
     $('#chat-status').textContent = '';
   }
   async function newChat() {
     const data = await solarApi('sessions',{});
     sessions.unshift({id:data.id,title:'新对话'}); select(data.id);
-    $('#chat-log').innerHTML=''; retry=null;
+    $('#chat-log').innerHTML=emptyState(); retry=null;
   }
   async function act(fn) {
     if (pending) return;
@@ -150,6 +185,12 @@ async function renderQa(term) {
   }
   $('#save-memory').onclick=()=>saveMemory($('#preference').value);
   $('#clear-memory').onclick=()=>saveMemory('');
+  $('#chat-log').addEventListener('click', e=>{
+    const chip = e.target.closest('.qa-chip');
+    if (!chip || pending) return;
+    $('#question').value = chip.dataset.q;
+    $('#chat-form').requestSubmit();
+  });
   $('#chat-form').onsubmit=e=>{
     e.preventDefault();
     const question=$('#question').value.trim(), termId=$('#chat-term').value || null;
@@ -158,8 +199,9 @@ async function renderQa(term) {
       if (!sid) await newChat();
       if (!retry || retry.question!==question || retry.term!==termId || retry.session!==sid)
         retry={session:sid,question,term:termId,request:crypto.randomUUID()};
-      $('#chat-status').textContent='DeepSeek 正在查阅资料并核对回答……';
+      $('#chat-status').textContent='DeepSeek 正在回答……';
       const answer=await solarApi('chat',retry);
+      if ($('#chat-log').querySelector('.qa-empty')) $('#chat-log').innerHTML='';
       $('#chat-log').insertAdjacentHTML('beforeend',turnHtml({question,answer}));
       if ($('#question').value.trim()===question) $('#question').value='';
       retry=null; $('#chat-status').textContent='';
@@ -167,6 +209,7 @@ async function renderQa(term) {
       sessions=data.sessions; select(sid);
       if (answer.kind==='memory') $('#preference').value=data.preference;
       $('#chat-log').lastElementChild?.scrollIntoView({block:'nearest'});
+      $('#chat-term').value=termId || '';
     });
   };
   enabled(false);

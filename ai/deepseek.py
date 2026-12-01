@@ -24,15 +24,16 @@ class DeepSeek:
     def ready(self):
         return bool(api_key())
 
-    def call(self, stage, payload):
+    def call(self, stage, payload, prompt=None):
         key = api_key()
         if not key:
             raise ServiceError("key_missing", "尚未配置 DeepSeek API Key。请在本机运行「配置DeepSeek密钥.cmd」。", 503)
-        body = {"model": self.model, "messages": [{"role": "system", "content": PROMPTS[stage]},
+        body = {"model": self.model, "messages": [{"role": "system", "content": prompt or PROMPTS[stage]},
                 {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
                 "response_format": {"type": "json_object"}, "thinking": {"type": "disabled"},
-                "temperature": 0.55 if stage == "generate" else 0.1,
-                "max_tokens": {"generate": 4400, "review": 900, "route": 600, "answer": 2200}[stage]}
+                "temperature": {"generate": 0.55, "general": 0.6}.get(stage, 0.1),
+                "max_tokens": {"generate": 4400, "review": 900, "route": 600, "answer": 2200,
+                               "general": 1800}[stage]}
         req = Request(ENDPOINT, data=json.dumps(body).encode(), headers={
             "Content-Type": "application/json", "Authorization": "Bearer " + key}, method="POST")
         for attempt in range(2):

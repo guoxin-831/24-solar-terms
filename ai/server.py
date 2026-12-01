@@ -15,7 +15,7 @@ from urllib.request import urlopen
 from .deepseek import ServiceError
 from .engine import Engine
 from .knowledge import ROOT
-from .prompts import LABELS, PROMPTS
+from .prompts import GENERAL, LABELS, PROMPTS
 from .storage import pack
 
 WEB = ROOT / "web"
@@ -152,7 +152,8 @@ class Handler(BaseHTTPRequestHandler):
                 page = record.get("url") or record.get("related_url")
                 return dict(**record, access_url=app.kb.source_pages.get(page,page))
         if path == "/api/prompts":
-            return [{"stage":s, "label":LABELS[s], "template":p} for s,p in PROMPTS.items()]
+            return [{"stage":s, "label":LABELS[s], "template":p} for s,p in PROMPTS.items()] + \
+                   [{"stage":"general", "label":LABELS["general"], "template":GENERAL}]
         if path == "/api/workbench":
             return dict(status=self.status(), audit=app.kb.report, catalog=db.catalog(app.version),
                         reviews=db.review_list(app.version), job=db.last_job())

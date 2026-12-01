@@ -6,8 +6,8 @@ import uuid
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 from .deepseek import DeepSeek, ServiceError
-from .knowledge import FIELDS, MISSING, Knowledge, digest
-from .prompts import PROMPTS
+from .knowledge import MISSING, Knowledge, digest
+from .prompts import GENERAL, PROMPTS
 from .storage import Storage
 
 
@@ -85,8 +85,8 @@ class Engine:
     def user_lock(self, owner):
         return self.user_locks[hash(owner) % len(self.user_locks)]
 
-    def call(self, stage, payload, trace):
-        obj, meta = self.model.call(stage, payload)
+    def call(self, stage, payload, trace, prompt=None):
+        obj, meta = self.model.call(stage, payload, prompt)
         trace.append(meta)
         return obj
 
@@ -117,50 +117,13 @@ class Engine:
             return answer
 
     def answer(self, question, page_term, ctx, trace):
-        explicit = [tid for tid,name in self.kb.ids.items() if name in question]
-        route = self.call("route", {"question":question, "page_term":page_term, "context":ctx,
-                          "catalog":self.kb.ids, "fields":FIELDS}, trace)
-        if type(route.get("relevant")) is not bool or not isinstance(route.get("terms"),list) or not isinstance(route.get("fields"),list):
-            raise ServiceError("model_format", "DeepSeek 未能识别检索范围，请重试。")
-        missing = dict(text=MISSING,cites=[],kind="uncovered")
-        if not route["relevant"] and not explicit:
-            return missing, ctx["focus"]
-        terms = [t for t in route["terms"] if isinstance(t,str) and t in self.kb.ids]
-        ids = list(dict.fromkeys(explicit + terms))
-        query = route.get("query") if isinstance(route.get("query"),str) else question
-        if route.get("all") is True:
-            ids = list(self.kb.ids)
-        else:
-            if not explicit:
-                for tid in self.kb.entity_matches(question):
-                    if tid not in ids:
-                        ids.append(tid)
-            ids = ids or ([page_term] if page_term in self.kb.ids else ctx["focus"]) or list(self.kb.ids)
-        fields = [f for f in route["fields"] if isinstance(f,str) and f in FIELDS]
-        records = self.kb.retrieve(ids, fields)
-        evidence = {r["ref"]:r for r in records}
-        material = model_evidence(records)
-        task = dict(original=question, query=query, context=ctx, evidence=material)
-        focus = explicit or (ids if len(ids) <= 6 else ctx["focus"])
-        for _ in range(2):
-            try:
-                draft = self.call("answer", task, trace)
-                if draft.get("covered") is False:
-                    return missing, focus
-                if draft.get("covered") is not True:
-                    raise QualityError("缺少覆盖判定")
-                answer = cited_passage(draft, evidence)
-                reviewed = self.call("review", dict(task="对话", original=question, query=query,
-                                     draft=draft, evidence=material), trace)
-                report = grade(reviewed)
-                if reviewed.get("insufficient") is True:
-                    return missing, focus
-                if report["passed"]:
-                    return dict(**answer, kind="answer"), focus
-                task["feedback"] = report["issues"]
-            except QualityError as exc:
-                task["feedback"] = [str(exc)]
-        raise ServiceError("quality", "回答未通过引文或内容复核，请重新提问。", 422)
+        draft = self.call("general", {"question": question, "page_term": page_term, "context": ctx},
+                          trace, GENERAL)
+        text = draft.get("text") if isinstance(draft, dict) else None
+        if not isinstance(text, str) or not text.strip():
+            raise ServiceError("model_format", "DeepSeek 未返回可读的回答，请重试。")
+        explicit = [tid for tid, name in self.kb.ids.items() if name in question]
+        return dict(text=text.strip()[:3200], cites=[], kind="general"), explicit or ctx["focus"]
 
     def generate(self, tid):
         records = self.kb.retrieve([tid], [])

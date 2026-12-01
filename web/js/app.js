@@ -222,6 +222,23 @@ const MAP_ALL_PROVINCES = [...new Set(
   SEASONS.flatMap(s => MAP_SEASONS[s.key].bands.flatMap(b => b.provinces))
 )].sort((a, b) => b.length - a.length);
 
+/* 地域对照取点：南北跨度覆盖寒温带到热带，用于比较日出、昼长与季候 */
+const COMPARE_CITIES = [
+  { name: '漠河', province: '黑龙江', lng: 122.50, lat: 53.40 },
+  { name: '哈尔滨', province: '黑龙江', lng: 126.53, lat: 45.80 },
+  { name: '乌鲁木齐', province: '新疆', lng: 87.62, lat: 43.82 },
+  { name: '北京', province: '北京', lng: 116.43, lat: 39.92 },
+  { name: '西安', province: '陕西', lng: 108.94, lat: 34.34 },
+  { name: '上海', province: '上海', lng: 121.47, lat: 31.23 },
+  { name: '武汉', province: '湖北', lng: 114.30, lat: 30.60 },
+  { name: '杭州', province: '浙江', lng: 120.15, lat: 30.27 },
+  { name: '成都', province: '四川', lng: 104.07, lat: 30.67 },
+  { name: '拉萨', province: '西藏', lng: 91.11, lat: 29.65 },
+  { name: '昆明', province: '云南', lng: 102.71, lat: 25.04 },
+  { name: '广州', province: '广东', lng: 113.26, lat: 23.13 },
+  { name: '三亚', province: '海南', lng: 109.51, lat: 18.25 }
+];
+
 /* ---------- 基础工具 ---------- */
 
 function esc(s) {
@@ -393,6 +410,7 @@ let todayTimer;
 
 function refreshToday() {
   window.clearTimeout(todayTimer);
+  refreshTodayPanel();
   const slot = document.getElementById('today-term');
   if (!slot) return;
 
@@ -427,15 +445,401 @@ function sectionCover() {
 
   return `
     <section class="panel panel-cover" data-season="" data-title="封面">
+      <span class="cover-stars" aria-hidden="true"></span>
+      <span class="cover-sun" aria-hidden="true"></span>
+      <div class="cover-moon" aria-hidden="true">
+        <svg viewBox="-50 -50 100 100">
+          <defs>
+            <radialGradient id="moon-lit-grad" cx="38%" cy="34%" r="74%">
+              <stop offset="0%" stop-color="#fdf6e3"/>
+              <stop offset="52%" stop-color="#f0e4c7"/>
+              <stop offset="100%" stop-color="#c9ba97"/>
+            </radialGradient>
+            <radialGradient id="moon-dark-grad" cx="42%" cy="38%" r="72%">
+              <stop offset="0%" stop-color="#252b38"/>
+              <stop offset="100%" stop-color="#12161f"/>
+            </radialGradient>
+            <filter id="moon-soft" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation=".7"/>
+            </filter>
+            <clipPath id="moon-disc"><circle r="44"/></clipPath>
+          </defs>
+          <circle r="44" fill="url(#moon-dark-grad)"/>
+          <g clip-path="url(#moon-disc)">
+            <path id="moon-lit" class="moon-lit" fill="url(#moon-lit-grad)" filter="url(#moon-soft)" d=""/>
+            <g fill="#8a8068" opacity=".18">
+              <circle cx="-17" cy="-12" r="6.2"/>
+              <circle cx="-8" cy="11" r="4.6"/>
+              <circle cx="15" cy="-20" r="3.4"/>
+              <circle cx="18" cy="14" r="5.4"/>
+              <circle cx="2" cy="27" r="3"/>
+              <circle cx="-25" cy="18" r="2.6"/>
+              <circle cx="27" cy="-5" r="2.2"/>
+              <circle cx="-3" cy="-27" r="2"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <span class="cover-side cover-side-left" aria-hidden="true">春生夏长</span>
+      <span class="cover-side cover-side-right" aria-hidden="true">秋收冬藏</span>
+      <svg class="cover-stamp" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <filter id="seal-rough" x="-8%" y="-8%" width="116%" height="116%">
+            <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="9" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8"/>
+          </filter>
+          <mask id="seal-cut">
+            <rect width="100" height="100" fill="#fff"/>
+            <g fill="#000" font-family="STKaiti, KaiTi, 'Kaiti SC', serif" font-size="33" text-anchor="middle">
+              <text x="69" y="44">顺</text>
+              <text x="69" y="80">天</text>
+              <text x="31" y="44">应</text>
+              <text x="31" y="80">时</text>
+            </g>
+            <circle cx="17" cy="19" r="2.4" fill="#000"/>
+            <circle cx="85" cy="78" r="1.8" fill="#000"/>
+            <circle cx="80" cy="14" r="1.2" fill="#000"/>
+          </mask>
+        </defs>
+        <rect x="5" y="5" width="90" height="90" rx="2" fill="#a9432f" filter="url(#seal-rough)" mask="url(#seal-cut)"/>
+        <rect x="11" y="11" width="78" height="78" fill="none" stroke="#f7f3ea" stroke-width="1.1" opacity=".32" mask="url(#seal-cut)"/>
+      </svg>
       <div class="cover-inner">
         <p class="eyebrow anim-item" style="--i:0">中国人的时间智慧</p>
         <h2 class="cover-title anim-item" style="--i:1">二十四节气</h2>
-        <p class="cover-desc anim-item" style="--i:2">以太阳黄经为序，串联气候、物候、习俗与诗文<br>循着交付资料，走近一年的二十四个节点</p>
-        <div id="today-term" class="anim-item" style="--i:3" aria-live="polite"></div>
+        <div class="cover-ornament anim-item" style="--i:2" aria-hidden="true"><i></i><b></b><i></i></div>
+        <p class="cover-desc anim-item" style="--i:3">以太阳黄经为序，串联气候、物候、习俗与诗文<br>循着交付资料，走近一年的二十四个节点</p>
+        <div id="today-term" class="anim-item" style="--i:4" aria-live="polite"></div>
       </div>
       <div class="term-strip" aria-hidden="true"><div class="term-strip-track">${strip}${strip}</div></div>
+      <p class="moon-caption" id="moon-label"></p>
       <p class="scroll-hint">向下滚动</p>
     </section>`;
+}
+
+/* ---------- 今日仪表盘 ---------- */
+
+function sectionToday() {
+  return `
+    <section class="panel panel-today" data-season="" data-title="今日">
+      <div class="today-dash">
+        <header class="today-dash-head anim-item" style="--i:0">
+          <div>
+            <p class="eyebrow">TODAY · 顺天应时</p>
+            <div class="dash-date">
+              <span class="dash-day" id="dash-day">—</span>
+              <div class="dash-date-meta">
+                <span class="dash-week" id="dash-week">正在读取今日</span>
+                <span class="dash-lunar" id="dash-lunar"></span>
+              </div>
+            </div>
+          </div>
+          <p class="dash-note">昼看日行，夜观月相<br>顺时起居，不违农时</p>
+        </header>
+        <div class="dash-grid anim-item" id="dash-grid" style="--i:1"></div>
+        <p class="dash-foot anim-item" style="--i:2">节气以太阳黄经每十五度划分，全国同一时刻交节
+          <a class="text-link" href="#/compare">看同一天南北的差别 →</a></p>
+      </div>
+    </section>`;
+}
+
+function dashCards(now, period, term, progress) {
+  if (!term || !progress) {
+    return `<article class="dash-card dash-wide"><span class="dash-k">今日</span>
+      <p class="dash-empty">交节资料尚未覆盖，暂无法计算今日节气。</p></article>`;
+  }
+
+  const terms = store.terms || [];
+  const next = terms[(terms.indexOf(term) + 1) % terms.length];
+  const sun = solarDay(now, 39.92, 116.43);
+  const moon = moonInfo(now);
+  const age = moon.phase * MOON_SYNODIC;
+  const toFull = ((0.5 - moon.phase + 1) % 1) * MOON_SYNODIC;
+  const houText = term.phenology[progress.hou] ? stripHou(term.phenology[progress.hou]) : '';
+  const food = term.foods[0] || '';
+  const custom = term.customs[0] ? customLabel(term.customs[0]) : '';
+
+  return `
+    <article class="dash-card dash-term">
+      <span class="dash-k">当前节气</span>
+      <div class="dash-term-row">
+        <span class="dash-term-name">${esc(term.name)}</span>
+        <span class="dash-long">太阳黄经 ${Math.round(solarLongitude(now))}°</span>
+      </div>
+      <span class="dash-hou">${HOU_LABELS[progress.hou]} · ${esc(houText || '候应资料未覆盖')}</span>
+      <div class="dash-bar" role="progressbar" aria-label="节气进度" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="${Math.round(progress.ratio * 100)}"><i style="width:${(progress.ratio * 100).toFixed(1)}%"></i></div>
+      <span class="dash-sub">${esc(dateTimeText(period.current.start))} 交节 ｜ 已过 ${Math.floor(progress.daysIn)} 天，距${esc(next?.name || '下一节气')}剩 ${Math.ceil(progress.daysLeft)} 天</span>
+    </article>
+
+    <article class="dash-card">
+      <span class="dash-k">太阳 · 北京 39.9°N</span>
+      <dl class="dash-sun">
+        <div><dt>日出</dt><dd>${clockText(sun.sunrise)}</dd></div>
+        <div><dt>日落</dt><dd>${clockText(sun.sunset)}</dd></div>
+        <div><dt>昼长</dt><dd>${spanText(sun.dayLength)}</dd></div>
+        <div><dt>正午高度</dt><dd>${sun.noonAltitude.toFixed(1)}°</dd></div>
+      </dl>
+    </article>
+
+    <article class="dash-card">
+      <span class="dash-k">下一节气</span>
+      <span class="dash-strong">${esc(next?.name || '—')}</span>
+      <span class="dash-sub">${esc(dateTimeText(period.nextAt))} 交节${next?.sun ? ` ｜ 黄经 ${esc(next.sun)}°` : ''}</span>
+      <span class="dash-count">还有 ${countdownText(period.nextAt - now.getTime())}</span>
+    </article>
+
+    <article class="dash-card">
+      <span class="dash-k">月相</span>
+      <span class="dash-strong">${moon.name}<em>${Math.round(moon.illum * 100)}%</em></span>
+      <span class="dash-sub">月龄 ${age.toFixed(1)} 天 ｜ ${toFull < 0.6 ? '今夜满月' : `距满月 ${Math.round(toFull)} 天`}</span>
+    </article>
+
+    <article class="dash-card">
+      <span class="dash-k">今日食俗</span>
+      <span class="dash-food">${food ? noteHtml(food, 'food-label', foodLabel(food)) : '资料未覆盖'}</span>
+      <span class="dash-sub">${custom ? `习俗 · ${esc(custom)}` : '循时而食'}</span>
+    </article>`;
+}
+
+function refreshTodayPanel() {
+  const grid = document.getElementById('dash-grid');
+  if (!grid) return;
+
+  const now = new Date();
+  const period = solarTermPeriod(store.termTimes);
+  const term = getCurrentTerm(store.terms, period);
+  const progress = termProgress(period);
+  const key = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${period.current?.start || ''}`;
+
+  if (grid.dataset.key !== key) {
+    grid.dataset.key = key;
+    const dayEl = document.getElementById('dash-day');
+    const weekEl = document.getElementById('dash-week');
+    const lunarEl = document.getElementById('dash-lunar');
+    if (dayEl) dayEl.textContent = pad2(now.getDate());
+    if (weekEl) weekEl.textContent = `${now.getFullYear()} 年 ${now.getMonth() + 1} 月 · 星期${'日一二三四五六'[now.getDay()]}`;
+    if (lunarEl) {
+      const lunar = lunarDateText(now);
+      lunarEl.textContent = lunar ? `农历${lunar}` : '';
+    }
+    grid.innerHTML = dashCards(now, period, term, progress);
+  }
+
+  const bar = grid.querySelector('.dash-bar i');
+  if (bar && progress) bar.style.width = `${(progress.ratio * 100).toFixed(1)}%`;
+}
+
+/* ---------- 昼夜与月相 ---------- */
+
+const THEME_KEY = 'solar-terms-theme';
+let skyTimer;
+
+/** 太阳 6 时东升、18 时西落；夜间按 18 时到次日 6 时推进 */
+function skyProgress(date) {
+  const h = date.getHours() + date.getMinutes() / 60;
+  const isDay = h >= 6 && h < 18;
+  const dayT = Math.min(1, Math.max(0, (h - 6) / 12));
+  const nightH = h >= 18 ? h - 18 : h + 6;
+  const nightT = Math.min(1, Math.max(0, nightH / 12));
+  return { h, isDay, dayT, nightT };
+}
+
+const MOON_SYNODIC = 29.530588853;
+
+/** 以 2000-01-06 18:14 UTC 的朔为基准推算月相与照亮比例 */
+function moonInfo(date) {
+  const knownNew = Date.UTC(2000, 0, 6, 18, 14);
+  const days = (date.getTime() - knownNew) / 86400000;
+  let phase = (days / MOON_SYNODIC) % 1;
+  if (phase < 0) phase += 1;
+  const illum = (1 - Math.cos(Math.PI * 2 * phase)) / 2;
+
+  let name = '残月';
+  if (phase < 0.03 || phase >= 0.97) name = '新月';
+  else if (phase < 0.24) name = '娥眉月';
+  else if (phase < 0.26) name = '上弦月';
+  else if (phase < 0.47) name = '盈凸月';
+  else if (phase < 0.53) name = '满月';
+  else if (phase < 0.74) name = '亏凸月';
+  else if (phase < 0.76) name = '下弦月';
+  return { phase, illum, name };
+}
+
+/** 农历日：初一、廿三这类写法 */
+function cnLunarDay(d) {
+  const n = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  if (d <= 10) return `初${n[d - 1]}`;
+  if (d < 20) return `十${n[d - 11]}`;
+  if (d === 20) return '二十';
+  if (d < 30) return `廿${n[d - 21]}`;
+  return '三十';
+}
+
+/** 用浏览器内置中国农历输出，日号转成汉字 */
+function lunarDateText(date) {
+  try {
+    const s = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', { month: 'long', day: 'numeric' }).format(date);
+    const m = /^(.+?月)(\d{1,2})日?$/.exec(s);
+    return m ? m[1] + cnLunarDay(+m[2]) : s;
+  } catch (e) {
+    return '';
+  }
+}
+
+/** 用「亮侧半圆 + 椭圆晨昏线」拼出真实盈亏形状 */
+function moonPath(phase) {
+  const R = 44;
+  const c = Math.cos(phase * Math.PI * 2);
+  const rx = Math.max(0.01, Math.abs(c) * R);
+  const waxing = phase < 0.5;
+  const outerSweep = waxing ? 1 : 0;
+  const innerSweep = waxing ? (c > 0 ? 0 : 1) : (c > 0 ? 1 : 0);
+  return `M0 ${-R} A${R} ${R} 0 0 ${outerSweep} 0 ${R} A${rx} ${R} 0 0 ${innerSweep} 0 ${-R} Z`;
+}
+
+/* ---------- 天文计算：太阳黄经与日出日落 ---------- */
+
+/** 太阳视黄经（度），低精度公式，误差约 0.01 度 */
+function solarLongitude(date) {
+  const n = (date.getTime() - Date.UTC(2000, 0, 1, 12)) / 86400000;
+  const L = 280.460 + 0.9856474 * n;
+  const g = (357.528 + 0.9856003 * n) * Math.PI / 180;
+  const lambda = L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g);
+  return ((lambda % 360) + 360) % 360;
+}
+
+/** NOAA 近似：以北京时间返回某地当日日出、日落、昼长与正午太阳高度 */
+function solarDay(date, lat, lng) {
+  const rad = Math.PI / 180;
+  const day = Math.round((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) -
+    Date.UTC(date.getFullYear(), 0, 1)) / 86400000) + 1;
+  const g = 2 * Math.PI / 365 * (day - 1 + 0.5);
+  const eqtime = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) -
+    0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) -
+    0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) -
+    0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const cosHa = Math.cos(90.833 * rad) / (Math.cos(lat * rad) * Math.cos(decl)) -
+    Math.tan(lat * rad) * Math.tan(decl);
+  const ha = Math.acos(Math.max(-1, Math.min(1, cosHa))) / rad;
+  const sunrise = (720 - 4 * (lng + ha) - eqtime + 480 + 1440) % 1440;
+  const sunset = (720 - 4 * (lng - ha) - eqtime + 480 + 1440) % 1440;
+  return {
+    sunrise,
+    sunset,
+    dayLength: (sunset - sunrise + 1440) % 1440,
+    noonAltitude: 90 - Math.abs(lat - decl / rad)
+  };
+}
+
+function clockText(minutes) {
+  const total = Math.round(minutes) % 1440;
+  return `${pad2(Math.floor(total / 60))}:${pad2(total % 60)}`;
+}
+
+function spanText(minutes) {
+  const total = Math.round(Math.abs(minutes));
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  return h ? `${h} 时 ${m} 分` : `${m} 分`;
+}
+
+function dateTimeText(value) {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return '';
+  return `${d.getMonth() + 1}月${d.getDate()}日 ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+
+function countdownText(ms) {
+  const total = Math.max(0, Math.round(ms / 60000));
+  const d = Math.floor(total / 1440);
+  const h = Math.floor((total % 1440) / 60);
+  const m = total % 60;
+  if (d > 0) return `${d} 天 ${h} 小时`;
+  if (h > 0) return `${h} 小时 ${m} 分`;
+  return `${m} 分`;
+}
+
+/** 当前节气已过多久：进度、距下一节气、处第几候 */
+function termProgress(period, now = Date.now()) {
+  const startAt = period?.current?.at;
+  const endAt = period?.nextAt;
+  if (!Number.isFinite(startAt) || !Number.isFinite(endAt) || endAt <= startAt) return null;
+  const ratio = Math.min(1, Math.max(0, (now - startAt) / (endAt - startAt)));
+  return {
+    startAt,
+    endAt,
+    ratio,
+    daysIn: (now - startAt) / 86400000,
+    daysLeft: Math.max(0, (endAt - now) / 86400000),
+    hou: Math.min(2, Math.floor(ratio * 3))
+  };
+}
+
+function updateSky() {
+  const cover = document.querySelector('.panel-cover');
+  if (!cover) return;
+  const now = new Date();
+  const { h, isDay, dayT, nightT } = skyProgress(now);
+  const nightTheme = document.body.classList.contains('theme-night');
+
+  /* 白昼模式始终留一轮太阳；入夜后停在地平线附近、光色转淡 */
+  const sunT = isDay ? dayT : (h < 6 ? 0.06 : 0.94);
+  cover.style.setProperty('--sun-x', `${12 + sunT * 76}%`);
+  cover.style.setProperty('--sun-y', `${46 - Math.sin(Math.PI * sunT) * 22}%`);
+  cover.style.setProperty('--sun-op', nightTheme ? '0' : (isDay ? '1' : '.55'));
+
+  const moon = moonInfo(now);
+  cover.style.setProperty('--moon-x', `${isDay ? 76 : 14 + nightT * 72}%`);
+  cover.style.setProperty('--moon-y', `${isDay ? 24 : 58 - Math.sin(Math.PI * nightT) * 32}%`);
+  const lit = cover.querySelector('#moon-lit');
+  if (lit) lit.setAttribute('d', moonPath(moon.phase));
+
+  const label = cover.querySelector('#moon-label');
+  if (label) {
+    const age = moon.phase * MOON_SYNODIC;
+    const toFull = ((0.5 - moon.phase + 1) % 1) * MOON_SYNODIC;
+    const full = new Date(now.getTime() + toFull * 86400000);
+    const fullText = toFull < 0.6 ? '就在今日' : `${full.getMonth() + 1}月${full.getDate()}日`;
+    const lunar = lunarDateText(now);
+    label.textContent = [
+      `${lunar ? `农历${lunar}` : '今夜月相'} · ${moon.name} ${Math.round(moon.illum * 100)}%`,
+      `月龄 ${age.toFixed(1)} 天 · 下次满月 ${fullText}`,
+      '朔望月 29.53 天，盈亏源于日月黄经差'
+    ].join('\n');
+  }
+
+  refreshTodayPanel();
+}
+
+function applyTheme(night) {
+  document.body.classList.toggle('theme-night', night);
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.textContent = night ? '昼' : '夜';
+    btn.setAttribute('aria-pressed', String(night));
+    btn.setAttribute('aria-label', night ? '切换到白昼模式' : '切换到黑夜模式');
+  }
+  updateSky();
+}
+
+function initTheme() {
+  let night = false;
+  try { night = localStorage.getItem(THEME_KEY) === 'night'; } catch (e) {}
+  applyTheme(night);
+
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const next = !document.body.classList.contains('theme-night');
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next ? 'night' : 'day'); } catch (e) {}
+    });
+  }
+
+  window.clearInterval(skyTimer);
+  skyTimer = window.setInterval(updateSky, 60000);
 }
 
 /* ---------- 四季板块 ---------- */
@@ -504,9 +908,18 @@ function sectionFeatures() {
             <span class="feature-no">二</span>
             <span class="feature-main">
               <span class="feature-name">节气问答</span>
-              <span class="feature-desc">按节气查物候、食俗与地方习俗，阅读原文出处</span>
+              <span class="feature-desc">节气、时令与传统文化的各种问题，都可以直接提问</span>
             </span>
             <span class="feature-count">${termCount ? `${cnNum(termCount)} 条记录` : '数据未就绪'}</span>
+            <span class="feature-arrow">→</span>
+          </a>
+          <a class="feature-card anim-item" style="--i:4" href="#/compare">
+            <span class="feature-no">三</span>
+            <span class="feature-main">
+              <span class="feature-name">地域对比</span>
+              <span class="feature-desc">同一天南北两地的日出、昼长、正午太阳与季候物候</span>
+            </span>
+            <span class="feature-count">${cnNum(COMPARE_CITIES.length)} 座城</span>
             <span class="feature-arrow">→</span>
           </a>
         </div>
@@ -674,6 +1087,134 @@ function mapTermLinks(key) {
 function defaultMapSeason() {
   const t = getCurrentTerm(store.terms) || (store.terms || [])[0];
   return t && MAP_SEASONS[t.season] ? t.season : 'spring';
+}
+
+/* ---------- 地域对比 ---------- */
+
+function cityByName(name) {
+  return COMPARE_CITIES.find(c => c.name === name) || COMPARE_CITIES[0];
+}
+
+/** 当前季节里该省所属的季候带 */
+function seasonBandOf(province, seasonKey) {
+  const s = MAP_SEASONS[seasonKey] || MAP_SEASONS.spring;
+  const band = s.bands.find(b => b.provinces.includes(province));
+  return band ? band.label : '季候过渡带';
+}
+
+/** 附近同季物候意象：六百里内取最近一处 */
+function nearbyScene(city, seasonKey) {
+  const rad = Math.PI / 180;
+  const distance = mark => {
+    const dLat = (mark.lat - city.lat) * rad;
+    const dLng = (mark.lng - city.lng) * rad;
+    const h = Math.sin(dLat / 2) ** 2 +
+      Math.cos(city.lat * rad) * Math.cos(mark.lat * rad) * Math.sin(dLng / 2) ** 2;
+    return 6371 * 2 * Math.asin(Math.sqrt(h));
+  };
+  let best = null;
+  (MAP_SEASONS[seasonKey]?.marks || []).forEach(mark => {
+    const dist = distance(mark);
+    if (dist < 600 && (!best || dist < best.dist)) best = { mark, dist };
+  });
+  return best;
+}
+
+function cmpSceneHtml(scene) {
+  const image = SCENE_IMAGES[scene.mark.name] || scene.mark.scene;
+  return `<figure class="cmp-scene">
+      <img src="img/scenes/${image}.jpg" alt="${esc(scene.mark.name)}意象" width="640" height="400" loading="lazy">
+      <figcaption>${esc(scene.mark.place)} · ${esc(scene.mark.name)}（约 ${Math.round(scene.dist)} 公里）</figcaption>
+    </figure>`;
+}
+
+function sectionCompare() {
+  const seasonKey = (getCurrentTerm(store.terms) || {}).season || 'spring';
+  const seasonCn = (SEASONS.find(s => s.key === seasonKey) || {}).cn || '春';
+  const options = active => COMPARE_CITIES.map(c =>
+    `<option value="${esc(c.name)}"${c.name === active ? ' selected' : ''}>${esc(c.name)} · ${esc(c.province)}</option>`).join('');
+
+  return `
+    <section class="panel subpage-panel">
+      <div class="subpage compare-page">
+        <a class="back-link" href="#cover">← 返回总览</a>
+        <header class="subpage-head">
+          <p class="eyebrow">REGIONAL CONTRAST</p>
+          <h2 class="subpage-title">同一天，不同的山河</h2>
+          <p class="subpage-desc">节气同刻交节，天光与季候却南北各异。选两处地方，看这一天的太阳与物候。</p>
+        </header>
+        <div class="cmp-controls">
+          <label class="cmp-pick"><span>甲地</span><select id="cmp-a">${options('北京')}</select></label>
+          <span class="cmp-vs" aria-hidden="true">对</span>
+          <label class="cmp-pick"><span>乙地</span><select id="cmp-b">${options('广州')}</select></label>
+        </div>
+        <div class="cmp-board" id="cmp-board" data-season="${esc(seasonKey)}"></div>
+        <p class="cmp-note">节气按太阳黄经每十五度划分，全国同一时刻交节；此处的差异来自纬度与地理，不是交节时刻的差别。日出日落按 NOAA 近似公式以北京时间计，季候带取当前节气所属的「${esc(seasonCn)}」。</p>
+      </div>
+    </section>`;
+}
+
+function renderCompareBoard(aName, bName) {
+  const board = document.getElementById('cmp-board');
+  if (!board) return;
+  const now = new Date();
+  const seasonKey = board.dataset.season || 'spring';
+  const a = cityByName(aName);
+  const b = cityByName(bName);
+  const sunA = solarDay(now, a.lat, a.lng);
+  const sunB = solarDay(now, b.lat, b.lng);
+  const bandA = seasonBandOf(a.province, seasonKey);
+  const bandB = seasonBandOf(b.province, seasonKey);
+  const sceneA = nearbyScene(a, seasonKey);
+  const sceneB = nearbyScene(b, seasonKey);
+
+  const rows = [
+    ['纬度', `${a.lat.toFixed(1)}°N`, `${b.lat.toFixed(1)}°N`],
+    ['经度', `${a.lng.toFixed(1)}°E`, `${b.lng.toFixed(1)}°E`],
+    ['日出', clockText(sunA.sunrise), clockText(sunB.sunrise)],
+    ['日落', clockText(sunA.sunset), clockText(sunB.sunset)],
+    ['昼长', spanText(sunA.dayLength), spanText(sunB.dayLength)],
+    ['正午太阳高度', `${sunA.noonAltitude.toFixed(1)}°`, `${sunB.noonAltitude.toFixed(1)}°`],
+    ['季候带', bandA, bandB],
+    ['附近物候', sceneA ? sceneA.mark.name : '—', sceneB ? sceneB.mark.name : '—']
+  ];
+
+  const diff = Math.abs(sunA.dayLength - sunB.dayLength);
+  const longer = sunA.dayLength >= sunB.dayLength ? a : b;
+  const shorter = longer === a ? b : a;
+  const earlier = sunA.sunrise <= sunB.sunrise ? a : b;
+  const gap = Math.abs(sunA.sunrise - sunB.sunrise);
+  const altGap = Math.abs(sunA.noonAltitude - sunB.noonAltitude);
+  const dayText = diff < 1
+    ? '两地的昼长几乎相同'
+    : `这一天，${longer.name}的昼比${shorter.name}长 ${spanText(diff)}`;
+  const riseText = gap < 1 ? '日出几乎同时' : `日出${earlier.name}早 ${spanText(gap)}`;
+
+  board.innerHTML = `
+    <div class="cmp-head">
+      <span class="cmp-k">同一天</span>
+      <span class="cmp-place">${esc(a.name)}<small>${esc(a.province)}</small></span>
+      <span class="cmp-place">${esc(b.name)}<small>${esc(b.province)}</small></span>
+    </div>
+    ${rows.map(([k, x, y]) => `
+      <div class="cmp-row"><span class="cmp-k">${esc(k)}</span><span>${esc(x)}</span><span>${esc(y)}</span></div>`).join('')}
+    <p class="cmp-summary">${esc(dayText)}；${esc(riseText)}；正午太阳高度相差 ${altGap.toFixed(1)}°。</p>
+    ${sceneA || sceneB ? `<div class="cmp-scenes">${sceneA ? cmpSceneHtml(sceneA) : '<span></span>'}${sceneB ? cmpSceneHtml(sceneB) : '<span></span>'}</div>` : ''}
+    <p class="cmp-season">同一日期下，${esc(bandA)}与${esc(bandB)}并存——节气给的是太阳的位置，山河给出的是各自的回答。</p>
+  `;
+}
+
+function renderComparePage() {
+  setSeason(null);
+  const container = document.getElementById('scroll-container');
+  container.innerHTML = sectionCompare();
+  const a = document.getElementById('cmp-a');
+  const b = document.getElementById('cmp-b');
+  if (!a || !b) return;
+  const paint = () => renderCompareBoard(a.value, b.value);
+  a.addEventListener('change', paint);
+  b.addEventListener('change', paint);
+  paint();
 }
 
 function sectionMap() {
@@ -1447,6 +1988,7 @@ function renderScrollPage() {
   const container = document.getElementById('scroll-container');
   const panels = [
     sectionCover(),
+    sectionToday(),
     sectionMap(),
     ...SEASONS.map(sectionSeason),
     sectionFeatures(),
@@ -1857,6 +2399,7 @@ function buildRegionKgGraph(region) {
       </div>
       <div class="kg-graph-scroll">
         <svg class="kg-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(region.label)}地区关系图谱">
+          <g class="kg-region-outline" aria-hidden="true"></g>
           <circle class="kg-ring" cx="${CX}" cy="${CY}" r="258"/>
           <circle class="kg-ring subtle" cx="${CX}" cy="${CY}" r="202"/>
           <g>${edges.join('')}</g>
@@ -1871,6 +2414,74 @@ function buildRegionKgGraph(region) {
         </svg>
       </div>
     </div>`;
+}
+
+/* ---------- 地区图谱底图：取省域轮廓作淡墨背景 ---------- */
+
+const PROVINCE_ADCODE = { promise: null };
+function loadProvinceAdcode() {
+  if (!PROVINCE_ADCODE.promise) {
+    PROVINCE_ADCODE.promise = loadChinaGeo().then(geo => {
+      const map = new Map();
+      (geo.features || []).forEach(feature => {
+        const p = feature.properties || {};
+        if (p.adcode && p.name) map.set(shortProvince(p.name), String(p.adcode));
+      });
+      return map;
+    }).catch(error => {
+      PROVINCE_ADCODE.promise = null;
+      throw error;
+    });
+  }
+  return PROVINCE_ADCODE.promise;
+}
+
+function outlineRings(geo) {
+  const rings = [];
+  (geo.features || []).forEach(feature => {
+    const geometry = feature.geometry;
+    if (!geometry) return;
+    if (geometry.type === 'Polygon') rings.push(...geometry.coordinates);
+    else if (geometry.type === 'MultiPolygon') geometry.coordinates.forEach(poly => rings.push(...poly));
+  });
+  return rings.filter(ring => ring.length > 2);
+}
+
+/** 经纬度按等距圆柱投影转成 SVG 路径，保持省域原本形状 */
+function outlinePath(geo) {
+  const rings = outlineRings(geo);
+  if (!rings.length) return '';
+  const points = rings.flat();
+  const midLat = points.reduce((sum, p) => sum + p[1], 0) / points.length;
+  const k = Math.cos(midLat * Math.PI / 180);
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  rings.forEach(ring => ring.forEach(([lng, lat]) => {
+    const x = lng * k, y = -lat;
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+    if (y < minY) minY = y;
+    if (y > maxY) maxY = y;
+  }));
+  const spanX = maxX - minX || 1, spanY = maxY - minY || 1;
+  const scale = Math.min(620 / spanX, 500 / spanY);
+  const ox = 500 - (minX + spanX / 2) * scale;
+  const oy = 320 - (minY + spanY / 2) * scale;
+  return rings.map(ring => 'M' + ring.map(([lng, lat]) =>
+    `${(lng * k * scale + ox).toFixed(1)} ${(-lat * scale + oy).toFixed(1)}`).join('L') + 'Z').join('');
+}
+
+async function paintRegionOutline(container, label) {
+  const holder = container.querySelector('.kg-region-outline');
+  if (!holder) return;
+  try {
+    const adcodes = await loadProvinceAdcode();
+    const adcode = adcodes.get(label);
+    if (!adcode) return;
+    const d = outlinePath(await loadProvinceGeo(adcode));
+    if (d && holder.isConnected) holder.innerHTML = `<path d="${d}"/>`;
+  } catch (error) {
+    /* 轮廓仅作背景，加载失败时保留原有图谱 */
+  }
 }
 
 function regionPickerHtml(regions, activeLabel) {
@@ -2039,7 +2650,7 @@ function renderRelations(selectedId) {
 
   bindKgTabs(container, cur.id);
   bindRegionChips(container, cur.id);
-  if (regionMode) bindRegionGraph(container);
+  if (regionMode) { bindRegionGraph(container); paintRegionOutline(container, region.label); }
   else bindKgGraph(container);
 }
 
@@ -2141,6 +2752,7 @@ function render() {
     cover:     renderScrollPage,
     overview:  renderScrollPage,
     atlas:     renderAtlasPage,
+    compare:   renderComparePage,
     term:      () => renderTermDetail(param),
     relations: () => renderRelations(param),
     qa:        () => renderQa(param),
@@ -2154,12 +2766,14 @@ function render() {
   container.style.scrollBehavior = 'auto';
   container.scrollTop = 0;
   container.style.scrollBehavior = '';
+  updateSky();
 }
 
 /* ---------- 启动 ---------- */
 
 async function init() {
   initBgLayer();
+  initTheme();
   store = await loadAllData();
   renderDataStatus(store);
 

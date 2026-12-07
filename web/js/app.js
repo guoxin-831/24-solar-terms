@@ -491,10 +491,10 @@ function sectionCover() {
           <mask id="seal-cut">
             <rect width="100" height="100" fill="#fff"/>
             <g fill="#000" font-family="STKaiti, KaiTi, 'Kaiti SC', serif" font-size="33" text-anchor="middle">
-              <text x="69" y="44">顺</text>
-              <text x="69" y="80">天</text>
-              <text x="31" y="44">应</text>
-              <text x="31" y="80">时</text>
+              <text x="69" y="44">时</text>
+              <text x="69" y="80">序</text>
+              <text x="31" y="44">知</text>
+              <text x="31" y="80">微</text>
             </g>
             <circle cx="17" cy="19" r="2.4" fill="#000"/>
             <circle cx="85" cy="78" r="1.8" fill="#000"/>
@@ -505,11 +505,12 @@ function sectionCover() {
         <rect x="11" y="11" width="78" height="78" fill="none" stroke="#f7f3ea" stroke-width="1.1" opacity=".32" mask="url(#seal-cut)"/>
       </svg>
       <div class="cover-inner">
-        <p class="eyebrow anim-item" style="--i:0">中国人的时间智慧</p>
-        <h2 class="cover-title anim-item" style="--i:1">二十四节气</h2>
+        <p class="eyebrow anim-item" style="--i:0">中国人的时间智慧 · 二十四节气</p>
+        <h2 class="cover-title anim-item" style="--i:1">时序知微</h2>
         <div class="cover-ornament anim-item" style="--i:2" aria-hidden="true"><i></i><b></b><i></i></div>
-        <p class="cover-desc anim-item" style="--i:3">以太阳黄经为序，串联气候、物候、习俗与诗文<br>循着交付资料，走近一年的二十四个节点</p>
-        <div id="today-term" class="anim-item" style="--i:4" aria-live="polite"></div>
+        <p class="cover-motto anim-item" style="--i:3">察时序之变，知天地精微</p>
+        <p class="cover-desc anim-item" style="--i:4">以太阳黄经为序，串联气候、物候、习俗与诗文<br>循着交付资料，走近一年的二十四个节点</p>
+        <div id="today-term" class="anim-item" style="--i:5" aria-live="polite"></div>
       </div>
       <div class="term-strip" aria-hidden="true"><div class="term-strip-track">${strip}${strip}</div></div>
       <p class="moon-caption" id="moon-label"></p>
@@ -525,7 +526,7 @@ function sectionToday() {
       <div class="today-dash">
         <header class="today-dash-head anim-item" style="--i:0">
           <div>
-            <p class="eyebrow">TODAY · 顺天应时</p>
+            <p class="eyebrow">TODAY · 时序知微</p>
             <div class="dash-date">
               <span class="dash-day" id="dash-day">—</span>
               <div class="dash-date-meta">
@@ -538,7 +539,8 @@ function sectionToday() {
         </header>
         <div class="dash-grid anim-item" id="dash-grid" style="--i:1"></div>
         <p class="dash-foot anim-item" style="--i:2">节气以太阳黄经每十五度划分，全国同一时刻交节
-          <a class="text-link" href="#/compare">看同一天南北的差别 →</a></p>
+          <a class="text-link" href="#/compare">看同一天南北的差别 →</a>
+          <a class="text-link" href="#/seals">集今日节气印章 →</a></p>
       </div>
     </section>`;
 }
@@ -920,6 +922,15 @@ function sectionFeatures() {
               <span class="feature-desc">同一天南北两地的日出、昼长、正午太阳与季候物候</span>
             </span>
             <span class="feature-count">${cnNum(COMPARE_CITIES.length)} 座城</span>
+            <span class="feature-arrow">→</span>
+          </a>
+          <a class="feature-card anim-item" style="--i:5" href="#/seals">
+            <span class="feature-no">四</span>
+            <span class="feature-main">
+              <span class="feature-name">节气集章</span>
+              <span class="feature-desc">一节气一印，逢交节盖下当日朱印，集满自己的二十四印</span>
+            </span>
+            <span class="feature-count">二十四印</span>
             <span class="feature-arrow">→</span>
           </a>
         </div>
@@ -2723,6 +2734,419 @@ function emptyState(title) {
     </div>`;
 }
 
+/* ---------- 节气集章 ---------- */
+
+const SEAL_KEY = 'solar-terms-seals';
+
+/* 每个节气一枚专属肖形：草木、云雨、虫鸟、日月与器物 */
+const SEAL_ICONS = {
+  '立春': '<path d="M0 20V-1" stroke="#000" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M0 6C-11 4-15-6-6-11C-1-13 0-5 0 6Z" fill="#000"/><path d="M1-2C10-6 15-16 5-19C1-20 0-11 1-2Z" fill="#000"/><path d="M-13 20H13" stroke="#000" stroke-width="1.8" stroke-linecap="round"/>',
+  '雨水': '<path d="M-16 2C-16-5-10-9-5-8C-3-15 6-17 10-11C16-11 19-6 17-2Z" fill="#000"/><circle cx="-8" cy="10" r="2.2" fill="#000"/><circle cx="0" cy="16" r="2.2" fill="#000"/><circle cx="8" cy="9" r="2.2" fill="#000"/>',
+  '惊蛰': '<ellipse cx="0" cy="3" rx="7.5" ry="11" fill="#000"/><circle cx="0" cy="-11" r="4.2" fill="#000"/><path d="M-2-14L-8-20M2-14L8-20" stroke="#000" stroke-width="1.6" stroke-linecap="round"/><path d="M-7-3L-14-7M-7 3L-14 7M-6 9L-12 13M7-3L14-7M7 3L14 7M6 9L12 13" stroke="#000" stroke-width="1.6" stroke-linecap="round"/>',
+  '春分': '<path d="M0-14C8-12 12-4 10 4L22 14L6 12L0 20L-6 12L-22 14L-10 4C-12-4-8-12 0-14Z" fill="#000"/>',
+  '清明': '<path d="M-16-18C-6-12 2-2 7 20" stroke="#000" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="-10" cy="-8" rx="5" ry="2.2" transform="rotate(-35 -10 -8)" fill="#000"/><ellipse cx="-2" cy="-1" rx="5" ry="2.2" transform="rotate(-20 -2 -1)" fill="#000"/><ellipse cx="4" cy="7" rx="5" ry="2.2" transform="rotate(10 4 7)" fill="#000"/><ellipse cx="-6" cy="4" rx="4.6" ry="2" transform="rotate(-10 -6 4)" fill="#000"/>',
+  '谷雨': '<path d="M0 20V-18" stroke="#000" stroke-width="2" stroke-linecap="round"/><g fill="#000"><ellipse cx="-4" cy="-12" rx="4" ry="2.2" transform="rotate(-35 -4 -12)"/><ellipse cx="4" cy="-12" rx="4" ry="2.2" transform="rotate(35 4 -12)"/><ellipse cx="-4" cy="-4" rx="4" ry="2.2" transform="rotate(-35 -4 -4)"/><ellipse cx="4" cy="-4" rx="4" ry="2.2" transform="rotate(35 4 -4)"/><ellipse cx="-4" cy="4" rx="4" ry="2.2" transform="rotate(-35 -4 4)"/><ellipse cx="4" cy="4" rx="4" ry="2.2" transform="rotate(35 4 4)"/></g>',
+  '立夏': '<path d="M0 4C-15 4-19-6-9-13C-3-17 3-17 9-13C19-6 15 4 0 4Z" fill="#000"/><path d="M0 4V20" stroke="#000" stroke-width="2" stroke-linecap="round"/><path d="M-12 18H12" stroke="#000" stroke-width="1.6" stroke-linecap="round"/>',
+  '小满': '<path d="M0 20V-16" stroke="#000" stroke-width="2" stroke-linecap="round"/><g fill="#000"><ellipse cx="-3.4" cy="-11" rx="3.4" ry="1.9" transform="rotate(-30 -3.4 -11)"/><ellipse cx="3.4" cy="-11" rx="3.4" ry="1.9" transform="rotate(30 3.4 -11)"/><ellipse cx="-3.6" cy="-4" rx="3.6" ry="2" transform="rotate(-30 -3.6 -4)"/><ellipse cx="3.6" cy="-4" rx="3.6" ry="2" transform="rotate(30 3.6 -4)"/><ellipse cx="-3.4" cy="3" rx="3.4" ry="1.9" transform="rotate(-30 -3.4 3)"/><ellipse cx="3.4" cy="3" rx="3.4" ry="1.9" transform="rotate(30 3.4 3)"/></g>',
+  '芒种': '<path d="M0 20C-1 8-8 0-16-6M0 20C0 6-2-6-6-14M0 20C1 8 8 0 15-5" stroke="#000" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-14 20H14" stroke="#000" stroke-width="1.6" stroke-linecap="round"/>',
+  '夏至': '<circle r="8.5" fill="#000"/><g stroke="#000" stroke-width="2" stroke-linecap="round"><path d="M0-13V-20M0 13V20M-13 0H-20M13 0H20M-9.2-9.2L-14-14M9.2 9.2L14 14M-9.2 9.2L-14 14M9.2-9.2L14-14"/></g>',
+  '小暑': '<path d="M0 18L-16-7A18 18 0 0 1 16-7Z" fill="#000"/><path d="M0 18L-8-3M0 18L0-11M0 18L8-3" stroke="#fff" stroke-width="1.4"/><circle cx="0" cy="18" r="2.4" fill="#fff"/>',
+  '大暑': '<ellipse cx="0" cy="4" rx="6.5" ry="11" fill="#000"/><circle cx="0" cy="-9" r="3.6" fill="#000"/><path d="M-6-2C-16-8-18 2-13 8M6-2C16-8 18 2 13 8" stroke="#000" stroke-width="2" fill="none"/><path d="M-2-12L-6-18M2-12L6-18" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>',
+  '立秋': '<path d="M0-20C8-16 14-8 13 0C12 9 5 15 0 20C-5 15-12 9-13 0C-14-8-8-16 0-20Z" fill="#000"/><path d="M0-16V20M0 2L-7 9M0 2L7 9M0-6L-6-1M0-6L6-1" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>',
+  '处暑': '<path d="M-16 0C-16-7-10-11-5-10C-3-17 6-19 10-13C16-13 19-8 17-4H-16Z" fill="#000"/><path d="M-14 9H8M-6 15H16" stroke="#000" stroke-width="2" stroke-linecap="round"/>',
+  '白露': '<path d="M0-19C5-11 11-3 11 3A11 11 0 0 1-11 3C-11-3-5-11 0-19Z" fill="#000"/><path d="M-14 17C-10 14-6 14-2 17M2 17C6 14 10 14 14 17" stroke="#000" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  '秋分': '<path d="M5-17A16 16 0 1 0 5 17A13 13 0 1 1 5-17Z" fill="#000"/><circle cx="14" cy="-8" r="1.8" fill="#000"/><circle cx="17" cy="3" r="1.3" fill="#000"/>',
+  '寒露': '<g fill="#000"><circle cx="0" cy="-9" r="4"/><circle cx="8.6" cy="-2.8" r="4"/><circle cx="5.3" cy="7.3" r="4"/><circle cx="-5.3" cy="7.3" r="4"/><circle cx="-8.6" cy="-2.8" r="4"/><circle r="4.6"/></g>',
+  '霜降': '<circle cx="0" cy="4" r="12" fill="#000"/><path d="M0-20V-9" stroke="#000" stroke-width="2.2" stroke-linecap="round"/><path d="M-8-8L0-12L8-8L0-4Z" fill="#000"/><path d="M8-13C14-15 17-11 16-7C12-7 9-9 8-13Z" fill="#000"/>',
+  '立冬': '<path d="M-16 2C-16 14-8 20 0 20C8 20 16 14 16 2Z" fill="#000"/><path d="M-10 2L-8-4M-4 2L-2-5M2 2L3-5M8 2L8-4" stroke="#fff" stroke-width="1.5"/>',
+  '小雪': '<g stroke="#000" stroke-width="1.8" stroke-linecap="round"><path d="M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5M0-10L-3-12M0-10L3-12M0 10L-3 12M0 10L3 12M-8.7-5L-10.7-2M-8.7-5L-9.4-8M8.7 5L10.7 2M8.7 5L9.4 8M-8.7 5L-9.4 8M-8.7 5L-10.7 2M8.7-5L9.4-8M8.7-5L10.7-2"/></g>',
+  '大雪': '<path d="M-20 14L-7-8L1 4L9-12L21 14Z" fill="#000"/><path d="M-12 2L-7-8L-2 0M8-4L9-12L13-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+  '冬至': '<path d="M-16 6H16C16 14 9 18 0 18C-9 18-16 14-16 6Z" fill="#000"/><circle cx="-8" cy="-4" r="5" fill="#000"/><circle cx="3" cy="-8" r="5" fill="#000"/><circle cx="10" cy="-1" r="4.4" fill="#000"/><path d="M-8 11H8" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>',
+  '小寒': '<path d="M-20 14C-8 10-2 0 4-10C8-16 14-18 19-16" stroke="#000" stroke-width="2.2" fill="none" stroke-linecap="round"/><g fill="#000"><circle cx="-8.5" cy="-2" r="2"/><circle cx="-13.5" cy="-1" r="2"/><circle cx="-11" cy="-6" r="2"/><circle cx="-11" cy="2.5" r="2"/><circle cx="-6" cy="-5" r="2"/><circle cx="8" cy="-11" r="1.8"/><circle cx="5" cy="-8" r="1.8"/><circle cx="11" cy="-8" r="1.8"/><circle cx="8" cy="-4.5" r="1.8"/></g>',
+  '大寒': '<path d="M0-19L16-10V10L0 19L-16 10V-10Z" fill="none" stroke="#000" stroke-width="2"/><path d="M0-19V19M-16-10L16 10M-16 10L16-10M0-8L-7-12M0-8L7-12M0 8L-7 12M0 8L7 12" stroke="#000" stroke-width="1.4" stroke-linecap="round"/>'
+};
+
+function sealRecords() {
+  try {
+    const data = JSON.parse(localStorage.getItem(SEAL_KEY) || '{}');
+    return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+  } catch (error) {
+    return {};
+  }
+}
+
+function saveSeal(id) {
+  const records = sealRecords();
+  records[id] = new Date().toISOString();
+  try { localStorage.setItem(SEAL_KEY, JSON.stringify(records)); } catch (error) { /* 隐私模式下仅本次有效 */ }
+}
+
+function sealDateText(iso) {
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? '' : `${date.getFullYear()}.${pad2(date.getMonth() + 1)}.${pad2(date.getDate())}`;
+}
+
+/* ---------- 印章册页：本机照片 ---------- */
+
+const SEAL_PHOTO_KEY = 'solar-terms-seal-photos';
+const SEAL_PHOTO_MAX = 6;
+
+function sealPhotoStore() {
+  try {
+    const data = JSON.parse(localStorage.getItem(SEAL_PHOTO_KEY) || '{}');
+    return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+  } catch (error) {
+    return {};
+  }
+}
+
+function saveSealPhotos(termId, list) {
+  const all = sealPhotoStore();
+  all[termId] = list;
+  try {
+    localStorage.setItem(SEAL_PHOTO_KEY, JSON.stringify(all));
+    return true;
+  } catch (error) {
+    window.alert('本机浏览器存储空间不足，请先移除部分图片再试。');
+    return false;
+  }
+}
+
+/** 压到 1000px 内再存，避免 localStorage 很快占满 */
+function readPhoto(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('read'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('decode'));
+      img.onload = () => {
+        const scale = Math.min(1, 1000 / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', .82));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function albumPhotoMarkup(photo) {
+  return `<figure class="album-photo" data-id="${esc(photo.id)}"
+      style="left:${Number(photo.x) || 0}%;top:${Number(photo.y) || 0}%;width:${Number(photo.w) || 34}%">
+      <img src="${photo.src}" alt="节气照片" draggable="false">
+      <button type="button" class="photo-del" aria-label="移除图片">×</button>
+      <span class="photo-handle" aria-hidden="true"></span>
+    </figure>`;
+}
+
+/** 一枚印章：朱底、节气肖形、镂空节气名与毛边 */
+function sealStampSvg(term, index, scope) {
+  const uid = `seal-${scope}-${term.id}`;
+  return `<svg class="seal-svg" viewBox="0 0 108 108" role="img" aria-label="${esc(term.name)}印章">
+    <defs>
+      <filter id="${uid}-rough" x="-12%" y="-12%" width="124%" height="124%">
+        <feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="3" seed="${index * 7 + 5}"/>
+        <feDisplacementMap in="SourceGraphic" scale="2.4"/>
+      </filter>
+      <mask id="${uid}-cut">
+        <rect width="108" height="108" fill="#fff"/>
+        <g transform="translate(54 35)">${SEAL_ICONS[term.name] || ''}</g>
+        <text x="54" y="94" fill="#000" font-family="STKaiti, KaiTi, 'Kaiti SC', serif"
+          font-size="27" letter-spacing="1" text-anchor="middle">${esc(term.name)}</text>
+        <rect x="9" y="9" width="90" height="90" fill="none" stroke="#000" stroke-width="1.6" opacity=".6"/>
+      </mask>
+    </defs>
+    <rect x="4" y="4" width="100" height="100" rx="3" fill="currentColor" filter="url(#${uid}-rough)" mask="url(#${uid}-cut)"/>
+  </svg>`;
+}
+
+function renderSealsPage() {
+  const terms = store.terms || [];
+  const period = solarTermPeriod(store.termTimes);
+  const current = getCurrentTerm(terms, period);
+  const progress = termProgress(period);
+  const records = sealRecords();
+  const total = terms.length || 24;
+  const count = terms.filter(term => records[term.id]).length;
+  const collectedAt = current && records[current.id] ? sealDateText(records[current.id]) : '';
+  const houText = current && progress && current.phenology[progress.hou] ? stripHou(current.phenology[progress.hou]) : '';
+
+  const card = (term, index) => {
+    const collected = Boolean(records[term.id]);
+    const now = Boolean(current && term.id === current.id);
+    return `<a class="seal-card${collected ? ' is-collected' : ''}${now ? ' is-current' : ''}"
+      href="#/seal/${esc(term.id)}" data-seal="${esc(term.id)}">
+      <span class="seal-figure" style="--rot:${((index % 5) - 2) * 1.1}deg">${sealStampSvg(term, index, 'card')}</span>
+      <span class="seal-name">${esc(term.name)}</span>
+      <span class="seal-note">${collected ? '已集' : now ? '今日可集' : '待集'}</span>
+    </a>`;
+  };
+
+  const seasonBlock = season => {
+    const list = terms.filter(term => term.season === season.key);
+    if (!list.length) return '';
+    const got = list.filter(term => records[term.id]).length;
+    return `<section class="seal-season season-${season.key}">
+      <header class="seal-season-head">
+        <span class="seal-season-cn">${season.cn}</span>
+        <span class="seal-season-en">${season.en}</span>
+        <em>${got} / ${list.length}</em>
+      </header>
+      <div class="seal-grid">${list.map(term => card(term, terms.indexOf(term))).join('')}</div>
+    </section>`;
+  };
+
+  const nowBlock = current ? `<section class="seal-now">
+      <span class="seal-now-mark">${sealStampSvg(current, terms.indexOf(current), 'now')}</span>
+      <div class="seal-now-body">
+        <p class="seal-now-k">当下节气 · 北京时间</p>
+        <h3>${esc(current.name)}<span>${period.current ? esc(period.current.start.slice(5, 16).replace('T', ' ')) : ''} 交节</span></h3>
+        <p class="seal-now-desc">${esc(houText || '候应资料未覆盖')}</p>
+        ${collectedAt
+          ? `<span class="seal-done">已集此印 · ${esc(collectedAt)}</span>`
+          : `<button type="button" class="seal-stamp" id="stamp-now">盖下「${esc(current.name)}」之印</button>`}
+      </div>
+    </section>` : '';
+
+  const page = aiPage('节气集章', `<div class="seal-intro">
+      <div>
+        <p class="qa-kicker">SEAL OF THE SEASONS</p>
+        <p class="seal-lead">二十四节气，一节气一印。逢交节之时为当下盖一枚朱印；集满一年，便是一册自己的时序。点开任意印章，还可以放入自己的照片。</p>
+      </div>
+      <div class="seal-progress">
+        <span class="seal-count"><strong>${count}</strong><i>/ ${total}</i></span>
+        <span class="seal-bar"><b style="width:${total ? (count / total * 100).toFixed(1) : 0}%"></b></span>
+        <button type="button" class="seal-reset" id="seal-reset">清空集章</button>
+      </div>
+    </div>
+    ${nowBlock}
+    <div class="seal-book">${SEASONS.map(seasonBlock).join('')}</div>`);
+  page.classList.add('seals-page');
+
+  page.addEventListener('click', event => {
+    const reset = event.target.closest('#seal-reset');
+    if (reset) {
+      if (window.confirm('清空已经收集的节气印章？')) {
+        try { localStorage.removeItem(SEAL_KEY); } catch (error) { /* 忽略 */ }
+        renderSealsPage();
+      }
+      return;
+    }
+    const stamp = event.target.closest('#stamp-now');
+    if (stamp && current) {
+      saveSeal(current.id);
+      showSealGain(current, renderSealsPage);
+      return;
+    }
+  });
+}
+
+/** 盖印后明确告知：这枚印已经收入印章册 */
+function showSealGain(term, onClose) {
+  document.querySelector('.seal-gain')?.remove();
+  const terms = store.terms || [];
+  const records = sealRecords();
+  const count = terms.filter(item => records[item.id]).length;
+  const box = document.createElement('div');
+  box.className = 'seal-gain';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', `${term.name}印已收入印章册`);
+  box.innerHTML = `<div class="seal-gain-card">
+    <p class="seal-gain-kicker">SEAL ACQUIRED · 收入印章册</p>
+    <div class="seal-gain-mark">${sealStampSvg(term, terms.indexOf(term), 'gain')}</div>
+    <h3>${esc(term.name)}印</h3>
+    <p class="seal-gain-date">盖印于 ${sealDateText(new Date().toISOString())}</p>
+    <p class="seal-gain-count">已集 <strong>${count}</strong> / ${terms.length || 24}</p>
+    <div class="seal-gain-actions">
+      <a class="seal-gain-primary" href="#/seal/${esc(term.id)}">打开册页</a>
+      <button type="button" class="seal-gain-close">继续集章</button>
+    </div>
+  </div>`;
+  document.body.appendChild(box);
+  let closed = false;
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    document.removeEventListener('keydown', key);
+    box.remove();
+    if (onClose) onClose();
+  };
+  const key = event => { if (event.key === 'Escape') close(); };
+  box.querySelector('.seal-gain-close').addEventListener('click', close);
+  box.querySelector('.seal-gain-primary').addEventListener('click', () => {
+    closed = true;
+    document.removeEventListener('keydown', key);
+    box.remove();
+    if (location.hash === `#/seal/${term.id}` && onClose) onClose();
+  });
+  box.addEventListener('click', event => { if (event.target === box) close(); });
+  document.addEventListener('keydown', key);
+}
+
+/** 单枚印章的册页：放入照片，自由拖动与缩放 */
+function renderSealDetail(id) {
+  const terms = store.terms || [];
+  const term = terms.find(item => item.id === id);
+  if (!term) {
+    const page = aiPage('印章未找到', `<div class="empty-state"><h2>没有找到这枚印章</h2>
+      <p>请返回<a class="text-link" href="#/seals">印章册</a>重新选择。</p></div>`);
+    return;
+  }
+  const index = terms.indexOf(term);
+  const records = sealRecords();
+  const collected = Boolean(records[term.id]);
+  const period = solarTermPeriod(store.termTimes);
+  const current = getCurrentTerm(terms, period);
+  const isCurrent = Boolean(current && current.id === term.id);
+  const photos = collected ? (sealPhotoStore()[term.id] || []).slice(0, SEAL_PHOTO_MAX) : [];
+
+  const album = collected ? `<section class="seal-album-wrap">
+      <div class="seal-album-head">
+        <div>
+          <h4>我的册页</h4>
+          <p>为这枚${esc(term.name)}印添几张照片：拖动摆放，右下角缩放。</p>
+        </div>
+        <div class="seal-album-tools">
+          <label class="seal-upload">添加图片<input type="file" accept="image/*" multiple id="seal-file" hidden></label>
+          <button type="button" class="seal-reset" id="seal-clear-photos">清空图片</button>
+        </div>
+      </div>
+      <div class="seal-album" id="seal-album">
+        <span class="seal-album-seal" aria-hidden="true">${sealStampSvg(term, index, 'album')}</span>
+        <p class="seal-album-empty"${photos.length ? ' hidden' : ''}>还没有照片。点“添加图片”，把这一刻放进印章里。</p>
+        ${photos.map(albumPhotoMarkup).join('')}
+      </div>
+      <p class="seal-album-note">图片只保存在本机浏览器，不会上传服务器。</p>
+    </section>` : '';
+
+  const body = `<div class="seal-detail">
+    <div class="seal-detail-head">
+      <span class="seal-detail-mark">${sealStampSvg(term, index, 'detail')}</span>
+      <div class="seal-detail-body">
+        <p class="qa-kicker">${esc(term.seasonEn)} · ${esc(term.seasonCn)}</p>
+        <h3>${esc(term.name)}<span>印</span></h3>
+        <p class="seal-detail-state">${collected
+          ? `已于 ${sealDateText(records[term.id])} 收入印章册`
+          : isCurrent
+            ? '此印尚待收集，可在下方盖下当下之印。'
+            : '此印尚未收集。只有交节当令时可盖，待它再来。'}</p>
+        <div class="seal-detail-actions">
+          ${!collected && isCurrent ? `<button type="button" class="seal-stamp" id="stamp-detail">盖下「${esc(term.name)}」之印</button>` : ''}
+          <a class="seal-back" href="#/seals">← 返回印章册</a>
+          <a class="text-link" href="#/term/${esc(term.id)}">查看节气资料 →</a>
+        </div>
+      </div>
+    </div>
+    ${album || `<p class="seal-locked">收集此印后，可在这里放入自己的照片。</p>`}
+  </div>`;
+
+  const page = aiPage(`${term.name} · 印章`, body);
+  page.classList.add('seals-page');
+  page.addEventListener('click', event => {
+    if (event.target.closest('#stamp-detail')) {
+      saveSeal(term.id);
+      showSealGain(term, () => renderSealDetail(id));
+    }
+  });
+  if (collected) initSealAlbum(page, term, photos);
+}
+
+function initSealAlbum(page, term, initial) {
+  const album = page.querySelector('#seal-album');
+  if (!album) return;
+  let photos = initial.map(photo => ({ ...photo }));
+  const empty = album.querySelector('.seal-album-empty');
+  const persist = () => saveSealPhotos(term.id, photos);
+  const paint = () => {
+    album.querySelectorAll('.album-photo').forEach(node => node.remove());
+    album.insertAdjacentHTML('beforeend', photos.map(albumPhotoMarkup).join(''));
+    if (empty) empty.hidden = photos.length > 0;
+  };
+
+  const input = page.querySelector('#seal-file');
+  if (input) {
+    input.addEventListener('change', async () => {
+      const files = [...input.files].filter(file => file.type.startsWith('image/'));
+      const room = SEAL_PHOTO_MAX - photos.length;
+      if (room <= 0) {
+        window.alert(`每个节气最多放 ${SEAL_PHOTO_MAX} 张图片。`);
+        input.value = '';
+        return;
+      }
+      input.disabled = true;
+      for (const file of files.slice(0, room)) {
+        try {
+          const src = await readPhoto(file);
+          const n = photos.length;
+          photos.push({ id: `p${Date.now()}-${n}`, src, x: 8 + (n % 3) * 16, y: 10 + (n % 2) * 20, w: 34 });
+        } catch (error) { /* 跳过无法读取的图片 */ }
+      }
+      input.disabled = false;
+      input.value = '';
+      if (photos.length) {
+        if (persist()) paint();
+      }
+    });
+  }
+
+  page.querySelector('#seal-clear-photos')?.addEventListener('click', () => {
+    if (!photos.length || !window.confirm('清空这枚印章里的照片？')) return;
+    photos = [];
+    persist();
+    paint();
+  });
+
+  album.addEventListener('pointerdown', event => {
+    const figure = event.target.closest('.album-photo');
+    if (!figure) return;
+    const photo = photos.find(item => item.id === figure.dataset.id);
+    if (!photo) return;
+    if (event.target.closest('.photo-del')) {
+      photos = photos.filter(item => item.id !== photo.id);
+      persist();
+      paint();
+      return;
+    }
+    event.preventDefault();
+    const resizing = Boolean(event.target.closest('.photo-handle'));
+    const rect = album.getBoundingClientRect();
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const originX = photo.x;
+    const originY = photo.y;
+    const originW = photo.w;
+    figure.classList.add('is-active');
+    try { figure.setPointerCapture(event.pointerId); } catch (error) { /* 忽略 */ }
+
+    const move = ev => {
+      if (resizing) {
+        photo.w = Math.min(70, Math.max(12, originW + (ev.clientX - startX) / rect.width * 100));
+        figure.style.width = `${photo.w}%`;
+      } else {
+        photo.x = Math.min(100 - photo.w, Math.max(0, originX + (ev.clientX - startX) / rect.width * 100));
+        photo.y = Math.min(84, Math.max(0, originY + (ev.clientY - startY) / rect.height * 100));
+        figure.style.left = `${photo.x}%`;
+        figure.style.top = `${photo.y}%`;
+      }
+    };
+    const end = () => {
+      figure.classList.remove('is-active');
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', end);
+      window.removeEventListener('pointercancel', end);
+      persist();
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+  });
+}
+
 /* ---------- 路由 ---------- */
 
 function parseHash() {
@@ -2745,7 +3169,7 @@ function render() {
   dots.style.display = isScroll ? '' : 'none';
 
   document.querySelectorAll('[data-nav]').forEach(a => {
-    a.classList.toggle('active', a.dataset.nav === name);
+    a.classList.toggle('active', a.dataset.nav === (name === 'seal' ? 'seals' : name));
   });
 
   const views = {
@@ -2756,7 +3180,9 @@ function render() {
     term:      () => renderTermDetail(param),
     relations: () => renderRelations(param),
     qa:        () => renderQa(param),
-    studio:    renderStudio
+    studio:    renderStudio,
+    seals:     renderSealsPage,
+    seal:      () => renderSealDetail(param)
   };
 
   if (isScroll) setSeason(null);

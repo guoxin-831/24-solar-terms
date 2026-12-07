@@ -31,8 +31,8 @@
 .ai-qa-item h4 { font-size: 17px; }
 .ai-qa-item .reading-copy { font-size: 16px; }
 @media (max-width: 560px) {
-  .site-nav { gap: 12px; }
-  .site-nav a { margin-left: 0; white-space: nowrap; }
+  .site-nav { gap: 10px; }
+  .site-nav a { margin-left: 0; font-size: 12px; white-space: nowrap; }
   .brand { gap: 8px; }
   .ai-toolbar { gap: 8px; }
   .reading-switch { flex-wrap: wrap; gap: 10px; }

@@ -24,11 +24,7 @@ function renderEvidence(cites) {
     if (c.related_url) links.set(c.related_source, c.related_url);
   }
   return `<div class="passage-evidence"><p class="source-line"><strong>出处</strong>
-    ${[...links].map(([title,url]) => sourceLink(title,url)).join(' · ')}</p>
-    <details><summary>查看知识库原文</summary><dl>${cites.map(c =>
-      `<dt>${esc(c.name)} · ${esc(c.label)} <small><a href="/api/knowledge/evidence/${encodeURIComponent(c.ref)}"
-        target="_blank" rel="noopener">${esc(c.ref)}</a></small></dt><dd>${esc(c.quote)}</dd>`).join('')}
-    </dl></details></div>`;
+    ${[...links].map(([title,url]) => sourceLink(title,url)).join(' · ')}</p></div>`;
 }
 
 function passage(item) {
@@ -38,7 +34,7 @@ function passage(item) {
 function readingPanel(term) {
   return `<section class="reading-panel" data-term-reading="${esc(term.id)}" aria-label="${esc(term.name)}讲解">
     <div class="reading-bar"><div class="reading-switch" role="group" aria-label="讲解形式">
-    ${[['intro','节气介绍'],['broadcast','口播稿'],['qa','带出处问答']].map(([k,v],i)=>
+    ${[['intro','节气介绍'],['qa','带出处问答']].map(([k,v],i)=>
       `<button type="button" data-mode="${k}" aria-pressed="${i===0}">${v}</button>`).join('')}</div>
     <a class="text-link" href="#/qa/${esc(term.id)}">问问${esc(term.name)} →</a></div>
     <div class="reading-body" aria-live="polite">正在读取生成内容……</div></section>`;
@@ -107,19 +103,18 @@ async function renderQa(term) {
     <p class="qa-empty-desc">节气、物候、食俗、农事，或者任何你想知道的时令问题。</p>
     <div class="qa-suggest">${suggestions.map(q=>
       `<button type="button" class="qa-chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div></div>`;
-  const page = aiPage('节气问答', `<div class="qa-intro">
-      <div>
-        <p class="qa-kicker">ASK THE SEASONS</p>
-        <p class="qa-lead">春生夏长，秋收冬藏。关于节气与时令的问题，想到什么都可以直接问。</p>
-      </div>
-      <span class="qa-seal" aria-hidden="true">问四时</span>
-    </div>
-    <section class="qa-stage">
+  const page = aiPage('节气问答', `<section class="qa-stage">
       <div class="qa-topbar">
-        <label class="qa-session">对话 <select id="chat-select" aria-label="对话"></select></label>
-        <div class="qa-toolset">
-          <button type="button" class="qa-ghost" id="new-chat">新对话</button>
-          <button type="button" class="qa-ghost" id="delete-chat">删除此对话</button>
+        <div class="qa-title">
+          <strong>节气问答</strong>
+          <span>问四时 · 春生夏长，秋收冬藏，想到什么都可以直接问</span>
+        </div>
+        <div class="qa-bar-tools">
+          <label class="qa-session">对话 <select id="chat-select" aria-label="对话"></select></label>
+          <div class="qa-toolset">
+            <button type="button" class="qa-ghost" id="new-chat">新对话</button>
+            <button type="button" class="qa-ghost" id="delete-chat">删除此对话</button>
+          </div>
         </div>
       </div>
       <details class="ai-memory qa-memory"><summary>个人记忆 · 让 AI 记住你的表达偏好</summary>
@@ -222,71 +217,113 @@ async function renderQa(term) {
   } catch(e) { $('#chat-status').textContent=e.message; } finally { enabled(true); }
 }
 
-function scoreText(scores) {
-  return scores && Object.hasOwn(scores,'faithfulness')
-    ? `事实 ${scores.faithfulness}/5 · 切题 ${scores.relevance}/5 · 表达 ${scores.clarity}/5` : '引文或结构检查未通过';
-}
+const STUDIO_KINDS = [
+  ['moments', '朋友圈文案'],
+  ['article', '科普短文'],
+  ['poster', '海报题签'],
+  ['poem', '节气小诗']
+];
 
 async function renderStudio() {
-  const page = aiPage('AI 创作台', `<div class="ai-summary" aria-live="polite"></div>
-    <div class="ai-toolbar"><button type="button" class="ai-primary" id="batch-all" disabled>生成全部未入库节气</button>
-    <label>单个节气 <select id="batch-term">${termOptions()}</select></label>
-    <button type="button" class="ai-action" id="batch-one" disabled>为此节气生成新版</button>
-    <a class="text-link" href="/api/library" download="节气生成内容库.json">导出内容库</a></div>
-    <p class="ai-status" id="job-status" role="status"></p>
-    <p class="ai-status" id="action-status" role="alert"></p>
-    <h3>生成内容库</h3><div class="library-grid"></div>
-    <details class="studio-detail"><summary>知识库覆盖</summary><div id="audit"></div></details>
-    <details class="studio-detail"><summary>生成质量评估</summary><div id="reviews"></div></details>
-    <details class="studio-detail" id="prompt-detail"><summary>Prompt 模板库</summary><div id="prompts"></div></details>`);
-  const $=s=>page.querySelector(s);
-  const names=new Map((store.terms || []).map(t=>[t.id,t.name]));
-  let timer;
-  function jobText(job) {
-    if (!job) return '';
-    const states={running:'生成中',complete:'已完成',partial:'部分完成',interrupted:'服务曾中断，可继续生成'};
-    const current=(job.current||[]).map(t=>names.get(t)).join('、');
-    const fails=Object.entries(job.failures||{}).map(([t,msg])=>names.get(t)+' · '+msg);
-    return `${states[job.state] || job.state} ｜ 本次入库 ${job.succeeded.length}，已有 ${job.skipped}，共 ${job.total} 个节气。${current ? '正在处理'+current+'。' : ''} ${fails.join('　')}`;
-  }
-  async function refresh() {
-    clearTimeout(timer);
-    if (!page.isConnected) return;
+  const focus = (store.terms || []).find(t => t.id === (getCurrentTerm(store.terms || []) || {}).id) || (store.terms || [])[0];
+  const page = aiPage('AI 创作台', `
+    <div class="studio-intro">
+      <p class="qa-kicker">SOLAR TERMS STUDIO</p>
+      <p class="qa-lead">选一个节气，挑一种体裁，写一段可以马上用的时令文字。生成结果可复制，也可换一版再写。</p>
+    </div>
+    <section class="studio-shell">
+      <div class="studio-form">
+        <div class="studio-row">
+          <label class="studio-field"><span>节气</span>
+            <select id="studio-term">${termOptions(focus && focus.id)}</select>
+          </label>
+          <div class="studio-kinds" role="group" aria-label="创作体裁">
+            ${STUDIO_KINDS.map(([k, v], i) => `<button type="button" class="studio-kind${i === 0 ? ' is-active' : ''}" data-kind="${k}" aria-pressed="${i === 0}">${v}</button>`).join('')}
+          </div>
+        </div>
+        <label class="studio-field studio-note-field"><span>补充要求（选填）</span>
+          <textarea id="studio-note" maxlength="300" rows="2" placeholder="例如：适合公众号发布、提到春饼做法、语气轻快……"></textarea>
+        </label>
+        <div class="studio-actions">
+          <button type="button" class="studio-generate" id="studio-generate">开始创作</button>
+          <span class="ai-status" id="studio-status" role="status"></span>
+        </div>
+      </div>
+      <article class="studio-result" id="studio-result" hidden>
+        <div class="studio-result-head">
+          <div><span class="studio-result-kicker">创作结果</span><span class="studio-result-meta" id="studio-meta"></span></div>
+          <div class="studio-result-actions">
+            <button type="button" class="qa-ghost" id="studio-again">再写一版</button>
+            <button type="button" class="qa-ghost" id="studio-copy">复制</button>
+          </div>
+        </div>
+        <div class="studio-text" id="studio-text" aria-live="polite"></div>
+      </article>
+      <div class="studio-empty" id="studio-empty">
+        <span class="qa-empty-glyph" aria-hidden="true">创</span>
+        <p class="qa-empty-title">因时成文</p>
+        <p class="qa-empty-desc">选好节气与体裁，写一句要求，剩下的交给它。</p>
+      </div>
+    </section>`);
+  const $ = s => page.querySelector(s);
+  const terms = new Map((store.terms || []).map(t => [t.id, t.name]));
+  const kindNames = new Map(STUDIO_KINDS);
+  let kind = 'moments', pending = false, lastText = '';
+
+  page.querySelectorAll('.studio-kind').forEach(btn => {
+    btn.addEventListener('click', () => {
+      kind = btn.dataset.kind;
+      page.querySelectorAll('.studio-kind').forEach(b => {
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+    });
+  });
+
+  async function copyText() {
+    if (!lastText) return;
     try {
-      const {status,audit,catalog,reviews,job}=await solarApi('workbench');
+      await navigator.clipboard.writeText(lastText);
+      $('#studio-status').textContent = '已复制到剪贴板。';
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = lastText;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+      $('#studio-status').textContent = '已复制到剪贴板。';
+    }
+  }
+
+  async function create() {
+    if (pending) return;
+    const term = $('#studio-term').value;
+    const note = $('#studio-note').value.trim();
+    pending = true;
+    $('#studio-generate').disabled = true;
+    $('#studio-again').disabled = true;
+    $('#studio-status').textContent = '正在创作……';
+    try {
+      const data = await solarApi('create', { term, kind, note });
       if (!page.isConnected) return;
-      const count=Object.keys(catalog).length, running=job?.state==='running';
-      $('.ai-summary').textContent=`${status.model} · ${status.configured ? '密钥已配置' : '等待配置密钥'}　｜　已入库 ${count} / ${audit.terms} 个节气`;
-      $('#batch-all').disabled=running || !status.configured;
-      $('#batch-one').disabled=running || !status.configured;
-      $('#job-status').textContent=jobText(job);
-      $('.library-grid').innerHTML=[...names].map(([id,name])=>
-        `<a href="#/term/${esc(id)}" class="library-term"><strong>${esc(name)}</strong>
-          <small>${catalog[id] ? '已评估入库' : '待生成'}</small></a>`).join('');
-      $('#audit').innerHTML=`<p>${audit.terms} 个节气 · ${audit.field_records} 条字段资料 · ${audit.graph.relations} 条知识关系。
-        诗词补录 ${audit.poems_supplemented} 项。</p><p>${esc(audit.limits)}</p>
-        <ul class="audit-list">${audit.coverage.map(t=>`<li>${esc(t.name)}　${t.fields.length}/${Object.keys(audit.field_names).length} 类</li>`).join('')}</ul>
-        <p>字段包括${Object.values(audit.field_names).map(esc).join('、')}。</p>`;
-      $('#reviews').innerHTML=reviews.length ? reviews.map(r=>
-        `<details><summary>${esc(names.get(r.term))} · ${r.report.passed ? '通过' : '退回'} · ${esc(scoreText(r.report.scores))}</summary>
-          <p>${esc(r.created)} · 第 ${r.report.attempt} 稿</p>${(r.report.issues||[]).map(i=>`<p>${esc(i)}</p>`).join('')}</details>`).join('') : '<p>尚无评估记录。</p>';
-      if (running) timer=setTimeout(refresh,3000);
-    } catch(e) { $('#action-status').textContent=e.message; }
+      lastText = data.text;
+      $('#studio-text').textContent = data.text;
+      $('#studio-meta').textContent = `${terms.get(term) || ''} · ${kindNames.get(kind) || ''}${data.model ? ` · ${data.model}` : ''}`;
+      $('#studio-result').hidden = false;
+      $('#studio-empty').hidden = true;
+      $('#studio-status').textContent = '';
+    } catch (e) {
+      $('#studio-status').textContent = e.message;
+    } finally {
+      pending = false;
+      $('#studio-generate').disabled = false;
+      if ($('#studio-again')) $('#studio-again').disabled = false;
+    }
   }
-  async function start(body) {
-    $('#batch-all').disabled=true; $('#batch-one').disabled=true;
-    $('#action-status').textContent='';
-    try { await solarApi('batch',body); } catch(e) { $('#action-status').textContent=e.message; }
-    await refresh();
-  }
-  $('#batch-all').onclick=()=>start({});
-  $('#batch-one').onclick=()=>start({terms:[$('#batch-term').value],regenerate:true});
-  $('#prompt-detail').ontoggle=async e=>{
-    if (!e.target.open || $('#prompts').childElementCount) return;
-    try {
-      const prompts=await solarApi('prompts');
-      $('#prompts').innerHTML=prompts.map(p=>`<details><summary>${esc(p.label)}</summary><pre>${esc(p.template)}</pre></details>`).join('');
-    } catch(err) { $('#prompts').textContent=err.message; }
-  };
-  await refresh();
+
+  $('#studio-generate').onclick = create;
+  $('#studio-again').onclick = create;
+  $('#studio-copy').onclick = copyText;
 }
+

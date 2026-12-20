@@ -9,7 +9,13 @@ const DATA_PATHS = {
   terms: '/api/knowledge/terms',
   relations: '/api/knowledge/graph',
   termTimes: 'data/solar-term-times.json',
-  glossary: 'data/glossary.json'
+  glossary: 'data/glossary.json',
+  termPoems: 'data/term-poems.json',
+  book: 'data/book-excerpts.json',
+  hou: 'data/hou-notes.json',
+  kgExtra: 'data/kg-extra.json',
+  foodRecipes: 'data/food-recipes.json',
+  regionKnowledge: 'data/region-knowledge.json'
 };
 
 /* 交付数据用中文季节，前端内部用英文键驱动配色 */
@@ -206,26 +212,40 @@ function validateTerms(terms, rawList) {
 }
 
 async function loadAllData() {
-  const [termsRes, relRes, timesRes, glossRes] = await Promise.all([
-    fetchJson('terms'), fetchJson('relations'), fetchJson('termTimes'), fetchJson('glossary')
+  const [termsRes, relRes, timesRes, glossRes, poemRes, bookRes, houRes, extraRes, recipeRes, regionRes] = await Promise.all([
+    fetchJson('terms'), fetchJson('relations'), fetchJson('termTimes'), fetchJson('glossary'),
+    fetchJson('termPoems'), fetchJson('book'), fetchJson('hou'), fetchJson('kgExtra'), fetchJson('foodRecipes'), fetchJson('regionKnowledge')
   ]);
   const problems = [termsRes.error, relRes.error, timesRes.error].filter(Boolean);
   const kg = buildKg(relRes.data);
   const glossary = glossRes.data && typeof glossRes.data === 'object' ? glossRes.data : {};
+  const termPoems = poemRes.data && typeof poemRes.data === 'object' ? poemRes.data : {};
+  const bookRaw = bookRes.data && typeof bookRes.data === 'object' ? bookRes.data : null;
+  const bookExcerpts = bookRaw?.terms || {};
+  const bookNotes = Array.isArray(bookRaw?.notes) ? bookRaw.notes : [];
+  const houNotes = houRes.data && typeof houRes.data === 'object' ? houRes.data : {};
+  const extraRaw = extraRes.data && typeof extraRes.data === 'object' ? extraRes.data : {};
+  const kgExtra = {
+    source: extraRaw.source || '',
+    farmingNote: extraRaw.farmingNote || '',
+    similarityNote: extraRaw.similarityNote || '',
+    farming: extraRaw.farming && typeof extraRaw.farming === 'object' ? extraRaw.farming : {},
+    similarity: Array.isArray(extraRaw.similarity) ? extraRaw.similarity : []
+  };
+  const foodRecipes = recipeRes.data && typeof recipeRes.data.recipes === 'object' ? recipeRes.data.recipes : {};
+  const regionRaw = regionRes.data && typeof regionRes.data === 'object' ? regionRes.data : {};
+  const regionKnowledge = {
+    note: regionRaw.note || '',
+    fields: Array.isArray(regionRaw.fields) ? regionRaw.fields : [],
+    regions: regionRaw.regions && typeof regionRaw.regions === 'object' ? regionRaw.regions : {}
+  };
   const terms = Array.isArray(termsRes.data)
     ? termsRes.data.map((row, i) => normalizeTerm(row, i, kg)) : null;
   if (terms) problems.push(...validateTerms(terms, termsRes.data));
-  return { terms, kg, termTimes: timesRes.data, glossary, problems, counts: { terms: terms?.length || 0,
-    nodes: kg?.stats.nodes || 0, relations: kg?.stats.relations || 0 } };
+  const farmCount = Object.values(kgExtra.farming).reduce((sum, list) => sum + (Array.isArray(list) ? list.length : 0), 0);
+  const extraRelations = farmCount + kgExtra.similarity.length;
+  return { terms, kg, termTimes: timesRes.data, glossary, termPoems, bookExcerpts, bookNotes, houNotes, kgExtra, foodRecipes, regionKnowledge, problems, counts: { terms: terms?.length || 0,
+    nodes: kg?.stats.nodes || 0, relations: (kg?.stats.relations || 0) + extraRelations } };
 }
 
-/** 页脚状态行：数据接入情况一目了然 */
-function renderDataStatus(store) {
-  const el = document.getElementById('data-status');
-  if (!el) return;
-  const parts = [
-    `节气 ${cnNum(store.counts.terms)}`,
-    `知识关系 ${store.counts.relations ? cnNum(store.counts.relations) : '未就绪'}`
-  ];
-  el.textContent = parts.join(' ｜ ');
-}
+

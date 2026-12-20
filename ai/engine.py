@@ -1,4 +1,5 @@
 """Retrieve, generate, review, and publish content backed by verifiable citations."""
+import json
 import re
 import threading
 import traceback
@@ -6,8 +7,8 @@ import uuid
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 from .deepseek import DeepSeek, ServiceError
-from .knowledge import MISSING, Knowledge, digest
-from .prompts import GENERAL, PROMPTS
+from .knowledge import MISSING, ROOT, Knowledge, digest
+from .prompts import CREATE, GENERAL, PROMPTS
 from .storage import Storage
 
 
@@ -73,6 +74,22 @@ def model_evidence(records):
              "source":r["source"], **({"note":r["note"]} if r.get("note") else {})} for r in records]
 
 
+BOOK_PATH = ROOT / "web" / "data" / "book-excerpts.json"
+BOOK_CACHE = None
+
+
+def book_excerpts():
+    """《二十四节气百科全书》摘录，只读一次，供问答按节气检索。"""
+    global BOOK_CACHE
+    if BOOK_CACHE is None:
+        try:
+            with BOOK_PATH.open(encoding="utf-8") as f:
+                BOOK_CACHE = json.load(f)
+        except (OSError, ValueError):
+            BOOK_CACHE = {"terms": {}, "notes": []}
+    return BOOK_CACHE
+
+
 class Engine:
     def __init__(self, kb=None, db=None, model=None):
         self.kb = kb or Knowledge()
@@ -116,14 +133,75 @@ class Engine:
             self.db.remember(owner, sid, request, question, answer, focus, trace, preference)
             return answer
 
+    def book_material(self, question, page_term):
+        """按问题中提到的节气名或当前页面，取书中摘录与解读作为问答知识。"""
+        data = book_excerpts()
+        terms = data.get("terms") or {}
+        picked = []
+        page = str(page_term or "").strip()
+        if page in terms:
+            picked.append(page)
+        for tid, item in terms.items():
+            name = item.get("name") or ""
+            if name and name in question and tid not in picked:
+                picked.append(tid)
+        material = []
+        for tid in picked[:2]:
+            item = terms[tid]
+            entry = {"term": item.get("name", "")}
+            if item.get("explain"):
+                entry["explain"] = item["explain"]
+            if item.get("climate"):
+                entry["climate"] = item["climate"][:2]
+            if item.get("proverbs"):
+                entry["proverbs"] = item["proverbs"][:3]
+            material.append(entry)
+        notes = [{"title": n.get("name", ""), "text": n.get("text", "")}
+                 for n in (data.get("notes") or [])
+                 if (n.get("name") or "") and n["name"] in question][:2]
+        if not material and not notes:
+            return []
+        result = {"terms": material}
+        if notes:
+            result["notes"] = notes
+        return result
+
     def answer(self, question, page_term, ctx, trace):
-        draft = self.call("general", {"question": question, "page_term": page_term, "context": ctx},
-                          trace, GENERAL)
+        payload = {"question": question, "page_term": page_term, "context": ctx}
+        book = self.book_material(question, page_term)
+        if book:
+            payload["book"] = book
+        draft = self.call("general", payload, trace, GENERAL)
         text = draft.get("text") if isinstance(draft, dict) else None
         if not isinstance(text, str) or not text.strip():
             raise ServiceError("model_format", "DeepSeek 未返回可读的回答，请重试。")
         explicit = [tid for tid, name in self.kb.ids.items() if name in question]
         return dict(text=text.strip()[:3200], cites=[], kind="general"), explicit or ctx["focus"]
+
+    def create(self, term_id, kind, note=""):
+        """创作台：按节气资料与书中摘录生成指定体裁的成稿。"""
+        records = self.kb.retrieve([term_id], [])
+        material = [{"field": r["label"], "text": r["text"]} for r in records]
+        payload = {
+            "term": {"name": self.kb.ids[term_id], "records": material},
+            "kind": kind,
+            "note": note,
+        }
+        book = self.book_material("", term_id)
+        if book:
+            payload["book"] = book
+        trace = []
+        draft = self.call("general", payload, trace, CREATE)
+        text = draft.get("text") if isinstance(draft, dict) else None
+        if not isinstance(text, str) or not text.strip():
+            raise ServiceError("model_format", "DeepSeek 未返回可读的成稿，请重试。")
+        return {
+            "text": text.strip()[:4000],
+            "term": self.kb.ids[term_id],
+            "term_id": term_id,
+            "kind": kind,
+            "model": trace[-1]["model"] if trace else self.model.model,
+        }
 
     def generate(self, tid):
         records = self.kb.retrieve([tid], [])

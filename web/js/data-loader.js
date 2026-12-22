@@ -15,7 +15,9 @@ const DATA_PATHS = {
   hou: 'data/hou-notes.json',
   kgExtra: 'data/kg-extra.json',
   foodRecipes: 'data/food-recipes.json',
-  regionKnowledge: 'data/region-knowledge.json'
+  regionKnowledge: 'data/region-knowledge.json',
+  termTravel: 'data/term-travel.json',
+  provinceLisi: 'data/province-lisi.json'
 };
 
 /* 交付数据用中文季节，前端内部用英文键驱动配色 */
@@ -212,9 +214,9 @@ function validateTerms(terms, rawList) {
 }
 
 async function loadAllData() {
-  const [termsRes, relRes, timesRes, glossRes, poemRes, bookRes, houRes, extraRes, recipeRes, regionRes] = await Promise.all([
+  const [termsRes, relRes, timesRes, glossRes, poemRes, bookRes, houRes, extraRes, recipeRes, regionRes, travelRes, lisiRes] = await Promise.all([
     fetchJson('terms'), fetchJson('relations'), fetchJson('termTimes'), fetchJson('glossary'),
-    fetchJson('termPoems'), fetchJson('book'), fetchJson('hou'), fetchJson('kgExtra'), fetchJson('foodRecipes'), fetchJson('regionKnowledge')
+    fetchJson('termPoems'), fetchJson('book'), fetchJson('hou'), fetchJson('kgExtra'), fetchJson('foodRecipes'), fetchJson('regionKnowledge'), fetchJson('termTravel'), fetchJson('provinceLisi')
   ]);
   const problems = [termsRes.error, relRes.error, timesRes.error].filter(Boolean);
   const kg = buildKg(relRes.data);
@@ -239,12 +241,21 @@ async function loadAllData() {
     fields: Array.isArray(regionRaw.fields) ? regionRaw.fields : [],
     regions: regionRaw.regions && typeof regionRaw.regions === 'object' ? regionRaw.regions : {}
   };
+  const travelRaw = travelRes.data && typeof travelRes.data === 'object' ? travelRes.data : {};
+  const termTravel = travelRaw.terms && typeof travelRaw.terms === 'object' ? travelRaw.terms : {};
+  const lisiRaw = lisiRes.data && typeof lisiRes.data === 'object' ? lisiRes.data : {};
+  const provinceLisi = {
+    note: lisiRaw.note || '',
+    fields: Array.isArray(lisiRaw.fields) ? lisiRaw.fields : [],
+    terms: Array.isArray(lisiRaw.terms) ? lisiRaw.terms : [],
+    provinces: lisiRaw.provinces && typeof lisiRaw.provinces === 'object' ? lisiRaw.provinces : {}
+  };
   const terms = Array.isArray(termsRes.data)
     ? termsRes.data.map((row, i) => normalizeTerm(row, i, kg)) : null;
   if (terms) problems.push(...validateTerms(terms, termsRes.data));
   const farmCount = Object.values(kgExtra.farming).reduce((sum, list) => sum + (Array.isArray(list) ? list.length : 0), 0);
   const extraRelations = farmCount + kgExtra.similarity.length;
-  return { terms, kg, termTimes: timesRes.data, glossary, termPoems, bookExcerpts, bookNotes, houNotes, kgExtra, foodRecipes, regionKnowledge, problems, counts: { terms: terms?.length || 0,
+  return { terms, kg, termTimes: timesRes.data, glossary, termPoems, bookExcerpts, bookNotes, houNotes, kgExtra, foodRecipes, regionKnowledge, termTravel, provinceLisi, problems, counts: { terms: terms?.length || 0,
     nodes: kg?.stats.nodes || 0, relations: (kg?.stats.relations || 0) + extraRelations } };
 }
 

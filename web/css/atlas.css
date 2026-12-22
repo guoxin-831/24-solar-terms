@@ -50,6 +50,55 @@
 .atlas-panel button:focus-visible, .atlas-panel a:focus-visible { outline: 2px solid var(--atlas-accent); outline-offset: 3px; }
 .atlas-panel [data-map-reset] { padding: 8px 10px; border: 0; border-bottom: 1px solid var(--atlas-line); background: transparent; color: var(--atlas-accent); font: inherit; font-size: 11px; cursor: pointer; white-space: nowrap; }
 .atlas-panel .map-tools { display: flex; align-items: center; gap: 10px; }
+/* 节气墨色：拖动滑块切换二十四节气，地图按当令色与高程明暗换色 */
+.atlas-panel .map-ink-ctl {
+  display: inline-flex;
+  transition: opacity .25s var(--ease);
+  align-items: center;
+  gap: 7px;
+  padding: 4px 9px 4px 8px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .35);
+  cursor: pointer;
+  user-select: none;
+}
+body.theme-night .atlas-panel .map-ink-ctl { background: rgba(255, 255, 255, .04); }
+.atlas-panel.weather-layer .map-ink-ctl { opacity: .55; }
+.atlas-panel .map-ink-dot {
+  width: 9px; height: 9px; flex: none; border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 253, 246, .9), 0 1px 3px rgba(31, 29, 25, .18);
+  transition: background .35s var(--ease);
+}
+.atlas-panel .map-ink-term { display: inline-flex; align-items: baseline; gap: 4px; min-width: 60px; line-height: 1; }
+.atlas-panel .map-ink-term strong { font: 400 13px/1 var(--font-serif); letter-spacing: .08em; color: var(--ink); }
+.atlas-panel .map-ink-term em { font-style: normal; font-size: 9.5px; color: var(--ink-3); letter-spacing: .04em; }
+.atlas-panel #map-ink-range {
+  width: 104px; height: 14px; margin: 0;
+  accent-color: var(--ink-term, var(--atlas-accent));
+  cursor: pointer;
+}
+.atlas-panel .map-ink-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 1px 6px; border-left: 2px solid var(--ink-term, #527c68);
+  background: rgba(80, 93, 78, .07); color: var(--ink-2);
+  font-size: 10px; letter-spacing: .04em;
+}
+.atlas-panel .map-ink-chip i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.atlas-panel .map-ink-note { color: var(--ink-3); font-size: 9.5px; letter-spacing: .02em; }
+/* 宣纸墨粒：压在地图画布上，给地形添一层纸纹与墨晕边 */
+.atlas-panel .map-canvas { position: relative; }
+.atlas-panel .map-canvas::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 46%, transparent 58%, rgba(64, 74, 66, .10) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.26'/%3E%3C/svg%3E");
+  background-size: auto, 140px 140px;
+  mix-blend-mode: multiply;
+  opacity: .5;
+  border-radius: inherit;
+}
+body.theme-night .atlas-panel .map-canvas::after { mix-blend-mode: screen; opacity: .10; }
 .atlas-panel .map-weather-toggle {
   padding: 7px 12px;
   border: 1px solid var(--atlas-line);
@@ -84,7 +133,7 @@
 }
 .atlas-panel .map-weather-time { margin-left: auto; color: var(--ink-3); font-size: 10px; }
 .atlas-panel.weather-layer .map-weather { opacity: .35; }
-.atlas-panel .map-canvas { height: clamp(430px, 56vh, 640px); min-height: 0; touch-action: pan-y; }
+.atlas-panel .map-canvas { height: 480px; height: clamp(430px, 56vh, 640px); min-height: 320px; touch-action: pan-y; }
 .atlas-panel .map-canvas-wrap { position: relative; }
 .atlas-panel .map-weather { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
 .atlas-panel .map-drill-bar { position: absolute; top: 14px; left: 14px; z-index: 4; display: flex; align-items: center; gap: 12px;
@@ -158,6 +207,37 @@
 .atlas-panel .map-side .map-forecast .weather-range { font-size: 11px; }
 .atlas-panel .map-side .map-forecast .weather-source { font-size: 9px; line-height: 1.5; }
 .atlas-panel .map-aside { max-width: none; position: relative; isolation: isolate; padding: 0 0 4px; }
+/* 省份四立物候卡：点击省份后替换右侧季节说明 */
+.atlas-panel .map-province-panel { display: none; }
+.atlas-panel.is-province .map-province-panel { display: block; }
+.atlas-panel.is-province .map-season-note,
+.atlas-panel.is-province .scene-picker,
+.atlas-panel.is-province #map-scene-detail { display: none; }
+.atlas-panel .map-lisi-head { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.atlas-panel .map-lisi-kicker { margin-bottom: 4px; font-size: 10px; letter-spacing: .2em; color: var(--atlas-accent); }
+.atlas-panel .map-lisi-head h3 { font: 400 26px/1.3 var(--font-serif); letter-spacing: .1em; color: var(--ink); }
+.atlas-panel .map-lisi-head h3 small { margin-left: 10px; font: 400 12px var(--font-sans); letter-spacing: .06em; color: var(--ink-3); }
+.atlas-panel .map-lisi-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 10px 0 12px; }
+.atlas-panel .map-lisi-tab {
+  padding: 5px 2px; border: 1px solid var(--line); border-radius: 2px;
+  background: rgba(255, 255, 255, .35); color: var(--ink-2);
+  font: inherit; font-size: 12px; letter-spacing: .04em; cursor: pointer;
+  transition: border-color .2s, background .2s, color .2s;
+}
+.atlas-panel .map-lisi-tab:hover { border-color: var(--atlas-accent); color: var(--atlas-accent); }
+.atlas-panel .map-lisi-tab.active { background: var(--atlas-accent); border-color: var(--atlas-accent); color: #fffdf5; }
+.atlas-panel .map-lisi-fields { margin: 0; }
+.atlas-panel .map-lisi-fields > div {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px;
+  padding: 10px 0; border-top: 1px solid var(--line);
+}
+.atlas-panel .map-lisi-fields > div:first-child { border-top: 0; padding-top: 0; }
+.atlas-panel .map-lisi-fields dt { font-size: 11px; letter-spacing: .18em; color: var(--atlas-accent); line-height: 1.9; }
+.atlas-panel .map-lisi-fields dd { margin: 0; font-size: 12px; line-height: 1.85; color: var(--ink-2); }
+.atlas-panel .map-lisi-source, .atlas-panel .map-lisi-empty { margin-top: 10px; font-size: 10px; line-height: 1.7; color: var(--ink-3); }
+.atlas-panel .map-lisi-empty { padding: 12px; border: 1px dashed var(--line-strong); }
+body.theme-night .atlas-panel .map-lisi-tab { background: rgba(255, 255, 255, .04); }
+body.theme-night .atlas-panel .map-lisi-tab.active { background: var(--atlas-accent); }
 .atlas-panel .map-season-note { margin: 0 0 18px; padding: 0; border: 0; max-width: none; }
 .atlas-panel .map-season-note .msn-head { font-size: 25px; color: var(--atlas-accent); letter-spacing: .14em; margin-bottom: 10px; }
 .atlas-panel .map-season-note .msn-head span { font: 11px var(--font-sans); margin-left: 14px; letter-spacing: .05em; color: var(--ink-3); }
@@ -199,7 +279,7 @@ body.is-atlas .atlas-panel { min-height: 100%; }
   .map-term-strip a { display: block; padding: 12px; }
   .map-term-strip a small { display: block; margin-top: 3px; }
 }
-@media (max-width: 900px) {
+@media (max-width: 780px) {
   .atlas-panel .map-stage-body { grid-template-columns: minmax(0, 1fr); }
   .atlas-panel .map-side { border-left: 0; border-top: 1px solid rgba(80,93,78,.10); }
 }
@@ -213,11 +293,14 @@ body.is-atlas .atlas-panel { min-height: 100%; }
   .atlas-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .atlas-panel .map-canvas { height: 390px; }
   .atlas-panel .map-toolbar { padding: 12px; }
+  .atlas-panel .map-tools { flex-wrap: wrap; }
+  .atlas-panel #map-ink-range { width: 84px; }
   .atlas-panel .map-tab { min-width: 46px; padding: 7px 12px; }
   .atlas-panel .map-hint { padding: 8px 14px 12px; }
   .atlas-panel .map-forecast { padding: 12px 14px 14px; }
   .atlas-panel .map-legend { padding: 12px 14px; }
   .atlas-panel .map-aside { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  .atlas-panel .map-province-panel { grid-column: 1 / -1; }
   .atlas-panel .map-season-note, .atlas-panel .scene-picker { grid-column: 1; }
   .atlas-panel #map-scene-detail { grid-column: 2; grid-row: 1 / 3; padding-top: 0; border-top: 0; }
   .atlas-panel .map-term-strip { margin-top: 24px; }
@@ -357,8 +440,11 @@ body:not(.is-subpage) .atlas-heading .map-title { font-size: clamp(28px, 2.8vw, 
 body:not(.is-subpage) .atlas-heading .map-desc { display: none; }
 body:not(.is-subpage) .atlas-layout { gap: 22px; }
 body:not(.is-subpage) .atlas-panel .map-toolbar { padding: 10px 16px; }
+body:not(.is-subpage) .atlas-panel .map-ink-ctl { padding: 3px 7px; gap: 5px; }
+body:not(.is-subpage) .atlas-panel #map-ink-range { width: 82px; }
+body:not(.is-subpage) .atlas-panel .map-ink-term em { display: none; }
 body:not(.is-subpage) .atlas-panel .map-tab { min-width: 50px; padding: 6px 13px; font-size: 14px; }
-body:not(.is-subpage) .atlas-panel .map-canvas { height: clamp(300px, 54vh, 520px); }
+body:not(.is-subpage) .atlas-panel .map-canvas { height: 380px; height: clamp(300px, 54vh, 520px); min-height: 280px; }
 body:not(.is-subpage) .atlas-panel .map-stage-body { grid-template-columns: minmax(0, 1fr) 204px; }
 body:not(.is-subpage) .atlas-panel .map-side { gap: 8px; padding: 10px 14px 12px; }
 body:not(.is-subpage) .atlas-panel .map-side .map-legend { padding: 0; gap: 3px; font-size: 9.5px; line-height: 1.5; }
@@ -399,8 +485,8 @@ body:not(.is-subpage) .atlas-panel .map-term-strip a small {
   body:not(.is-subpage) .atlas-panel .map-side .map-forecast .weather-source { display: none; }
   body:not(.is-subpage) .atlas-panel #map-scene-detail img { height: 84px; }
 }
-@media (max-width: 900px) {
+@media (max-width: 780px) {
   body:not(.is-subpage) .atlas-panel .map-stage-body { grid-template-columns: minmax(0, 1fr); }
   body:not(.is-subpage) .atlas-panel .map-side { border-left: 0; border-top: 1px solid rgba(80,93,78,.10); }
-  body:not(.is-subpage) .atlas-panel .map-canvas { height: 320px; }
+  body:not(.is-subpage) .atlas-panel .map-canvas { height: 320px; min-height: 280px; }
 }

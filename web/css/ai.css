@@ -40,14 +40,14 @@
 
 /* ---------- 创作台 ---------- */
 
-.studio-intro { margin: 6px 0 24px; }
-.studio-shell { max-width: 860px; }
+.studio-intro { margin: 8px 0 24px; }
+.studio-shell { max-width: none; }
 .studio-form {
-  padding: 24px 26px;
+  padding: 24px 28px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, .52);
 }
-.studio-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 22px; }
+.studio-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px; }
 .studio-field { display: flex; flex-direction: column; gap: 8px; }
 .studio-field > span { font-size: 11px; letter-spacing: .18em; color: var(--ink-3); }
 .studio-field select,
@@ -76,7 +76,7 @@
 }
 .studio-kind:hover { border-color: var(--ink-3); color: var(--ink); }
 .studio-kind.is-active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.studio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 18px; }
+.studio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 20px; }
 .studio-generate {
   padding: 11px 30px;
   border: none;
@@ -91,7 +91,7 @@
 .studio-generate:hover { transform: translateY(-1px); }
 .studio-generate:disabled { opacity: .55; cursor: wait; transform: none; }
 .studio-result {
-  margin-top: 26px;
+  margin-top: 24px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, .55);
 }
@@ -101,7 +101,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px 16px;
-  padding: 14px 20px;
+  padding: 16px 20px;
   border-bottom: 1px solid var(--line);
 }
 .studio-result-kicker { font-size: 11px; letter-spacing: .3em; color: var(--ink-3); }
@@ -117,13 +117,12 @@
   color: var(--ink);
 }
 .studio-empty {
-  margin-top: 28px;
-  padding: 22px 16px 26px;
+  margin-top: 24px;
+  padding: 24px 16px;
   border: 1px dashed var(--line-strong);
   background: rgba(255, 255, 255, .3);
   text-align: center;
 }
-.studio-empty .qa-empty-glyph { display: block; }
 body.theme-night .studio-form,
 body.theme-night .studio-result { background: rgba(255, 255, 255, .04); }
 body.theme-night .studio-field select,

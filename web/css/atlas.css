@@ -79,13 +79,13 @@ body.theme-night .atlas-panel .map-ink-ctl { background: rgba(255, 255, 255, .04
   cursor: pointer;
 }
 .atlas-panel .map-ink-chip {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 1px 6px; border-left: 2px solid var(--ink-term, #527c68);
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 8px; border-left: 2px solid var(--ink-term, #527c68);
   background: rgba(80, 93, 78, .07); color: var(--ink-2);
-  font-size: 10px; letter-spacing: .04em;
+  font-size: 12px; letter-spacing: .04em;
 }
-.atlas-panel .map-ink-chip i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-.atlas-panel .map-ink-note { color: var(--ink-3); font-size: 9.5px; letter-spacing: .02em; }
+.atlas-panel .map-ink-chip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.atlas-panel .map-ink-note { color: var(--ink-3); font-size: 11px; letter-spacing: .02em; }
 /* 宣纸墨粒：压在地图画布上，给地形添一层纸纹与墨晕边 */
 .atlas-panel .map-canvas { position: relative; }
 .atlas-panel .map-canvas::after {
@@ -173,16 +173,19 @@ body.theme-night .atlas-panel .map-canvas::after { mix-blend-mode: screen; opaci
   flex-direction: column;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 5px;
+  gap: 7px;
   margin: 0;
   padding: 0;
   border-top: 0;
-  font-size: 10.5px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.65;
 }
+.atlas-panel .map-side .map-legend > span i { width: 9px; height: 9px; margin-right: 8px; vertical-align: 0; }
+.atlas-panel .map-side .map-legend > span i.is-dot { width: 8px; height: 8px; }
+.atlas-panel .map-side .map-legend > span i.is-term { width: 8px; height: 8px; }
 .atlas-panel .map-side .map-legend .map-weather-time { margin-left: 0; }
 .atlas-panel .map-side .map-legend .map-temp-scale { flex-wrap: wrap; }
-.atlas-panel .map-side .map-hint { margin: 0; padding: 0; font-size: 10px; line-height: 1.7; }
+.atlas-panel .map-side .map-hint { margin: 0; padding: 0; font-size: 12px; line-height: 1.75; }
 .atlas-panel .map-side .map-forecast {
   margin-top: auto;
   padding: 12px 0 0;
@@ -293,8 +296,11 @@ body.is-atlas .atlas-panel { min-height: 100%; }
   .atlas-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .atlas-panel .map-canvas { height: 390px; }
   .atlas-panel .map-toolbar { padding: 12px; }
-  .atlas-panel .map-tools { flex-wrap: wrap; }
-  .atlas-panel #map-ink-range { width: 84px; }
+  .atlas-panel .map-tools { flex-wrap: wrap; gap: 8px; }
+  .atlas-panel .map-ink-ctl { padding: 3px 7px; gap: 5px; }
+  .atlas-panel .map-ink-term { min-width: 0; }
+  .atlas-panel .map-ink-term em { display: none; }
+  .atlas-panel #map-ink-range { width: 72px; }
   .atlas-panel .map-tab { min-width: 46px; padding: 7px 12px; }
   .atlas-panel .map-hint { padding: 8px 14px 12px; }
   .atlas-panel .map-forecast { padding: 12px 14px 14px; }
@@ -441,15 +447,16 @@ body:not(.is-subpage) .atlas-heading .map-desc { display: none; }
 body:not(.is-subpage) .atlas-layout { gap: 22px; }
 body:not(.is-subpage) .atlas-panel .map-toolbar { padding: 10px 16px; }
 body:not(.is-subpage) .atlas-panel .map-ink-ctl { padding: 3px 7px; gap: 5px; }
-body:not(.is-subpage) .atlas-panel #map-ink-range { width: 82px; }
+body:not(.is-subpage) .atlas-panel #map-ink-range { width: clamp(64px, 18vw, 82px); }
 body:not(.is-subpage) .atlas-panel .map-ink-term em { display: none; }
 body:not(.is-subpage) .atlas-panel .map-tab { min-width: 50px; padding: 6px 13px; font-size: 14px; }
-body:not(.is-subpage) .atlas-panel .map-canvas { height: 380px; height: clamp(300px, 54vh, 520px); min-height: 280px; }
+body:not(.is-subpage) .atlas-panel .map-canvas { height: 380px; height: clamp(320px, 60vh, 600px); min-height: 300px; }
 body:not(.is-subpage) .atlas-panel .map-stage-body { grid-template-columns: minmax(0, 1fr) 204px; }
 body:not(.is-subpage) .atlas-panel .map-side { gap: 8px; padding: 10px 14px 12px; }
-body:not(.is-subpage) .atlas-panel .map-side .map-legend { padding: 0; gap: 3px; font-size: 9.5px; line-height: 1.5; }
+body:not(.is-subpage) .atlas-panel .map-side .map-legend { padding: 0; gap: 4px; font-size: 11px; line-height: 1.55; }
+body:not(.is-subpage) .atlas-panel .map-side .map-legend > span i { width: 8px; height: 8px; margin-right: 7px; }
 body:not(.is-subpage) .atlas-panel .map-side .map-temp-scale i { width: 100px; }
-body:not(.is-subpage) .atlas-panel .map-side .map-hint { padding: 0; font-size: 9px; line-height: 1.55; }
+body:not(.is-subpage) .atlas-panel .map-side .map-hint { padding: 0; font-size: 10px; line-height: 1.6; }
 body:not(.is-subpage) .atlas-panel .map-side .map-forecast { padding: 9px 0 0; gap: 6px; }
 body:not(.is-subpage) .atlas-panel .map-side .map-forecast .weather-body { gap: 8px; }
 body:not(.is-subpage) .atlas-panel .map-side .map-forecast .weather-temp { font-size: 24px; }

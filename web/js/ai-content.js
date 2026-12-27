@@ -260,7 +260,6 @@ async function renderStudio() {
         <div class="studio-text" id="studio-text" aria-live="polite"></div>
       </article>
       <div class="studio-empty" id="studio-empty">
-        <span class="qa-empty-glyph" aria-hidden="true">创</span>
         <p class="qa-empty-title">因时成文</p>
         <p class="qa-empty-desc">选好节气与体裁，写一句要求，剩下的交给它。</p>
       </div>

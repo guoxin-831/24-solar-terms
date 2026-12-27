@@ -108,13 +108,17 @@ body.season-winter .particle {
   justify-content: space-between;
   height: 72px;
   padding: 0 40px;
-  background: linear-gradient(to bottom, rgba(247, 243, 234, .94), rgba(247, 243, 234, .72));
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: linear-gradient(to bottom, rgba(247, 243, 234, .58), rgba(247, 243, 234, .3));
+  backdrop-filter: blur(26px) saturate(1.55);
+  -webkit-backdrop-filter: blur(26px) saturate(1.55);
   border-bottom: 1px solid transparent;
-  transition: border-color .4s var(--ease);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
+  transition: border-color .4s var(--ease), background .4s var(--ease);
 }
-body.header-solid .site-header { border-bottom-color: var(--line); }
+body.header-solid .site-header {
+  border-bottom-color: var(--line);
+  background: linear-gradient(to bottom, rgba(247, 243, 234, .66), rgba(247, 243, 234, .4));
+}
 
 .brand {
   display: flex;
@@ -341,6 +345,42 @@ body.is-subpage #scroll-container { scroll-snap-type: none; }
     radial-gradient(58% 46% at 50% 32%, rgba(255, 255, 255, .42), transparent 72%);
 }
 
+/* 四时轮换底图：四张水墨画叠放，按节气时令交叉淡入 */
+.cover-seasons-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cover-season-layer {
+  position: absolute;
+  inset: 0;
+  background-position: 50% 48%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 1.4s var(--ease), transform 7s linear;
+  will-change: opacity, transform;
+}
+.cover-season-layer.is-active { opacity: 1; transform: scale(1); }
+.cover-season-layer[data-cover-season="spring"] { background-image: url('../img/season-spring.jpg'); background-position: 50% 48%; }
+.cover-season-layer[data-cover-season="summer"] { background-image: url('../img/season-summer.jpg'); background-position: 50% 56%; }
+.cover-season-layer[data-cover-season="autumn"] { background-image: url('../img/season-autumn.jpg'); background-position: 54% 46%; }
+.cover-season-layer[data-cover-season="winter"] { background-image: url('../img/season-winter.jpg'); background-position: 54% 54%; }
+.cover-seasons-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 48% at 50% 42%, rgba(250, 247, 239, .56) 0%, rgba(250, 247, 239, .22) 58%, rgba(250, 247, 239, 0) 100%),
+    linear-gradient(to bottom, rgba(247, 243, 234, .76) 0%, rgba(247, 243, 234, 0) 18%, rgba(247, 243, 234, 0) 58%, rgba(247, 243, 234, .72) 76%, rgba(247, 243, 234, .96) 90%, rgba(247, 243, 234, .98) 100%);
+}
+.panel-cover .cover-side { display: none; }
+
 /* 日轮：淡墨晕染，不勾硬边；位置随时间沿弧线东升西落 */
 .cover-sun {
   position: absolute;
@@ -348,7 +388,7 @@ body.is-subpage #scroll-container { scroll-snap-type: none; }
   top: var(--sun-y, 26%);
   width: clamp(110px, 13vw, 190px);
   aspect-ratio: 1;
-  z-index: 0;
+  z-index: 1;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   opacity: var(--sun-op, 1);
@@ -433,35 +473,8 @@ body.theme-night .cover-moon { opacity: 1; }
     drop-shadow(0 0 12px rgba(242, 232, 208, .34))
     drop-shadow(0 0 32px rgba(198, 214, 240, .2));
 }
-/* 淡墨「節」字水印 */
-.panel-cover::before {
-  content: '節';
-  position: absolute;
-  left: 50%;
-  top: 48%;
-  transform: translate(-50%, -50%) rotate(-5deg);
-  font-family: var(--font-title);
-  font-size: clamp(300px, 44vw, 680px);
-  line-height: 1;
-  color: rgba(31, 29, 25, .045);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* 远山：水墨山水图叠加在宣纸上，顶部用遮罩化开 */
-.panel-cover::after {
-  content: '';
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: min(54vh, 470px);
-  background: url('../img/decor/ink-mountains.jpg') center bottom / cover no-repeat;
-  opacity: .58;
-  mix-blend-mode: multiply;
-  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, .92) 34%, rgba(0, 0, 0, .44) 68%, transparent 100%);
-  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, .92) 34%, rgba(0, 0, 0, .44) 68%, transparent 100%);
-  pointer-events: none;
-  z-index: 0;
-}
+/* 远山：由四时底图承担，保留规则以便回退 */
+.panel-cover::after { display: none; }
 
 .cover-inner {
   position: relative;
@@ -514,6 +527,57 @@ body.theme-night .cover-moon { opacity: 1; }
   color: var(--ink);
 }
 
+/* 四时轮换：春夏秋冬四字切换，自动流转 */
+.panel-cover[data-cover-season="spring"] { --cover-season: var(--spring); }
+.panel-cover[data-cover-season="summer"] { --cover-season: var(--summer); }
+.panel-cover[data-cover-season="autumn"] { --cover-season: var(--autumn); }
+.panel-cover[data-cover-season="winter"] { --cover-season: var(--winter); }
+.cover-season-rail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 22px;
+}
+.cover-season-btn {
+  position: relative;
+  padding: 4px 6px 9px;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: .08em;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: color .3s var(--ease), opacity .3s var(--ease);
+}
+.cover-season-btn::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  background: var(--cover-season, var(--seal));
+  transform: translateX(-50%) rotate(45deg) scale(0);
+  opacity: 0;
+  transition: transform .3s var(--ease), opacity .3s var(--ease);
+}
+.cover-season-btn:hover { color: var(--ink); }
+.cover-season-btn:focus-visible { outline: 2px solid var(--seal); outline-offset: 3px; }
+.cover-season-btn[aria-pressed="true"] { color: var(--cover-season, var(--seal)); }
+.cover-season-btn[aria-pressed="true"]::after { transform: translateX(-50%) rotate(45deg) scale(1); opacity: 1; }
+.cover-season-line {
+  margin-top: 8px;
+  min-height: 1.6em;
+  font-family: var(--font-kai);
+  font-size: clamp(12px, 1.05vw, 14px);
+  letter-spacing: .22em;
+  color: var(--ink-2);
+}
+.cover-season-line + #today-term .today-card { margin-top: 24px; }
+
 /* 两侧竖排题字与朱印 */
 .cover-side {
   position: absolute;
@@ -539,7 +603,10 @@ body.theme-night .cover-moon { opacity: 1; }
   margin-top: 36px;
   padding: 13px 24px;
   border: 1px solid var(--line-strong);
-  background: rgba(255, 255, 255, .45);
+  background: rgba(252, 249, 241, .86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(31, 29, 25, .06);
   font: inherit;
   color: inherit;
   text-align: center;
@@ -690,7 +757,17 @@ button.today-card { appearance: none; -webkit-appearance: none; }
   animation-delay: calc(var(--i, 0) * 9ms);
 }
 .cal-day.is-blank { visibility: hidden; animation: none; }
+.cal-date { display: flex; flex-direction: column; align-items: center; gap: 1px; }
 .cal-num { line-height: 1.2; }
+.cal-lunar {
+  font-family: var(--font-kai);
+  font-size: clamp(9px, 1.15vh, 10.5px);
+  line-height: 1.1;
+  letter-spacing: .02em;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.cal-day.is-today .cal-lunar { color: var(--seal); }
 .cal-day.is-fest {
   border-color: rgba(176, 110, 57, .26);
   background: rgba(176, 110, 57, .06);
@@ -783,6 +860,8 @@ body.theme-night .cal-day.is-fest { background: rgba(200, 140, 86, .1); border-c
 body.theme-night .cal-fest { color: #e0aa74; border-color: rgba(224, 170, 116, .55); }
 body.theme-night .cal-fest.is-statutory { background: #a9652f; border-color: #a9652f; color: #fbf3e4; }
 body.theme-night .cal-day.is-today { background: rgba(194, 90, 69, .2); }
+body.theme-night .cal-lunar { color: #9aa3ad; }
+body.theme-night .cal-day.is-today .cal-lunar { color: #e8a291; }
 
 .term-strip {
   position: absolute;
@@ -2442,7 +2521,11 @@ body.theme-night #bg-layer {
 }
 body.theme-night #bg-layer::after { opacity: .12; }
 body.theme-night .site-header {
-  background: linear-gradient(to bottom, rgba(16, 20, 28, .95), rgba(16, 20, 28, .74));
+  background: linear-gradient(to bottom, rgba(16, 20, 28, .6), rgba(16, 20, 28, .34));
+  box-shadow: inset 0 1px 0 rgba(236, 230, 216, .1);
+}
+body.theme-night.header-solid .site-header {
+  background: linear-gradient(to bottom, rgba(16, 20, 28, .68), rgba(16, 20, 28, .42));
 }
 body.theme-night .theme-toggle { color: #e8e2d4; border-color: rgba(236, 230, 216, .3); }
 
@@ -2451,7 +2534,6 @@ body.theme-night .panel-cover {
     radial-gradient(58% 46% at 76% 20%, rgba(190, 205, 235, .1), transparent 72%),
     radial-gradient(60% 50% at 50% 42%, rgba(62, 78, 106, .22), transparent 74%);
 }
-body.theme-night .panel-cover::before { color: rgba(236, 230, 216, .035); }
 body.theme-night .panel-cover::after {
   opacity: .3;
   filter: grayscale(1) brightness(.85);
@@ -2463,8 +2545,21 @@ body.theme-night .cover-title {
 body.theme-night .cover-side { color: rgba(236, 230, 216, .32); }
 body.theme-night .cover-ornament i { background: linear-gradient(90deg, transparent, rgba(236, 230, 216, .32)); }
 body.theme-night .cover-ornament i:last-child { background: linear-gradient(270deg, transparent, rgba(236, 230, 216, .32)); }
-body.theme-night .today-card { background: rgba(255, 255, 255, .05); }
-body.theme-night .today-card:hover { background: rgba(255, 255, 255, .09); box-shadow: 0 16px 40px rgba(0, 0, 0, .35); }
+body.theme-night .cover-season-layer { filter: brightness(.52) saturate(.78); }
+body.theme-night .cover-seasons-art::after {
+  background:
+    radial-gradient(58% 48% at 50% 42%, rgba(12, 16, 22, .62) 0%, rgba(12, 16, 22, .26) 58%, rgba(12, 16, 22, 0) 100%),
+    linear-gradient(to bottom, rgba(12, 16, 22, .8) 0%, rgba(12, 16, 22, .12) 18%, rgba(12, 16, 22, .12) 58%, rgba(12, 16, 22, .82) 78%, rgba(12, 16, 22, .96) 92%, rgba(12, 16, 22, .98) 100%);
+}
+body.theme-night .term-strip-track,
+body.theme-night .scroll-hint { color: rgba(236, 230, 216, .62); }
+body.theme-night .cover-season-btn { color: rgba(236, 230, 216, .42); }
+body.theme-night .cover-season-btn:hover { color: #e8e2d4; }
+body.theme-night .cover-season-btn[aria-pressed="true"] { color: #f1ead9; }
+body.theme-night .cover-season-btn::after { background: #e8a291; }
+body.theme-night .cover-season-line { color: rgba(236, 230, 216, .72); }
+body.theme-night .today-card { background: rgba(18, 22, 30, .74); border-color: rgba(236, 230, 216, .2); box-shadow: 0 8px 24px rgba(0, 0, 0, .3); }
+body.theme-night .today-card:hover { background: rgba(24, 29, 39, .88); box-shadow: 0 16px 40px rgba(0, 0, 0, .4); }
 
 /* 四季板块与节气卡同步入夜 */
 body.theme-night .panel-season::before { filter: brightness(.5) saturate(.82); }
@@ -2668,6 +2763,47 @@ body.theme-night .scene-picker button.active {
 }
 .cmp-pick select:hover { border-color: var(--seal); }
 .cmp-vs { font-family: var(--font-kai); font-size: 13px; letter-spacing: .1em; color: var(--seal); }
+.cmp-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  gap: 36px;
+  align-items: stretch;
+}
+.cmp-map-card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--line);
+  background: rgba(252, 249, 241, .5);
+}
+.cmp-map { width: 100%; height: 420px; }
+.cmp-map-empty { display: grid; place-items: center; height: 100%; font-size: 12px; color: var(--ink-3); }
+.cmp-coords {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  letter-spacing: .04em;
+  color: var(--ink-2);
+}
+.cmp-coord { display: inline-flex; align-items: center; gap: 6px; }
+.cmp-coord i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.cmp-coord b { font-family: var(--font-kai); font-size: 13px; font-weight: 400; letter-spacing: .08em; color: var(--ink); }
+.cmp-coord-gap { margin-left: auto; color: var(--ink-3); letter-spacing: .08em; }
+.cmp-map-hint { width: 100%; font-size: 10.5px; letter-spacing: .08em; color: var(--ink-3); }
+.cmp-band-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border: 1px solid rgba(31, 29, 25, .14);
+  border-radius: 2px;
+  vertical-align: baseline;
+}
 .cmp-board { border-top: 1px solid var(--line-strong); }
 .cmp-head,
 .cmp-row { display: grid; grid-template-columns: minmax(90px, .72fr) minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; column-gap: 20px; }
@@ -2680,16 +2816,37 @@ body.theme-night .scene-picker button.active {
 .cmp-row > span:last-child { color: var(--ink-2); }
 .cmp-k { font-size: 10.5px; letter-spacing: .2em; color: var(--ink-3); }
 .cmp-summary { margin-top: 20px; font-family: var(--font-kai); font-size: clamp(15px, 1.4vw, 18px); line-height: 1.95; letter-spacing: .05em; }
-.cmp-scenes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 24px; }
-.cmp-scene { margin: 0; }
-.cmp-scene img { display: block; width: 100%; height: 180px; object-fit: cover; border: 1px solid var(--line); }
-.cmp-scene figcaption { margin-top: 8px; font-size: 11px; letter-spacing: .06em; color: var(--ink-3); }
-.cmp-season { margin-top: 22px; font-size: 12.5px; line-height: 1.95; letter-spacing: .05em; color: var(--ink-2); }
+.cmp-scenes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 28px; }
+.cmp-scenes.is-single { grid-template-columns: 1fr; justify-items: center; }
+.cmp-scenes.is-single .cmp-scene { width: min(100%, 760px); }
+.cmp-scenes.is-empty { display: none; }
+.cmp-scene { margin: 0; width: 100%; }
+.cmp-scene img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+}
+.cmp-scene figcaption {
+  margin-top: 12px;
+  font-family: var(--font-kai);
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: .1em;
+  color: var(--ink-2);
+}
 .cmp-note { margin-top: 24px; padding-top: 15px; border-top: 1px solid var(--line); font-size: 11.5px; line-height: 1.9; letter-spacing: .04em; color: var(--ink-3); }
 
 @media (max-width: 1024px) {
   .dash-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dash-term { grid-column: span 2; }
+}
+@media (max-width: 900px) {
+  .cmp-stage { grid-template-columns: 1fr; gap: 24px; }
+  .cmp-map { height: 360px; }
 }
 @media (max-width: 720px) {
   .dash-grid { grid-template-columns: 1fr; }
@@ -2699,7 +2856,12 @@ body.theme-night .scene-picker button.active {
   .cmp-head, .cmp-row { grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; }
   .cmp-place { font-size: 19px; }
   .cmp-place small { display: none; }
-  .cmp-scenes { grid-template-columns: 1fr; }
+  .cmp-map { height: 300px; }
+  .cmp-map-card { padding: 10px 12px 12px; }
+  .cmp-coords { gap: 6px 12px; font-size: 11px; }
+  .cmp-coord-gap { margin-left: 0; width: 100%; }
+  .cmp-scenes { grid-template-columns: 1fr; gap: 20px; }
+  .cmp-scene figcaption { font-size: 15px; margin-top: 10px; }
 }
 @media (max-height: 760px) {
   .panel-today { padding-top: 92px; padding-bottom: 60px; }
@@ -2751,7 +2913,10 @@ body.theme-night .scene-picker button.active {
   .cover-title { font-size: clamp(46px, 15vw, 72px); letter-spacing: .1em; }
   .cover-side { display: none; }
   .cover-ornament { margin-top: 20px; }
-  .panel-cover::before { font-size: 82vw; }
+  .cover-season-rail { gap: 14px; margin-top: 20px; }
+  .cover-season-btn { font-size: 16px; padding: 4px 5px 8px; }
+  .cover-season-line { font-size: 12px; letter-spacing: .16em; }
+  .cover-season-line + #today-term .today-card { margin-top: 22px; }
   .theme-toggle { margin-left: 16px; width: 30px; height: 30px; font-size: 13px; }
   .today-card { margin-top: 32px; padding: 11px 18px; gap: 12px; }
   .today-v { font-size: 22px; }
@@ -2759,6 +2924,7 @@ body.theme-night .scene-picker button.active {
   .cal-title { font-size: 19px; }
   .cal-term { font-size: 10.5px; padding: 1px 4px; }
   .cal-fest { font-size: 10px; padding: 0 4px; }
+  .cal-lunar { font-size: 9px; }
   .cal-today-mark { font-size: 9px; top: 3px; right: 4px; }
   .term-strip { bottom: 68px; }
   .term-strip-track { font-size: 16px; gap: 30px; }
@@ -3394,6 +3560,11 @@ body.theme-night .kg-tab,
 body.theme-night .kg-chip,
 body.theme-night .tag,
 body.theme-night .cmp-pick select { background: rgba(255, 255, 255, .05); }
+body.theme-night .cmp-map-card {
+  background: rgba(255, 255, 255, .04);
+  border-color: rgba(236, 230, 216, .16);
+}
+body.theme-night .cmp-map { filter: brightness(.84) saturate(.92); }
 
 body.theme-night .qa-form:focus-within { box-shadow: 0 12px 34px rgba(0, 0, 0, .35); }
 body.theme-night .tag { border-color: rgba(236, 230, 216, .2); }
